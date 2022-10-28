@@ -1,6 +1,3 @@
-[submodule "pack/colorscheme/start/nightfox"]
-	path = pack/colorscheme/start/nightfox
-	url = git@github.com:EdenEast/nightfox.nvim.git
 [submodule "pack/ui/start/gitsigns"]
 	path = pack/ui/start/gitsigns
 	url = git@github.com:lewis6991/gitsigns.nvim.git
@@ -10,3 +7,6 @@
 [submodule "pack/ui/start/lualine"]
 	path = pack/ui/start/lualine
 	url = git@github.com:nvim-lualine/lualine.nvim.git
+[submodule "pack/colorscheme/start/gruvbox"]
+	path = pack/colorscheme/start/gruvbox
+	url = git@github.com:ellisonleao/gruvbox.nvim.git
