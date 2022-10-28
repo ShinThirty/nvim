@@ -39,5 +39,5 @@ autocmd BufRead,BufNewFile gitconfig set filetype=gitconfig
 " automatically rebalance windows on vim resize
 autocmd VimResized * :wincmd =
 
-" Don't copy the contents of an overwritten selection.
+" don't copy the contents of an overwritten selection.
 vnoremap p "_dP

@@ -1,0 +1,3 @@
+[submodule "pack/colorscheme/start/nightfox"]
+	path = pack/colorscheme/start/nightfox
+	url = git@github.com:EdenEast/nightfox.nvim.git
