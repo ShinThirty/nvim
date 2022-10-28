@@ -22,3 +22,22 @@ noremap <C-j> <C-w>j
 noremap <C-k> <C-w>k
 noremap <C-l> <C-w>l
 noremap <leader>sv :source $MYVIMRC<CR>:exe ":echo 'Configuration is reloaded'"<CR>
+
+" in case you forgot to sudo
+cnoremap w!! %!sudo tee > /dev/null %
+
+" fdoc is yaml
+autocmd BufRead,BufNewFile *.fdoc set filetype=yaml
+
+" md is markdown
+autocmd BufRead,BufNewFile *.md set filetype=markdown
+autocmd BufRead,BufNewFile *.md set spell
+
+" gitconfig is gitconfig
+autocmd BufRead,BufNewFile gitconfig set filetype=gitconfig
+
+" automatically rebalance windows on vim resize
+autocmd VimResized * :wincmd =
+
+" Don't copy the contents of an overwritten selection.
+vnoremap p "_dP
