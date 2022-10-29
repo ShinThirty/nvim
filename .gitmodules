@@ -64,3 +64,12 @@
 [submodule "pack/ui/start/alpha"]
 	path = pack/ui/start/alpha
 	url = git@github.com:goolord/alpha-nvim.git
+[submodule "pack/edit/start/easy-align"]
+	path = pack/edit/start/easy-align
+	url = git@github.com:junegunn/vim-easy-align.git
+[submodule "pack/edit/start/exchange"]
+	path = pack/edit/start/exchange
+	url = git@github.com:tommcdo/vim-exchange.git
+[submodule "pack/ui/start/fzf-lua"]
+	path = pack/ui/start/fzf-lua
+	url = git@github.com:ibhagwan/fzf-lua.git
