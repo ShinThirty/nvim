@@ -10,3 +10,6 @@
 [submodule "pack/colorscheme/start/gruvbox"]
 	path = pack/colorscheme/start/gruvbox
 	url = git@github.com:ellisonleao/gruvbox.nvim.git
+[submodule "pack/edit/start/ReplaceWithRegister"]
+	path = pack/edit/start/ReplaceWithRegister
+	url = git@github.com:vim-scripts/ReplaceWithRegister.git
