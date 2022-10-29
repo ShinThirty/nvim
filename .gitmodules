@@ -73,3 +73,21 @@
 [submodule "pack/ui/start/fzf-lua"]
 	path = pack/ui/start/fzf-lua
 	url = git@github.com:ibhagwan/fzf-lua.git
+[submodule "pack/ui/start/twilight"]
+	path = pack/ui/start/twilight
+	url = git@github.com:folke/twilight.nvim.git
+[submodule "pack/ui/start/zen-mode"]
+	path = pack/ui/start/zen-mode
+	url = git@github.com:folke/zen-mode.nvim.git
+[submodule "pack/edit/start/repeat"]
+	path = pack/edit/start/repeat
+	url = git@github.com:tpope/vim-repeat.git
+[submodule "pack/edit/start/sleuth"]
+	path = pack/edit/start/sleuth
+	url = git@github.com:tpope/vim-sleuth.git
+[submodule "pack/edit/start/surround"]
+	path = pack/edit/start/surround
+	url = git@github.com:kylechui/nvim-surround.git
+[submodule "pack/edit/start/autopairs"]
+	path = pack/edit/start/autopairs
+	url = git@github.com:windwp/nvim-autopairs.git

@@ -44,5 +44,8 @@ autocmd VimResized * :wincmd =
 " don't copy the contents of an overwritten selection.
 vnoremap p "_dP
 
+" highlighted yank
+au TextYankPost * silent! lua vim.highlight.on_yank { higroup = "IncSearch", timeout = 1000 }
+
 " include impatient
 lua require('impatient')
