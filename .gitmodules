@@ -16,3 +16,6 @@
 [submodule "pack/edit/start/Comment"]
 	path = pack/edit/start/Comment
 	url = git@github.com:numToStr/Comment.nvim.git
+[submodule "pack/code/start/lspconfig"]
+	path = pack/code/start/lspconfig
+	url = git@github.com:neovim/nvim-lspconfig.git
