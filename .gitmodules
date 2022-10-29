@@ -13,3 +13,6 @@
 [submodule "pack/edit/start/ReplaceWithRegister"]
 	path = pack/edit/start/ReplaceWithRegister
 	url = git@github.com:vim-scripts/ReplaceWithRegister.git
+[submodule "pack/edit/start/Comment"]
+	path = pack/edit/start/Comment
+	url = git@github.com:numToStr/Comment.nvim.git
