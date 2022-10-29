@@ -19,3 +19,30 @@
 [submodule "pack/code/start/lspconfig"]
 	path = pack/code/start/lspconfig
 	url = git@github.com:neovim/nvim-lspconfig.git
+[submodule "pack/code/start/nvim-cmp"]
+	path = pack/code/start/nvim-cmp
+	url = git@github.com:hrsh7th/nvim-cmp.git
+[submodule "pack/code/start/cmp-nvim-lsp"]
+	path = pack/code/start/cmp-nvim-lsp
+	url = git@github.com:hrsh7th/cmp-nvim-lsp.git
+[submodule "pack/code/start/cmp-buffer"]
+	path = pack/code/start/cmp-buffer
+	url = git@github.com:hrsh7th/cmp-buffer.git
+[submodule "pack/code/start/cmp-path"]
+	path = pack/code/start/cmp-path
+	url = git@github.com:hrsh7th/cmp-path.git
+[submodule "pack/code/start/cmp-cmdline"]
+	path = pack/code/start/cmp-cmdline
+	url = git@github.com:hrsh7th/cmp-cmdline.git
+[submodule "pack/code/start/ultisnips"]
+	path = pack/code/start/ultisnips
+	url = git@github.com:SirVer/ultisnips.git
+[submodule "pack/code/start/vim-snippets"]
+	path = pack/code/start/vim-snippets
+	url = git@github.com:honza/vim-snippets.git
+[submodule "pack/code/start/cmp-nvim-ultisnips"]
+	path = pack/code/start/cmp-nvim-ultisnips
+	url = git@github.com:quangnguyen30192/cmp-nvim-ultisnips.git
+[submodule "pack/code/start/lspkind"]
+	path = pack/code/start/lspkind
+	url = git@github.com:onsails/lspkind.nvim.git

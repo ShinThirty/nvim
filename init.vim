@@ -1,5 +1,6 @@
 " basic configurations
 set clipboard=unnamed                                        " yank and paste with the system clipboard
+set completeopt=menu,menuone,noselect
 set directory-=.                                             " don't store swapfiles in the current directory
 set expandtab                                                " expand tabs to spaces
 set ignorecase                                               " case-insensitive search
