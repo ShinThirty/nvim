@@ -46,3 +46,21 @@
 [submodule "pack/code/start/lspkind"]
 	path = pack/code/start/lspkind
 	url = git@github.com:onsails/lspkind.nvim.git
+[submodule "pack/code/start/null-ls"]
+	path = pack/code/start/null-ls
+	url = git@github.com:jose-elias-alvarez/null-ls.nvim.git
+[submodule "pack/lib/start/plenary"]
+	path = pack/lib/start/plenary
+	url = git@github.com:nvim-lua/plenary.nvim.git
+[submodule "pack/ui/start/lspsaga"]
+	path = pack/ui/start/lspsaga
+	url = git@github.com:glepnir/lspsaga.nvim.git
+[submodule "pack/ui/start/colorizer"]
+	path = pack/ui/start/colorizer
+	url = git@github.com:norcalli/nvim-colorizer.lua.git
+[submodule "pack/ui/start/impatient"]
+	path = pack/ui/start/impatient
+	url = git@github.com:lewis6991/impatient.nvim.git
+[submodule "pack/ui/start/alpha"]
+	path = pack/ui/start/alpha
+	url = git@github.com:goolord/alpha-nvim.git

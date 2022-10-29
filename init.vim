@@ -43,3 +43,6 @@ autocmd VimResized * :wincmd =
 
 " don't copy the contents of an overwritten selection.
 vnoremap p "_dP
+
+" include impatient
+lua require('impatient')
