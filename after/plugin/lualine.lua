@@ -1,3 +1,31 @@
+local alpha = {
+  sections = {
+    lualine_a = { function() return [[Alpha]] end },
+  },
+  filetypes = { "alpha" },
+}
+
+local tagbar = {
+  sections = {
+    lualine_a = { function() return [[Tagbar]] end },
+  },
+  filetypes = { "tagbar" },
+}
+
+local undotree = {
+  sections = {
+    lualine_a = { function() return [[Undotree]] end },
+  },
+  filetypes = { "undotree" },
+}
+
+local undotree_diff = {
+  sections = {
+    lualine_a = { function() return [[Diff]] end },
+  },
+  filetypes = { "diff" },
+}
+
 require("lualine").setup {
   options = {
     icons_enabled = true,
@@ -43,5 +71,5 @@ require("lualine").setup {
   },
   winbar = {},
   inactive_winbar = {},
-  extensions = {},
+  extensions = { "fugitive", "man", alpha, tagbar, undotree, undotree_diff },
 }

@@ -100,3 +100,12 @@
 [submodule "pack/vcs/start/fugitive"]
 	path = pack/vcs/start/fugitive
 	url = git@github.com:tpope/vim-fugitive.git
+[submodule "pack/ui/start/tagbar"]
+	path = pack/ui/start/tagbar
+	url = git@github.com:preservim/tagbar.git
+[submodule "pack/ui/start/lsp-colors"]
+	path = pack/ui/start/lsp-colors
+	url = git@github.com:folke/lsp-colors.nvim.git
+[submodule "pack/ui/start/undotree"]
+	path = pack/ui/start/undotree
+	url = git@github.com:mbbill/undotree.git
