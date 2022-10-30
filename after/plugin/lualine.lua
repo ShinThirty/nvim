@@ -5,6 +5,13 @@ local alpha = {
   filetypes = { "alpha" },
 }
 
+local dirvish = {
+  sections = {
+    lualine_a = { function() return [[Dirvish]] end },
+  },
+  filetypes = { "dirvish" },
+}
+
 local tagbar = {
   sections = {
     lualine_a = { function() return [[Tagbar]] end },
@@ -71,5 +78,5 @@ require("lualine").setup {
   },
   winbar = {},
   inactive_winbar = {},
-  extensions = { "fugitive", "man", alpha, tagbar, undotree, undotree_diff },
+  extensions = { "fugitive", "man", alpha, dirvish, tagbar, undotree, undotree_diff },
 }

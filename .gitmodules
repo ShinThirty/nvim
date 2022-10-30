@@ -109,3 +109,27 @@
 [submodule "pack/ui/start/undotree"]
 	path = pack/ui/start/undotree
 	url = git@github.com:mbbill/undotree.git
+[submodule "pack/util/start/eunuch"]
+	path = pack/util/start/eunuch
+	url = git@github.com:tpope/vim-eunuch.git
+[submodule "pack/util/start/dirvish"]
+	path = pack/util/start/dirvish
+	url = git@github.com:justinmk/vim-dirvish.git
+[submodule "pack/util/start/unimpaired"]
+	path = pack/util/start/unimpaired
+	url = git@github.com:tpope/vim-unimpaired.git
+[submodule "pack/edit/start/targets"]
+	path = pack/edit/start/targets
+	url = git@github.com:wellle/targets.vim.git
+[submodule "pack/edit/start/textobj-entire"]
+	path = pack/edit/start/textobj-entire
+	url = git@github.com:kana/vim-textobj-entire.git
+[submodule "pack/edit/start/textobj-indent"]
+	path = pack/edit/start/textobj-indent
+	url = git@github.com:kana/vim-textobj-indent.git
+[submodule "pack/edit/start/textobj-user"]
+	path = pack/edit/start/textobj-user
+	url = git@github.com:kana/vim-textobj-user.git
+[submodule "pack/edit/start/textobj-word-column"]
+	path = pack/edit/start/textobj-word-column
+	url = git@github.com:idbrii/textobj-word-column.vim.git
