@@ -135,7 +135,7 @@ cmp.setup.filetype("gitcommit", {
 cmp.setup.cmdline("/", {
   completion = { autocomplete = false },
   sources = {
-    { name = "buffer", opts = { keyword_pattern = [=[[^[:blank:]].*]=] } },
+    { name = "buffer", option = { keyword_pattern = [=[[^[:blank:]].*]=] } },
   },
 })
 

@@ -133,3 +133,9 @@
 [submodule "pack/edit/start/textobj-word-column"]
 	path = pack/edit/start/textobj-word-column
 	url = git@github.com:idbrii/textobj-word-column.vim.git
+[submodule "pack/code/start/trouble"]
+	path = pack/code/start/trouble
+	url = git@github.com:folke/trouble.nvim.git
+[submodule "pack/ui/start/illuminate"]
+	path = pack/ui/start/illuminate
+	url = git@github.com:RRethy/vim-illuminate.git
