@@ -142,3 +142,21 @@
 [submodule "pack/ui/start/cokeline"]
 	path = pack/ui/start/cokeline
 	url = git@github.com:noib3/nvim-cokeline.git
+[submodule "pack/code/start/cmp-calc"]
+	path = pack/code/start/cmp-calc
+	url = git@github.com:hrsh7th/cmp-calc.git
+[submodule "pack/code/start/cmp-treesitter"]
+	path = pack/code/start/cmp-treesitter
+	url = git@github.com:ray-x/cmp-treesitter.git
+[submodule "pack/code/start/cmp-rg"]
+	path = pack/code/start/cmp-rg
+	url = git@github.com:lukas-reineke/cmp-rg.git
+[submodule "pack/code/start/cmp-nvim-tags"]
+	path = pack/code/start/cmp-nvim-tags
+	url = git@github.com:quangnguyen30192/cmp-nvim-tags.git
+[submodule "pack/ui/start/indent-blankline"]
+	path = pack/ui/start/indent-blankline
+	url = git@github.com:lukas-reineke/indent-blankline.nvim.git
+[submodule "pack/edit/start/nvim-ts-context-commentstring"]
+	path = pack/edit/start/nvim-ts-context-commentstring
+	url = git@github.com:JoosepAlviste/nvim-ts-context-commentstring.git

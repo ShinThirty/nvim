@@ -109,12 +109,15 @@ cmp.setup {
       end,
     },
   },
-  sources = cmp.config.sources({
+  sources = cmp.config.sources {
     { name = "nvim_lsp" },
+    { name = "tags" },
+    { name = "treesitter" },
     { name = "ultisnips" }, -- For ultisnips users.
-  }, {
+    { name = "calc" },
+    { name = "rg", keyword_length = 3 },
     { name = "buffer" },
-  }),
+  },
   formatting = {
     format = lspkind.cmp_format {
       mode = "symbol", -- show only symbol annotations
@@ -142,9 +145,8 @@ cmp.setup.cmdline("/", {
 -- Use cmdline & path source for ':'.
 cmp.setup.cmdline(":", {
   completion = { autocomplete = false },
-  sources = cmp.config.sources({
+  sources = cmp.config.sources {
     { name = "path" },
-  }, {
     { name = "cmdline" },
-  }),
+  },
 })
