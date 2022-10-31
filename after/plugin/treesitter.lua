@@ -29,3 +29,5 @@ ts.setup {
     enable_autocmd = false,
   },
 }
+
+require("treesitter-context").setup()

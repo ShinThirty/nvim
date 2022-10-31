@@ -160,3 +160,6 @@
 [submodule "pack/edit/start/nvim-ts-context-commentstring"]
 	path = pack/edit/start/nvim-ts-context-commentstring
 	url = git@github.com:JoosepAlviste/nvim-ts-context-commentstring.git
+[submodule "pack/code/start/nvim-treesitter-context"]
+	path = pack/code/start/nvim-treesitter-context
+	url = git@github.com:nvim-treesitter/nvim-treesitter-context.git
