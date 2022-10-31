@@ -169,3 +169,9 @@
 [submodule "pack/edit/start/hlslens"]
 	path = pack/edit/start/hlslens
 	url = git@github.com:kevinhwang91/nvim-hlslens.git
+[submodule "pack/edit/start/wordmotion"]
+	path = pack/edit/start/wordmotion
+	url = git@github.com:chaoren/vim-wordmotion.git
+[submodule "pack/edit/start/move"]
+	path = pack/edit/start/move
+	url = git@github.com:fedepujol/move.nvim.git
