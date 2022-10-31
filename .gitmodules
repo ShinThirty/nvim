@@ -49,9 +49,6 @@
 [submodule "pack/ui/start/lspsaga"]
 	path = pack/ui/start/lspsaga
 	url = git@github.com:glepnir/lspsaga.nvim.git
-[submodule "pack/ui/start/colorizer"]
-	path = pack/ui/start/colorizer
-	url = git@github.com:norcalli/nvim-colorizer.lua.git
 [submodule "pack/ui/start/impatient"]
 	path = pack/ui/start/impatient
 	url = git@github.com:lewis6991/impatient.nvim.git
@@ -163,3 +160,9 @@
 [submodule "pack/code/start/nvim-treesitter-context"]
 	path = pack/code/start/nvim-treesitter-context
 	url = git@github.com:nvim-treesitter/nvim-treesitter-context.git
+[submodule "pack/edit/start/csv"]
+	path = pack/edit/start/csv
+	url = git@github.com:chrisbra/csv.vim.git
+[submodule "pack/ui/start/colorizer"]
+	path = pack/ui/start/colorizer
+	url = git@github.com:NvChad/nvim-colorizer.lua.git
