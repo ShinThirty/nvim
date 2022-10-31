@@ -181,3 +181,9 @@
 [submodule "pack/ui/start/todo-comments"]
 	path = pack/ui/start/todo-comments
 	url = git@github.com:folke/todo-comments.nvim.git
+[submodule "pack/code/start/bqf"]
+	path = pack/code/start/bqf
+	url = git@github.com:kevinhwang91/nvim-bqf.git
+[submodule "pack/util/start/fzf"]
+	path = pack/util/start/fzf
+	url = git@github.com:junegunn/fzf.git
