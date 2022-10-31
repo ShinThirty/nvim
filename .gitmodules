@@ -175,3 +175,15 @@
 [submodule "pack/edit/start/move"]
 	path = pack/edit/start/move
 	url = git@github.com:fedepujol/move.nvim.git
+[submodule "pack/edit/start/endwise"]
+	path = pack/edit/start/endwise
+	url = git@github.com:tpope/vim-endwise.git
+[submodule "pack/util/start/startuptime"]
+	path = pack/util/start/startuptime
+	url = git@github.com:dstein64/vim-startuptime.git
+[submodule "pack/ui/start/todo-comments"]
+	path = pack/ui/start/todo-comments
+	url = git@github.com:folke/todo-comments.nvim.git
+[submodule "pack/ui/start/minimap"]
+	path = pack/ui/start/minimap
+	url = git@github.com:wfxr/minimap.vim.git
