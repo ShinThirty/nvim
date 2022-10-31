@@ -166,3 +166,6 @@
 [submodule "pack/ui/start/colorizer"]
 	path = pack/ui/start/colorizer
 	url = git@github.com:NvChad/nvim-colorizer.lua.git
+[submodule "pack/edit/start/hlslens"]
+	path = pack/edit/start/hlslens
+	url = git@github.com:kevinhwang91/nvim-hlslens.git
