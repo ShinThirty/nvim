@@ -4,12 +4,6 @@
 [submodule "pack/ui/start/web-devicons"]
 	path = pack/ui/start/web-devicons
 	url = git@github.com:nvim-tree/nvim-web-devicons.git
-[submodule "pack/ui/start/lualine"]
-	path = pack/ui/start/lualine
-	url = git@github.com:nvim-lualine/lualine.nvim.git
-[submodule "pack/colorscheme/start/gruvbox"]
-	path = pack/colorscheme/start/gruvbox
-	url = git@github.com:ellisonleao/gruvbox.nvim.git
 [submodule "pack/edit/start/ReplaceWithRegister"]
 	path = pack/edit/start/ReplaceWithRegister
 	url = git@github.com:vim-scripts/ReplaceWithRegister.git
@@ -103,9 +97,6 @@
 [submodule "pack/ui/start/tagbar"]
 	path = pack/ui/start/tagbar
 	url = git@github.com:preservim/tagbar.git
-[submodule "pack/ui/start/lsp-colors"]
-	path = pack/ui/start/lsp-colors
-	url = git@github.com:folke/lsp-colors.nvim.git
 [submodule "pack/ui/start/undotree"]
 	path = pack/ui/start/undotree
 	url = git@github.com:mbbill/undotree.git
@@ -139,3 +130,15 @@
 [submodule "pack/ui/start/illuminate"]
 	path = pack/ui/start/illuminate
 	url = git@github.com:RRethy/vim-illuminate.git
+[submodule "pack/colorscheme/start/gruvbox-baby"]
+	path = pack/colorscheme/start/gruvbox-baby
+	url = git@github.com:luisiacc/gruvbox-baby.git
+[submodule "pack/ui/start/feline"]
+	path = pack/ui/start/feline
+	url = git@github.com:feline-nvim/feline.nvim.git
+[submodule "pack/ui/start/navic"]
+	path = pack/ui/start/navic
+	url = git@github.com:SmiteshP/nvim-navic.git
+[submodule "pack/ui/start/cokeline"]
+	path = pack/ui/start/cokeline
+	url = git@github.com:noib3/nvim-cokeline.git
