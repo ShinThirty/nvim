@@ -181,6 +181,3 @@
 [submodule "pack/ui/start/todo-comments"]
 	path = pack/ui/start/todo-comments
 	url = git@github.com:folke/todo-comments.nvim.git
-[submodule "pack/ui/start/minimap"]
-	path = pack/ui/start/minimap
-	url = git@github.com:wfxr/minimap.vim.git
