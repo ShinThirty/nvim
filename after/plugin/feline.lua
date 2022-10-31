@@ -79,6 +79,7 @@ force_inactive.filetypes = {
   "startify",
   "fugitive",
   "fugitiveblame",
+  "alpha",
 }
 
 force_inactive.buftypes = {
