@@ -80,6 +80,7 @@ force_inactive.filetypes = {
   "fugitive",
   "fugitiveblame",
   "alpha",
+  "dirvish",
 }
 
 force_inactive.buftypes = {

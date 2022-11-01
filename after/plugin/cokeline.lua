@@ -83,7 +83,7 @@ local components = {
 
   close_or_unsaved = {
     text = function(buffer) return buffer.is_modified and "●" or "" end,
-    fg = function(buffer) return buffer.is_modified and nil end,
+    fg = function(buffer) return buffer.is_modified and "#282828" or nil end,
     delete_buffer_on_left_click = true,
     truncation = { priority = 1 },
   },
@@ -105,7 +105,7 @@ require("cokeline").setup {
   -- Gruvbox
   default_hl = {
     fg = function(buffer) return buffer.is_focused and "#282828" or "#a89984" end,
-    bg = function(buffer) return buffer.is_focused and "#89b482" or "#4e4e4e" end,
+    bg = function(buffer) return buffer.is_focused and "#a9b665" or "#4e4e4e" end,
   },
   components = {
     components.separator,
