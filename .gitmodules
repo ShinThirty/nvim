@@ -187,3 +187,9 @@
 [submodule "pack/util/start/fzf"]
 	path = pack/util/start/fzf
 	url = git@github.com:junegunn/fzf.git
+[submodule "pack/ui/start/fidget"]
+	path = pack/ui/start/fidget
+	url = git@github.com:j-hui/fidget.nvim.git
+[submodule "pack/session/start/session-manager"]
+	path = pack/session/start/session-manager
+	url = git@github.com:Shatur/neovim-session-manager.git

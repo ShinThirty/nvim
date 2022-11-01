@@ -146,6 +146,7 @@ local buttons = {
     { type = "text", val = "Quick links", opts = { hl = "Constant", position = "center" } },
     { type = "padding", val = 1 },
     dashboard.button("e", "  New file", ":ene<CR>"),
+    dashboard.button("s", "  Open last session", ":SessionManager load_last_session<CR>"),
     dashboard.button("o", "ﭯ  Recently opened files", ":FzfLua oldfiles<CR>"),
     dashboard.button("f", "  Find file", ":FzfLua files<CR>"),
     dashboard.button("r", "  Find word", ":FzfLua grep<CR>"),
