@@ -46,9 +46,6 @@
 [submodule "pack/lib/start/plenary"]
 	path = pack/lib/start/plenary
 	url = git@github.com:nvim-lua/plenary.nvim.git
-[submodule "pack/ui/start/lspsaga"]
-	path = pack/ui/start/lspsaga
-	url = git@github.com:glepnir/lspsaga.nvim.git
 [submodule "pack/ui/start/impatient"]
 	path = pack/ui/start/impatient
 	url = git@github.com:lewis6991/impatient.nvim.git
