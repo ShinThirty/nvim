@@ -100,9 +100,6 @@
 [submodule "pack/util/start/eunuch"]
 	path = pack/util/start/eunuch
 	url = git@github.com:tpope/vim-eunuch.git
-[submodule "pack/util/start/dirvish"]
-	path = pack/util/start/dirvish
-	url = git@github.com:justinmk/vim-dirvish.git
 [submodule "pack/util/start/unimpaired"]
 	path = pack/util/start/unimpaired
 	url = git@github.com:tpope/vim-unimpaired.git
@@ -193,3 +190,6 @@
 [submodule "pack/session/start/session-manager"]
 	path = pack/session/start/session-manager
 	url = git@github.com:Shatur/neovim-session-manager.git
+[submodule "pack/util/start/dirbuf"]
+	path = pack/util/start/dirbuf
+	url = git@github.com:elihunter173/dirbuf.nvim.git
