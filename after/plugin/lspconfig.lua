@@ -35,7 +35,10 @@ keymap("n", "gi", "<cmd>lua vim.lsp.buf.implementation()<CR>")
 -- References
 keymap("n", "gh", "<cmd>lua vim.lsp.buf.references()<CR>")
 -- Rename
-keymap("n", "<leader>re", "<cmd>lua vim.lsp.buf.rename()<CR>")
+require("inc_rename").setup {
+  input_buffer_type = "dressing",
+}
+keymap("n", "<leader>re", ":IncRename ")
 -- Signature Help
 keymap("n", "<leader>sh", [[<cmd>lua vim.lsp.buf.signature_help()<CR>]])
 -- Workspace Symbol

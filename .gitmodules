@@ -199,3 +199,12 @@
 [submodule "pack/ui/start/lsp_signature"]
 	path = pack/ui/start/lsp_signature
 	url = git@github.com:ray-x/lsp_signature.nvim.git
+[submodule "pack/ui/start/dressing"]
+	path = pack/ui/start/dressing
+	url = git@github.com:stevearc/dressing.nvim.git
+[submodule "pack/ui/start/notify"]
+	path = pack/ui/start/notify
+	url = git@github.com:rcarriga/nvim-notify.git
+[submodule "pack/edit/start/inc-rename"]
+	path = pack/edit/start/inc-rename
+	url = git@github.com:smjonas/inc-rename.nvim.git
