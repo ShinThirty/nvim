@@ -193,3 +193,6 @@
 [submodule "pack/ui/start/symbols-outline"]
 	path = pack/ui/start/symbols-outline
 	url = git@github.com:simrat39/symbols-outline.nvim.git
+[submodule "pack/ui/start/lightbulb"]
+	path = pack/ui/start/lightbulb
+	url = git@github.com:kosayoda/nvim-lightbulb.git
