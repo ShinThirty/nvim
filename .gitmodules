@@ -211,3 +211,9 @@
 [submodule "pack/ui/start/goto-preview"]
 	path = pack/ui/start/goto-preview
 	url = git@github.com:rmagatti/goto-preview.git
+[submodule "pack/ui/start/code-action-menu"]
+	path = pack/ui/start/code-action-menu
+	url = git@github.com:weilbith/nvim-code-action-menu.git
+[submodule "pack/ui/start/custom-diagnostic-highlight"]
+	path = pack/ui/start/custom-diagnostic-highlight
+	url = git@github.com:Kasama/nvim-custom-diagnostic-highlight.git

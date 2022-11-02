@@ -5,7 +5,7 @@ local navic = require "nvim-navic"
 local keymap = function(mode, lhs, rhs) vim.keymap.set(mode, lhs, rhs, { silent = true }) end
 
 -- Code Action
-keymap({ "n", "v" }, "<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<CR>")
+keymap({ "n", "v" }, "<leader>ca", "<cmd>CodeActionMenu<CR>")
 -- Code Lens
 keymap("n", "<leader>cl", "<cmd>lua vim.lsp.codelens.run()<CR>")
 -- Definition
