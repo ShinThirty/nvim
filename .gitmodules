@@ -196,3 +196,6 @@
 [submodule "pack/ui/start/lightbulb"]
 	path = pack/ui/start/lightbulb
 	url = git@github.com:kosayoda/nvim-lightbulb.git
+[submodule "pack/ui/start/lsp_signature"]
+	path = pack/ui/start/lsp_signature
+	url = git@github.com:ray-x/lsp_signature.nvim.git
