@@ -3,10 +3,48 @@ local capabilities = require("cmp_nvim_lsp").default_capabilities()
 local lspconfig = require "lspconfig"
 local navic = require "nvim-navic"
 local saga = require "lspsaga"
+local saga_diagnostic = require "lspsaga.diagnostic"
 saga.init_lsp_saga()
 
 local keymap = function(mode, lhs, rhs) vim.keymap.set(mode, lhs, rhs, { silent = true }) end
 
+-- Code Action
+keymap({ "n", "v" }, "<leader>ca", "<cmd>Lspsaga code_action<CR>")
+-- Code Lens
+keymap("n", "<leader>cl", "<cmd>lua vim.lsp.codelens.run()<CR>")
+-- Definition
+keymap("n", "gd", "<cmd>Lspsaga peek_definition<CR>")
+keymap("n", "gD", "<cmd>lua vim.lsp.buf.definition()<CR>")
+-- Show line diagnostics
+keymap("n", "<leader>ld", "<cmd>Lspsaga show_line_diagnostics<CR>")
+-- Show cursor diagnostics
+keymap("n", "<leader>cd", "<cmd>Lspsaga show_cursor_diagnostics<CR>")
+-- Diagnsotic jump can use `<c-o>` to jump back
+keymap("n", "[d", "<cmd>Lspsaga diagnostic_jump_prev<CR>")
+keymap("n", "]d", "<cmd>Lspsaga diagnostic_jump_next<CR>")
+-- Only jump to error
+keymap("n", "[E", function() saga_diagnostic.goto_prev { severity = vim.diagnostic.severity.ERROR } end)
+keymap("n", "]E", function() saga_diagnostic.goto_next { severity = vim.diagnostic.severity.ERROR } end)
+keymap("n", "<leader>aa", [[<cmd>lua vim.diagnostic.setqflist()<CR>]]) -- all workspace diagnostics
+keymap("n", "<leader>ae", [[<cmd>lua vim.diagnostic.setqflist({severity = "E"})<CR>]]) -- all workspace errors
+keymap("n", "<leader>aw", [[<cmd>lua vim.diagnostic.setqflist({severity = "W"})<CR>]]) -- all workspace warnings
+keymap("n", "<leader>d", [[<cmd>lua vim.diagnostic.setloclist()<CR>]]) -- buffer diagnostics only
+-- Formatting
+keymap({ "n", "x" }, "<leader>f", "<cmd>lua vim.lsp.buf.format { async = true }<CR>")
+-- Document Symbol
+keymap("n", "<leader>sd", "<cmd>lua vim.lsp.buf.document_symbol()<CR>")
+-- Hover Doc
+keymap("n", "K", "<cmd>Lspsaga hover_doc<CR>")
+-- Implementation and Reference
+keymap("n", "gh", "<cmd>Lspsaga lsp_finder<CR>")
+-- Outline
+keymap("n", "<leader>o", "<cmd>LSoutlineToggle<CR>")
+-- Rename
+keymap("n", "<leader>re", "<cmd>Lspsaga rename<CR>")
+-- Signature Help
+keymap("n", "<leader>sh", [[<cmd>lua vim.lsp.buf.signature_help()<CR>]])
+-- Workspace Symbol
+keymap("n", "<leader>sw", "<cmd>lua vim.lsp.buf.workspace_symbol()<CR>")
 -- Float terminal
 keymap("n", "<leader>t", "<cmd>Lspsaga open_floaterm<CR>")
 -- Close floaterm
@@ -14,67 +52,7 @@ keymap("t", "<leader>t", [[<C-\><C-n><cmd>Lspsaga close_floaterm<CR>]])
 
 local on_attach = function(client, bufnr)
   local sc = client.server_capabilities
-
-  -- Code Action
-  if sc.codeActionProvider then keymap({ "n", "v" }, "<leader>ca", "<cmd>Lspsaga code_action<CR>") end
-
-  -- Code Lens
-  if sc.codeLensProvider then keymap("n", "<leader>cl", "<cmd>lua vim.lsp.codelens.run()<CR>") end
-
-  -- Definition
-  if sc.definitionProvider or sc.declarationProvider then
-    keymap("n", "gd", "<cmd>Lspsaga peek_definition<CR>")
-    keymap("n", "gD", "<cmd>lua vim.lsp.buf.definition()<CR>")
-  end
-
-  -- Show line diagnostics
-  keymap("n", "<leader>ld", "<cmd>Lspsaga show_line_diagnostics<CR>")
-
-  -- Show cursor diagnostics
-  keymap("n", "<leader>cd", "<cmd>Lspsaga show_cursor_diagnostics<CR>")
-
-  -- Diagnsotic jump can use `<c-o>` to jump back
-  keymap("n", "[d", "<cmd>Lspsaga diagnostic_jump_prev<CR>")
-  keymap("n", "]d", "<cmd>Lspsaga diagnostic_jump_next<CR>")
-
-  local saga_diagnostic = require "lspsaga.diagnostic"
-  -- Only jump to error
-  keymap("n", "[E", function() saga_diagnostic.goto_prev { severity = vim.diagnostic.severity.ERROR } end)
-  keymap("n", "]E", function() saga_diagnostic.goto_next { severity = vim.diagnostic.severity.ERROR } end)
-
-  keymap("n", "<leader>aa", [[<cmd>lua vim.diagnostic.setqflist()<CR>]]) -- all workspace diagnostics
-  keymap("n", "<leader>ae", [[<cmd>lua vim.diagnostic.setqflist({severity = "E"})<CR>]]) -- all workspace errors
-  keymap("n", "<leader>aw", [[<cmd>lua vim.diagnostic.setqflist({severity = "W"})<CR>]]) -- all workspace warnings
-  keymap("n", "<leader>d", [[<cmd>lua vim.diagnostic.setloclist()<CR>]]) -- buffer diagnostics only
-
-  -- Formatting
-  if sc.documentFormattingProvider then keymap("n", "<leader>f", "<cmd>lua vim.lsp.buf.format { async = true }<CR>") end
-  if sc.documentRangeFormattingProvider then
-    keymap("x", "<leader>f", "<cmd>lua vim.lsp.buf.format { async = true }<CR>")
-  end
-
-  -- Document Symbol
-  if sc.documentSymbolProvider then
-    keymap("n", "<leader>sd", "<cmd>lua vim.lsp.buf.document_symbol()<CR>")
-    navic.attach(client, bufnr)
-  end
-
-  -- Hover Doc
-  if sc.hoverProvider then keymap("n", "K", "<cmd>Lspsaga hover_doc<CR>") end
-
-  -- Implementation and Reference
-  if sc.implementationProvider or sc.referencesProvider then keymap("n", "gh", "<cmd>Lspsaga lsp_finder<CR>") end
-
-  -- Outline
-  keymap("n", "<leader>o", "<cmd>LSoutlineToggle<CR>")
-
-  -- Rename
-  if sc.renameProvider then keymap("n", "<leader>re", "<cmd>Lspsaga rename<CR>") end
-
-  if sc.signatureHelpProvider then keymap("n", "<leader>sh", [[<cmd>lua vim.lsp.buf.signature_help()<CR>]]) end
-
-  -- Workspace Symbol
-  if sc.workspaceSymbolProvider then keymap("n", "<leader>sw", "<cmd>lua vim.lsp.buf.workspace_symbol()<CR>") end
+  if sc.documentSymbolProvider then navic.attach(client, bufnr) end
 end
 
 -- bashls
