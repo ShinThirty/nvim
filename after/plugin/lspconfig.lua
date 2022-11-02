@@ -9,7 +9,7 @@ keymap({ "n", "v" }, "<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<CR>")
 -- Code Lens
 keymap("n", "<leader>cl", "<cmd>lua vim.lsp.codelens.run()<CR>")
 -- Definition
-keymap("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>")
+keymap("n", "gD", "<cmd>lua vim.lsp.buf.definition()<CR>")
 -- Diagnsotic jump can use `<c-o>` to jump back
 keymap("n", "[d", "<cmd>lua vim.diagnostic.goto_prev { wrap = false }<CR>")
 keymap("n", "]d", "<cmd>lua vim.diagnostic.goto_next { wrap = false }<CR>")

@@ -208,3 +208,6 @@
 [submodule "pack/edit/start/inc-rename"]
 	path = pack/edit/start/inc-rename
 	url = git@github.com:smjonas/inc-rename.nvim.git
+[submodule "pack/ui/start/goto-preview"]
+	path = pack/ui/start/goto-preview
+	url = git@github.com:rmagatti/goto-preview.git
