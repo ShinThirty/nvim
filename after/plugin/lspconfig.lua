@@ -34,8 +34,6 @@ keymap("n", "K", "<cmd>lua vim.lsp.buf.hover()<CR>")
 keymap("n", "gi", "<cmd>lua vim.lsp.buf.implementation()<CR>")
 -- References
 keymap("n", "gh", "<cmd>lua vim.lsp.buf.references()<CR>")
--- Outline
-keymap("n", "<leader>o", "<cmd>LSoutlineToggle<CR>")
 -- Rename
 keymap("n", "<leader>re", "<cmd>lua vim.lsp.buf.rename()<CR>")
 -- Signature Help

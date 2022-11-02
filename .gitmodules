@@ -190,3 +190,6 @@
 [submodule "pack/util/start/dirbuf"]
 	path = pack/util/start/dirbuf
 	url = git@github.com:elihunter173/dirbuf.nvim.git
+[submodule "pack/ui/start/symbols-outline"]
+	path = pack/ui/start/symbols-outline
+	url = git@github.com:simrat39/symbols-outline.nvim.git
