@@ -4,9 +4,6 @@
 [submodule "pack/ui/start/web-devicons"]
 	path = pack/ui/start/web-devicons
 	url = git@github.com:nvim-tree/nvim-web-devicons.git
-[submodule "pack/edit/start/ReplaceWithRegister"]
-	path = pack/edit/start/ReplaceWithRegister
-	url = git@github.com:vim-scripts/ReplaceWithRegister.git
 [submodule "pack/edit/start/Comment"]
 	path = pack/edit/start/Comment
 	url = git@github.com:numToStr/Comment.nvim.git
@@ -55,9 +52,6 @@
 [submodule "pack/edit/start/easy-align"]
 	path = pack/edit/start/easy-align
 	url = git@github.com:junegunn/vim-easy-align.git
-[submodule "pack/edit/start/exchange"]
-	path = pack/edit/start/exchange
-	url = git@github.com:tommcdo/vim-exchange.git
 [submodule "pack/ui/start/fzf-lua"]
 	path = pack/ui/start/fzf-lua
 	url = git@github.com:ibhagwan/fzf-lua.git
@@ -220,3 +214,9 @@
 [submodule "pack/ui/start/lsp_lines"]
 	path = pack/ui/start/lsp_lines
 	url = git@git.sr.ht:~whynothugo/lsp_lines.nvim
+[submodule "pack/edit/start/substitute"]
+	path = pack/edit/start/substitute
+	url = git@github.com:gbprod/substitute.nvim.git
+[submodule "pack/edit/start/abolish"]
+	path = pack/edit/start/abolish
+	url = git@github.com:tpope/vim-abolish.git
