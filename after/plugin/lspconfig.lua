@@ -27,7 +27,7 @@ keymap("n", "<leader>d", [[<cmd>lua vim.diagnostic.setloclist()<CR>]])
 -- Formatting
 keymap({ "n", "x" }, "<leader>f", "<cmd>lua vim.lsp.buf.format { async = true }<CR>")
 -- Document Symbol
-keymap("n", "<leader>sd", "<cmd>lua vim.lsp.buf.document_symbol()<CR>")
+keymap("n", "<leader>dcs", "<cmd>lua vim.lsp.buf.document_symbol()<CR>")
 -- Hover Doc
 keymap("n", "K", "<cmd>lua vim.lsp.buf.hover()<CR>")
 -- Implementation
@@ -42,7 +42,7 @@ keymap("n", "<leader>re", ":IncRename ")
 -- Signature Help
 keymap("n", "<leader>sh", [[<cmd>lua vim.lsp.buf.signature_help()<CR>]])
 -- Workspace Symbol
-keymap("n", "<leader>sw", "<cmd>lua vim.lsp.buf.workspace_symbol()<CR>")
+keymap("n", "<leader>wss", "<cmd>lua vim.lsp.buf.workspace_symbol()<CR>")
 
 local on_attach = function(client, bufnr)
   local sc = client.server_capabilities
