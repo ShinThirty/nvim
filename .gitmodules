@@ -220,3 +220,6 @@
 [submodule "pack/edit/start/abolish"]
 	path = pack/edit/start/abolish
 	url = git@github.com:tpope/vim-abolish.git
+[submodule "pack/util/start/which-key"]
+	path = pack/util/start/which-key
+	url = git@github.com:folke/which-key.nvim.git
