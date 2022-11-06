@@ -223,3 +223,6 @@
 [submodule "pack/util/start/which-key"]
 	path = pack/util/start/which-key
 	url = git@github.com:folke/which-key.nvim.git
+[submodule "pack/lang/start/metals"]
+	path = pack/lang/start/metals
+	url = git@github.com:scalameta/nvim-metals.git

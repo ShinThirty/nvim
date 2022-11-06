@@ -1,6 +1,8 @@
 local ts = require "nvim-treesitter.configs"
 
 ts.setup {
+  -- A list of parser names, or "all"
+  ensure_installed = { "scala" },
   highlight = {
     -- `false` will disable the whole extension
     enable = true,
