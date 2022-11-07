@@ -20,6 +20,9 @@ ts.setup {
     -- Instead of true it can also be a list of languages
     additional_vim_regex_highlighting = false,
   },
+  incremental_selection = {
+    enable = true,
+  },
   indent = {
     enable = true,
   },
@@ -29,6 +32,88 @@ ts.setup {
   context_commentstring = {
     enable = true,
     enable_autocmd = false,
+  },
+  textobjects = {
+    select = {
+      enable = true,
+
+      -- Automatically jump forward to textobj, similar to targets.vim
+      lookahead = true,
+
+      keymaps = {
+        -- You can use the capture groups defined in textobjects.scm
+        ["aatt"] = { query = "@attribute.outer", desc = "Select outer part of a attribute region" },
+        ["iatt"] = { query = "@attribute.inner", desc = "Select inner part of a attribute region" },
+        ["ablk"] = { query = "@block.outer", desc = "Select outer part of a block region" },
+        ["iblk"] = { query = "@block.inner", desc = "Select inner part of a block region" },
+        ["acll"] = { query = "@call.outer", desc = "Select outer part of a call region" },
+        ["icll"] = { query = "@call.inner", desc = "Select inner part of a call region" },
+        ["acls"] = { query = "@class.outer", desc = "Select outer part of a class region" },
+        ["icls"] = { query = "@class.inner", desc = "Select inner part of a class region" },
+        ["acom"] = { query = "@comment.outer", desc = "Select outer part of a comment region" },
+        ["acon"] = { query = "@conditional.outer", desc = "Select outer part of a conditional region" },
+        ["icon"] = { query = "@conditional.inner", desc = "Select inner part of a conditional region" },
+        ["afrm"] = { query = "@frame.outer", desc = "Select outer part of a frame region" },
+        ["ifrm"] = { query = "@frame.inner", desc = "Select inner part of a frame region" },
+        ["afun"] = { query = "@function.outer", desc = "Select outer part of a function region" },
+        ["ifun"] = { query = "@function.inner", desc = "Select inner part of a function region" },
+        ["alop"] = { query = "@loop.outer", desc = "Select outer part of a loop region" },
+        ["ilop"] = { query = "@loop.inner", desc = "Select inner part of a loop region" },
+        ["apar"] = { query = "@parameter.outer", desc = "Select outer part of a parameter region" },
+        ["ipar"] = { query = "@parameter.inner", desc = "Select inner part of a parameter region" },
+        ["iscp"] = { query = "@scopename.inner", desc = "Select inner part of a scopename region" },
+        ["astm"] = { query = "@statement.outer", desc = "Select outer part of a statement region" },
+      },
+      selection_modes = {
+        ["@block.outer"] = "<c-v>", -- blockwise
+        ["@block.inner"] = "<c-v>", -- blockwise
+        ["@function.outer"] = "V", -- linewise
+        ["@function.inner"] = "V", -- linewise
+        ["@class.outer"] = "<c-v>", -- blockwise
+        ["@class.inner"] = "<c-v>", -- blockwise
+      },
+    },
+    swap = {
+      enable = true,
+      swap_next = {
+        ["<leader><leader>sp"] = "@parameter.outer",
+        ["<leader><leader>sf"] = "@function.outer",
+        ["<leader><leader>sc"] = "@class.outer",
+      },
+      swap_previous = {
+        ["<leader><leader>sP"] = "@parameter.outer",
+        ["<leader><leader>sF"] = "@function.outer",
+        ["<leader><leader>sC"] = "@class.outer",
+      },
+    },
+    move = {
+      enable = true,
+      set_jumps = true, -- whether to set jumps in the jumplist
+      goto_next_start = {
+        ["]m"] = "@function.outer",
+        ["]]"] = "@class.outer",
+      },
+      goto_next_end = {
+        ["]M"] = "@function.outer",
+        ["]["] = "@class.outer",
+      },
+      goto_previous_start = {
+        ["[m"] = "@function.outer",
+        ["[["] = "@class.outer",
+      },
+      goto_previous_end = {
+        ["[M"] = "@function.outer",
+        ["[]"] = "@class.outer",
+      },
+    },
+    lsp_interop = {
+      enable = true,
+      border = "rounded",
+      peek_definition_code = {
+        ["<leader>pfun"] = "@function.outer",
+        ["<leader>pcls"] = "@class.outer",
+      },
+    },
   },
 }
 
