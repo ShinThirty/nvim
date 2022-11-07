@@ -7,11 +7,6 @@ local function map(mode, lhs, rhs, opts)
 end
 
 ----------------------------------
--- OPTIONS -----------------------
-----------------------------------
-map("n", "<leader>ws", '<cmd>lua require"metals".hover_worksheet()<CR>')
-
-----------------------------------
 -- LSP Setup ---------------------
 ----------------------------------
 local metals_config = require("metals").bare_config()
@@ -21,6 +16,22 @@ metals_config.settings = {
 }
 -- metals_config.init_options.statusBarProvider = "on"
 metals_config.capabilities = require("cmp_nvim_lsp").default_capabilities()
+metals_config.tvp = {
+  panel_alignment = "right",
+  icons = {
+    enabled = true,
+  },
+}
+metals_config.on_attach = function(client, bufnr)
+  ----------------------------------
+  -- Metals specific key bindings --
+  ----------------------------------
+  map("n", "<leader>mtc", [[<cmd>lua require("metals").commands()<CR>]])
+  map("n", "<leader>mtr", [[<cmd>lua require("metals.tvp").reveal_in_tree()<CR>]])
+  map("n", "<leader>mtt", [[<cmd>lua require("metals.tvp").toggle_tree_view()<CR>]])
+
+  require("nvim-navic").attach(client, bufnr)
+end
 
 -- Autocmd that will actually be in charging of starting the whole thing
 local nvim_metals_group = api.nvim_create_augroup("nvim-metals", { clear = true })
