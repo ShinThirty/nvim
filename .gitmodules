@@ -214,9 +214,6 @@
 [submodule "pack/ui/start/lsp_lines"]
 	path = pack/ui/start/lsp_lines
 	url = git@git.sr.ht:~whynothugo/lsp_lines.nvim
-[submodule "pack/edit/start/substitute"]
-	path = pack/edit/start/substitute
-	url = git@github.com:gbprod/substitute.nvim.git
 [submodule "pack/edit/start/abolish"]
 	path = pack/edit/start/abolish
 	url = git@github.com:tpope/vim-abolish.git
@@ -226,3 +223,9 @@
 [submodule "pack/lang/start/metals"]
 	path = pack/lang/start/metals
 	url = git@github.com:scalameta/nvim-metals.git
+[submodule "pack/edit/start/subversive"]
+	path = pack/edit/start/subversive
+	url = git@github.com:svermeulen/vim-subversive.git
+[submodule "pack/edit/start/exchange"]
+	path = pack/edit/start/exchange
+	url = git@github.com:tommcdo/vim-exchange.git
