@@ -26,7 +26,7 @@ map("n", "<leader>aw", [[<cmd>lua vim.diagnostic.setqflist({severity = "W"})<CR>
 -- Buffer diagnostics only
 map("n", "<leader>al", [[<cmd>lua vim.diagnostic.setloclist()<CR>]])
 -- Formatting
-map({ "n", "x" }, "<leader>f", "<cmd>lua vim.lsp.buf.format { async = true }<CR>")
+map({ "n", "x" }, "<leader><leader>f", "<cmd>lua vim.lsp.buf.format { async = true }<CR>")
 -- Document Symbol
 map("n", "<leader>dcs", "<cmd>lua vim.lsp.buf.document_symbol()<CR>")
 -- Hover Doc

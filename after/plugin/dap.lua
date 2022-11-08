@@ -9,9 +9,13 @@ map("n", "<F11>", [[<cmd>lua require"dap".step_into()<CR>]])
 map("n", "<F12>", [[<cmd>lua require"dap".step_out()<CR>]])
 map("n", "<leader>b", [[<cmd>lua require"dap".toggle_breakpoint()<CR>]])
 map("n", "<leader>B", [[<Cmd>lua require"dap".set_breakpoint(vim.fn.input("Breakpoint condition: "))<CR>]])
-map("n", "<leader>lp", [[<Cmd>lua require"dap".set_breakpoint(nil, nil, vim.fn.input("Log point message: "))<CR>]])
+map(
+  "n",
+  "<leader><leader>b",
+  [[<Cmd>lua require"dap".set_breakpoint(nil, nil, vim.fn.input("Log point message: "))<CR>]]
+)
 map("n", "<leader>dr", [[<cmd>lua require"dap".repl.toggle()<CR>]])
 map("n", "<leader>dl", [[<cmd>lua require"dap".run_last()<CR>]])
 map("n", "<leader>dK", [[<cmd>lua require"dap.ui.widgets".hover()<CR>]])
 
-require("nvim-dap-virtual-text").setup()
+require("nvim-dap-virtual-text").setup {}

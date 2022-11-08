@@ -1,8 +1,7 @@
 local ts = require "nvim-treesitter.configs"
-
 ts.setup {
   -- A list of parser names, or "all"
-  ensure_installed = { "haskell", "go", "gomod", "gowork", "lua", "scala", "vim" },
+  ensure_installed = { "haskell", "go", "gomod", "gotmpl", "gowork", "lua", "scala", "vim" },
   highlight = {
     -- `false` will disable the whole extension
     enable = true,
@@ -115,6 +114,16 @@ ts.setup {
       },
     },
   },
+}
+
+local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
+parser_config.gotmpl = {
+  install_info = {
+    url = "https://github.com/ngalaiko/tree-sitter-go-template",
+    files = { "src/parser.c" },
+  },
+  filetype = "gotmpl",
+  used_by = { "gohtmltmpl", "gotexttmpl", "gotmpl" },
 }
 
 require("treesitter-context").setup()
