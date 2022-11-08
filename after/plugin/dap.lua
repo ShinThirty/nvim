@@ -13,3 +13,5 @@ map("n", "<leader>lp", [[<Cmd>lua require"dap".set_breakpoint(nil, nil, vim.fn.i
 map("n", "<leader>dr", [[<cmd>lua require"dap".repl.toggle()<CR>]])
 map("n", "<leader>dl", [[<cmd>lua require"dap".run_last()<CR>]])
 map("n", "<leader>dK", [[<cmd>lua require"dap.ui.widgets".hover()<CR>]])
+
+require("nvim-dap-virtual-text").setup()

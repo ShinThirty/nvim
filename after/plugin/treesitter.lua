@@ -2,7 +2,7 @@ local ts = require "nvim-treesitter.configs"
 
 ts.setup {
   -- A list of parser names, or "all"
-  ensure_installed = { "haskell", "lua", "scala", "vim" },
+  ensure_installed = { "haskell", "go", "gomod", "gowork", "lua", "scala", "vim" },
   highlight = {
     -- `false` will disable the whole extension
     enable = true,

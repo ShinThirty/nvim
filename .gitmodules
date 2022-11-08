@@ -244,3 +244,9 @@
 [submodule "pack/lang/start/haskell-tools"]
 	path = pack/lang/start/haskell-tools
 	url = git@github.com:MrcJkb/haskell-tools.nvim.git
+[submodule "pack/lang/start/go"]
+	path = pack/lang/start/go
+	url = git@github.com:ray-x/go.nvim.git
+[submodule "pack/ui/start/dap-virtual-text"]
+	path = pack/ui/start/dap-virtual-text
+	url = git@github.com:theHamsta/nvim-dap-virtual-text.git
