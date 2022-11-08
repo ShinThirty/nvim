@@ -241,3 +241,6 @@
 [submodule "pack/code/start/goto-breakpoints"]
 	path = pack/code/start/goto-breakpoints
 	url = git@github.com:ofirgall/goto-breakpoints.nvim.git
+[submodule "pack/lang/start/haskell-tools"]
+	path = pack/lang/start/haskell-tools
+	url = git@github.com:MrcJkb/haskell-tools.nvim.git
