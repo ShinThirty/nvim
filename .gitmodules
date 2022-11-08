@@ -232,3 +232,12 @@
 [submodule "pack/edit/start/treesitter-textobjects"]
 	path = pack/edit/start/treesitter-textobjects
 	url = git@github.com:nvim-treesitter/nvim-treesitter-textobjects.git
+[submodule "pack/code/start/dap"]
+	path = pack/code/start/dap
+	url = git@github.com:mfussenegger/nvim-dap.git
+[submodule "pack/code/start/cmp-dap"]
+	path = pack/code/start/cmp-dap
+	url = git@github.com:rcarriga/cmp-dap.git
+[submodule "pack/code/start/goto-breakpoints"]
+	path = pack/code/start/goto-breakpoints
+	url = git@github.com:ofirgall/goto-breakpoints.nvim.git

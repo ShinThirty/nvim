@@ -3,6 +3,7 @@ local t = function(str) return vim.api.nvim_replace_termcodes(str, true, true, t
 local cmp = require "cmp"
 local lspkind = require "lspkind"
 cmp.setup {
+  enabled = function() return vim.api.nvim_buf_get_option(0, "buftype") ~= "prompt" or require("cmp_dap").is_dap_buffer() end,
   snippet = {
     -- REQUIRED - you must specify a snippet engine
     expand = function(args)
@@ -131,6 +132,11 @@ cmp.setup {
 cmp.setup.filetype("gitcommit", {
   sources = cmp.config.sources {
     { name = "buffer" },
+  },
+})
+cmp.setup.filetype({ "dap-repl", "dapui_watches", "dapui_hover" }, {
+  sources = cmp.config.sources {
+    { name = "dap" },
   },
 })
 

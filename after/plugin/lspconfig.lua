@@ -23,7 +23,7 @@ keymap("n", "<leader>ae", [[<cmd>lua vim.diagnostic.setqflist({severity = "E"})<
 -- All workspace warnings
 keymap("n", "<leader>aw", [[<cmd>lua vim.diagnostic.setqflist({severity = "W"})<CR>]])
 -- Buffer diagnostics only
-keymap("n", "<leader>d", [[<cmd>lua vim.diagnostic.setloclist()<CR>]])
+keymap("n", "<leader>al", [[<cmd>lua vim.diagnostic.setloclist()<CR>]])
 -- Formatting
 keymap({ "n", "x" }, "<leader>f", "<cmd>lua vim.lsp.buf.format { async = true }<CR>")
 -- Document Symbol

@@ -4,15 +4,15 @@ xmap <leader>r <Plug>(SubversiveSubstitute)
 nmap <leader>rr <Plug>(SubversiveSubstituteLine)
 nmap <leader>R <Plug>(SubversiveSubstituteToEndOfLine)
 
-" Range substitute operator with vim-abolish
-nmap <leader>s <Plug>(SubversiveSubvertRange)
-xmap <leader>s <Plug>(SubversiveSubvertRange)
-nmap <leader>ss <Plug>(SubversiveSubvertWordRange)
+" Range substitute operator
+nmap <leader>s <Plug>(SubversiveSubstituteRange)
+xmap <leader>s <Plug>(SubversiveSubstituteRange)
+nmap <leader>ss <Plug>(SubversiveSubstituteWordRange)
 
-" Range substitute operator with content from default register with vim-abolish
-nmap <leader>ns <Plug>(SubversiveSubvertRangeNoPrompt)
-xmap <leader>ns <Plug>(SubversiveSubvertRangeNoPrompt)
-nmap <leader>nss <Plug>(SubversiveSubvertWordRangeNoPrompt)
+" Range substitute operator with content from default register
+nmap <leader>ns <Plug>(SubversiveSubstituteRangeNoPrompt)
+xmap <leader>ns <Plug>(SubversiveSubstituteRangeNoPrompt)
+nmap <leader>nss <Plug>(SubversiveSubstituteWordRangeNoPrompt)
 
 " Range substitute operator with confirmation
 nmap <leader>cs <Plug>(SubversiveSubstituteRangeConfirm)
