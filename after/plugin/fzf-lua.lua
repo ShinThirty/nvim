@@ -1,4 +1,5 @@
-local keymap = vim.keymap.set
+local utils = require "shinthirty.utils"
+local keymap = utils.map
 
 keymap("n", "<leader>fb", "<cmd>lua require('fzf-lua').builtin()<CR>", { silent = true })
 keymap("n", "<leader>ff", "<cmd>lua require('fzf-lua').files()<CR>", { silent = true })

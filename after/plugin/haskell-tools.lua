@@ -1,3 +1,4 @@
+local utils = require "shinthirty.utils"
 local ht = require "haskell-tools"
 ht.setup {
   hls = {
@@ -6,9 +7,9 @@ ht.setup {
       local opts = { noremap = true, silent = true, buffer = bufnr }
       -- haskell-language-server relies heavily on codeLenses,
       -- so auto-refresh (see advanced configuration) is enabled by default
-      vim.keymap.set("n", "<leader>hg", ht.hoogle.hoogle_signature, opts)
+      utils.map("n", "<leader>hg", ht.hoogle.hoogle_signature, opts)
 
-      require("nvim-navic").attach(client, bufnr)
+      utils.on_attach(client, bufnr)
     end,
   },
 }

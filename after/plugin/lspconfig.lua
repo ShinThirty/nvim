@@ -1,8 +1,9 @@
 -- Set up lspconfig.
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 local lspconfig = require "lspconfig"
-local navic = require "nvim-navic"
-local keymap = function(mode, lhs, rhs) vim.keymap.set(mode, lhs, rhs, { silent = true }) end
+local utils = require "shinthirty.utils"
+local keymap = function(mode, lhs, rhs) utils.map(mode, lhs, rhs, { silent = true }) end
+local on_attach = utils.on_attach
 
 -- Code Action
 keymap({ "n", "v" }, "<leader>ca", "<cmd>CodeActionMenu<CR>")
@@ -43,11 +44,6 @@ keymap("n", "<leader>re", ":IncRename ")
 keymap("n", "<leader>sh", [[<cmd>lua vim.lsp.buf.signature_help()<CR>]])
 -- Workspace Symbol
 keymap("n", "<leader>wss", "<cmd>lua vim.lsp.buf.workspace_symbol()<CR>")
-
-local on_attach = function(client, bufnr)
-  local sc = client.server_capabilities
-  if sc.documentSymbolProvider then navic.attach(client, bufnr) end
-end
 
 -- bashls
 -- https://github.com/mads-hartmann/bash-language-server

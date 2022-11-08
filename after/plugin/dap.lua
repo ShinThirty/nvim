@@ -1,12 +1,6 @@
-local api = vim.api
+local utils = require "shinthirty.utils"
+local map = utils.map
 
-local function map(mode, lhs, rhs, opts)
-  local options = { noremap = true }
-  if opts then options = vim.tbl_extend("force", options, opts) end
-  api.nvim_set_keymap(mode, lhs, rhs, options)
-end
-
--- DAP key mappings
 map("n", "<F5>", [[<cmd>lua require"dap".continue()<CR>]])
 map("n", "<F6>", [[<cmd>lua require"goto-breakpoints".next()<CR>]])
 map("n", "<F7>", [[<cmd>lua require"goto-breakpoints".prev()<CR>]])
