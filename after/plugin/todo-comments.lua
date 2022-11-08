@@ -1,3 +1,7 @@
+local map = require("shinthirty.utils").map
+local opts = { silent = true }
+
+map("n", "<leader>tq", "<cmd>TodoQuickFix<CR>", opts)
+map("n", "<leader>tl", "<cmd>TodoLocList<CR>", opts)
+
 require("todo-comments").setup()
-vim.keymap.set("n", "<leader>tq", "<cmd>TodoQuickFix<CR>", { silent = true })
-vim.keymap.set("n", "<leader>tl", "<cmd>TodoLocList<CR>", { silent = true })

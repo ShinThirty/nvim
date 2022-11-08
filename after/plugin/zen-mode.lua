@@ -1,4 +1,4 @@
-require("zen-mode").setup()
+local map = vim.keymap.set
+map("n", "<leader>z", "<cmd>ZenMode<CR>", { silent = true })
 
-local keymap = vim.keymap.set
-keymap("n", "<leader>z", "<cmd>ZenMode<CR>", { silent = true })
+require("zen-mode").setup()

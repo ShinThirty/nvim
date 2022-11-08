@@ -1,8 +1,9 @@
 local utils = require "shinthirty.utils"
-local keymap = utils.map
+local map = utils.map
+local opts = { silent = true }
 
-keymap("n", "<leader>fb", "<cmd>lua require('fzf-lua').builtin()<CR>", { silent = true })
-keymap("n", "<leader>ff", "<cmd>lua require('fzf-lua').files()<CR>", { silent = true })
-keymap("n", "<leader>fh", "<cmd>lua require('fzf-lua').oldfiles()<CR>", { silent = true })
-keymap("n", "<leader>fg", "<cmd>lua require('fzf-lua').grep()<CR>", { silent = true })
-keymap("n", "<leader>fv", "<cmd>lua require('fzf-lua').grep_visual()<CR>", { silent = true })
+map("n", "<leader>fb", "<cmd>lua require('fzf-lua').builtin()<CR>", opts)
+map("n", "<leader>ff", "<cmd>lua require('fzf-lua').files()<CR>", opts)
+map("n", "<leader>fh", "<cmd>lua require('fzf-lua').oldfiles()<CR>", opts)
+map("n", "<leader>fg", "<cmd>lua require('fzf-lua').grep()<CR>", opts)
+map("n", "<leader>fv", "<cmd>lua require('fzf-lua').grep_visual()<CR>", opts)

@@ -1,22 +1,12 @@
+local map = require("shinthirty.utils").map
+local kopts = { silent = true }
+
+map("n", "n", [[<Cmd>execute('normal! ' . v:count1 . 'n')<CR><Cmd>lua require('hlslens').start()<CR>]], kopts)
+map("n", "N", [[<Cmd>execute('normal! ' . v:count1 . 'N')<CR><Cmd>lua require('hlslens').start()<CR>]], kopts)
+map("n", "*", [[*<Cmd>lua require('hlslens').start()<CR>]], kopts)
+map("n", "#", [[#<Cmd>lua require('hlslens').start()<CR>]], kopts)
+map("n", "g*", [[g*<Cmd>lua require('hlslens').start()<CR>]], kopts)
+map("n", "g#", [[g#<Cmd>lua require('hlslens').start()<CR>]], kopts)
+map("n", "<Leader>l", ":noh<CR>", kopts)
+
 require("hlslens").setup()
-
-local kopts = { noremap = true, silent = true }
-
-vim.api.nvim_set_keymap(
-  "n",
-  "n",
-  [[<Cmd>execute('normal! ' . v:count1 . 'n')<CR><Cmd>lua require('hlslens').start()<CR>]],
-  kopts
-)
-vim.api.nvim_set_keymap(
-  "n",
-  "N",
-  [[<Cmd>execute('normal! ' . v:count1 . 'N')<CR><Cmd>lua require('hlslens').start()<CR>]],
-  kopts
-)
-vim.api.nvim_set_keymap("n", "*", [[*<Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap("n", "#", [[#<Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap("n", "g*", [[g*<Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap("n", "g#", [[g#<Cmd>lua require('hlslens').start()<CR>]], kopts)
-
-vim.api.nvim_set_keymap("n", "<Leader>l", ":noh<CR>", kopts)

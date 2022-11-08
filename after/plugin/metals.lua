@@ -1,10 +1,6 @@
-local api = vim.api
-
-local function map(mode, lhs, rhs, opts)
-  local options = { noremap = true }
-  if opts then options = vim.tbl_extend("force", options, opts) end
-  api.nvim_set_keymap(mode, lhs, rhs, options)
-end
+local utils = require "shinthirty.utils"
+local map = utils.map
+local on_attach = utils.on_attach
 
 ----------------------------------
 -- LSP Setup ---------------------
@@ -51,13 +47,14 @@ metals_config.on_attach = function(client, bufnr)
   map("n", "<leader>mtr", [[<cmd>lua require("metals.tvp").reveal_in_tree()<CR>]])
   map("n", "<leader>mtt", [[<cmd>lua require("metals.tvp").toggle_tree_view()<CR>]])
 
-  require("nvim-navic").attach(client, bufnr)
   metals.setup_dap()
+  on_attach(client, bufnr)
 end
 
 -- Autocmd that will actually be in charging of starting the whole thing
-local nvim_metals_group = api.nvim_create_augroup("nvim-metals", { clear = true })
-api.nvim_create_autocmd("FileType", {
+
+local nvim_metals_group = vim.api.nvim_create_augroup("nvim-metals", { clear = true })
+vim.api.nvim_create_autocmd("FileType", {
   pattern = { "scala", "sbt" },
   callback = function() metals.initialize_or_attach(metals_config) end,
   group = nvim_metals_group,
