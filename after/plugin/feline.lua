@@ -362,35 +362,6 @@ winbar_components.active[3][5] = {
   },
 }
 
--- INACTIVE
-
--- fileType
-winbar_components.inactive[1][1] = {
-  provider = "file_type",
-  hl = {
-    fg = "black",
-    bg = "cyan",
-    style = "bold",
-  },
-  left_sep = {
-    str = " ",
-    hl = {
-      fg = "NONE",
-      bg = "cyan",
-    },
-  },
-  right_sep = {
-    {
-      str = " ",
-      hl = {
-        fg = "NONE",
-        bg = "cyan",
-      },
-    },
-    " ",
-  },
-}
-
 require("feline").setup {
   theme = gruvbox,
   vi_mode_colors = vi_mode_colors,

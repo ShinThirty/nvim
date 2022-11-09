@@ -20,11 +20,27 @@ set wildmode=longest,list,full
 
 " keyboard shortcuts
 let mapleader = " "
-noremap <C-h> <C-w>h
-noremap <C-j> <C-w>j
-noremap <C-k> <C-w>k
-noremap <C-l> <C-w>l
-noremap <leader>sv :source $MYVIMRC<CR>:exe ":echo 'Configuration is reloaded'"<CR>
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+inoremap <C-h> <C-\><C-N><C-w>h
+inoremap <C-j> <C-\><C-N><C-w>j
+inoremap <C-k> <C-\><C-N><C-w>k
+inoremap <C-l> <C-\><C-N><C-w>l
+nnoremap <leader><leader>v :source $MYVIMRC<CR>:exe ":echo 'Configuration is reloaded'"<CR>
+
+" embedded terminal configurations
+autocmd TermOpen * startinsert
+autocmd TermOpen * setlocal statusline=%{b:term_title}
+autocmd TermOpen * setlocal nonumber
+autocmd TermClose * if !v:event.status | exe 'bdelete! '..expand('<abuf>') | endif
+tnoremap <Esc> <C-\><C-N>
+tnoremap <C-h> <C-\><C-N><C-w>h
+tnoremap <C-j> <C-\><C-N><C-w>j
+tnoremap <C-k> <C-\><C-N><C-w>k
+tnoremap <C-l> <C-\><C-N><C-w>l
+tnoremap <expr> <C-R> '<C-\><C-N>"'.nr2char(getchar()).'pi'
 
 " in case you forgot to sudo
 cnoremap w!! %!sudo tee > /dev/null %

@@ -39,9 +39,9 @@ map("n", "gh", "<cmd>lua vim.lsp.buf.references()<CR>")
 require("inc_rename").setup {
   input_buffer_type = "dressing",
 }
-map("n", "<leader>re", ":IncRename ")
+map("n", "<leader><leader>r", ":IncRename ")
 -- Signature Help
-map("n", "<leader>sh", [[<cmd>lua vim.lsp.buf.signature_help()<CR>]])
+map("n", "<leader><leader>h", [[<cmd>lua vim.lsp.buf.signature_help()<CR>]])
 -- Workspace Symbol
 map("n", "<leader>wss", "<cmd>lua vim.lsp.buf.workspace_symbol()<CR>")
 
