@@ -250,3 +250,6 @@
 [submodule "pack/ui/start/dap-virtual-text"]
 	path = pack/ui/start/dap-virtual-text
 	url = git@github.com:theHamsta/nvim-dap-virtual-text.git
+[submodule "pack/edit/start/asterisk"]
+	path = pack/edit/start/asterisk
+	url = git@github.com:haya14busa/vim-asterisk.git
