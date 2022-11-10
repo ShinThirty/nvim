@@ -79,6 +79,13 @@ lspconfig.sumneko_lua.setup {
   },
 }
 
+-- taplo
+-- https://taplo.tamasfe.dev/cli/usage/language-server.html
+lspconfig.taplo.setup {
+  on_attach = on_attach,
+  capabilities = capabilities,
+}
+
 -- vimls
 -- https://github.com/iamcco/vim-language-server
 lspconfig.vimls.setup {
@@ -89,10 +96,24 @@ lspconfig.vimls.setup {
 -- null-ls
 -- https://github.com/jose-elias-alvarez/null-ls.nvim
 local null_ls = require "null-ls"
+-- diagnostic sources
+local diagnostics = null_ls.builtins.diagnostics
+-- formatting sources
+local formatting = null_ls.builtins.formatting
 null_ls.setup {
   on_attach = on_attach,
   sources = {
-    null_ls.builtins.formatting.prettier,
-    null_ls.builtins.formatting.stylua,
+    formatting.prettier,
+
+    diagnostics.selene,
+    formatting.stylua,
+
+    diagnostics.shellcheck,
+    diagnostics.zsh,
+    formatting.beautysh,
+
+    formatting.taplo,
+
+    diagnostics.vint.with { extra_args = { "--enable-neovim" } },
   },
 }
