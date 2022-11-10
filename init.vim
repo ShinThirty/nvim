@@ -1,3 +1,5 @@
+scriptencoding utf-8
+
 " basic configurations
 set clipboard=unnamed                                        " yank and paste with the system clipboard
 set cursorline
@@ -19,7 +21,7 @@ set wildignore=log/**,node_modules/**,target/**,tmp/**,*.rbc
 set wildmode=longest,list,full
 
 " keyboard shortcuts
-let mapleader = " "
+let mapleader = ' '
 nnoremap <C-h> <C-w>h
 nnoremap <C-j> <C-w>j
 nnoremap <C-k> <C-w>k
@@ -31,10 +33,13 @@ inoremap <C-l> <C-\><C-N><C-w>l
 nnoremap <leader><leader>v :source $MYVIMRC<CR>:exe ":echo 'Configuration is reloaded'"<CR>
 
 " embedded terminal configurations
-autocmd TermOpen * startinsert
-autocmd TermOpen * setlocal statusline=%{b:term_title}
-autocmd TermOpen * setlocal nonumber
-autocmd TermClose * if !v:event.status | exe 'bdelete! '..expand('<abuf>') | endif
+augroup terminal_config
+  autocmd!
+  autocmd TermOpen * startinsert
+  autocmd TermOpen * setlocal statusline=%{b:term_title}
+  autocmd TermOpen * setlocal nonumber
+  autocmd TermClose * if !v:event.status | exe 'bdelete! '..expand('<abuf>') | endif
+augroup END
 tnoremap <Esc> <C-\><C-N>
 tnoremap <C-h> <C-\><C-N><C-w>h
 tnoremap <C-j> <C-\><C-N><C-w>j
@@ -45,18 +50,26 @@ tnoremap <expr> <C-R> '<C-\><C-N>"'.nr2char(getchar()).'pi'
 " in case you forgot to sudo
 cnoremap w!! %!sudo tee > /dev/null %
 
-" fdoc is yaml
-autocmd BufRead,BufNewFile *.fdoc set filetype=yaml
+augroup ftdetect_general
+  autocmd!
 
-" md is markdown
-autocmd BufRead,BufNewFile *.md set filetype=markdown
-autocmd BufRead,BufNewFile *.md set spell
+  " fdoc is yaml
+  autocmd BufRead,BufNewFile *.fdoc set filetype=yaml
 
-" gitconfig is gitconfig
-autocmd BufRead,BufNewFile gitconfig set filetype=gitconfig
+  " md is markdown
+  autocmd BufRead,BufNewFile *.md set filetype=markdown
+  autocmd BufRead,BufNewFile *.md set spell
 
-" automatically rebalance windows on vim resize
-autocmd VimResized * :wincmd =
+  " gitconfig is gitconfig
+  autocmd BufRead,BufNewFile gitconfig set filetype=gitconfig
+augroup END
+
+augroup window_size_adjustment
+  autocmd!
+
+  " automatically rebalance windows on vim resize
+  autocmd VimResized * :wincmd =
+augroup END
 
 " don't copy the contents of an overwritten selection.
 vnoremap p "_dP
