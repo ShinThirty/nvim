@@ -52,6 +52,13 @@ lspconfig.bashls.setup {
   capabilities = capabilities,
 }
 
+-- jsonls
+-- https://github.com/hrsh7th/vscode-langservers-extracted
+lspconfig.jsonls.setup {
+  on_attach = on_attach,
+  capabilities = capabilities,
+}
+
 -- sumneko_lua
 -- https://github.com/sumneko/lua-language-server
 lspconfig.sumneko_lua.setup {
@@ -92,6 +99,18 @@ lspconfig.vimls.setup {
   on_attach = on_attach,
   capabilities = capabilities,
 }
+
+-- yamlls
+-- https://github.com/redhat-developer/yaml-language-server
+local yaml_companion = require "yaml-companion"
+map("n", "<leader>ys", [[<cmd>lua require("yaml-companion").open_ui_select()<CR>]])
+local yamlls_config = yaml_companion.setup {
+  lspconfig = {
+    on_attach = on_attach,
+    capabilities = capabilities,
+  },
+}
+lspconfig.yamlls.setup(yamlls_config)
 
 -- null-ls
 -- https://github.com/jose-elias-alvarez/null-ls.nvim

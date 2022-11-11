@@ -253,3 +253,9 @@
 [submodule "pack/edit/start/asterisk"]
 	path = pack/edit/start/asterisk
 	url = git@github.com:haya14busa/vim-asterisk.git
+[submodule "pack/lang/start/jqx"]
+	path = pack/lang/start/jqx
+	url = git@github.com:gennaro-tedesco/nvim-jqx.git
+[submodule "pack/lang/start/yaml-companion"]
+	path = pack/lang/start/yaml-companion
+	url = git@github.com:someone-stole-my-name/yaml-companion.nvim.git
