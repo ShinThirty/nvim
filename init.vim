@@ -35,7 +35,6 @@ nnoremap <leader><leader>v :source $MYVIMRC<CR>:exe ":echo 'Configuration is rel
 " embedded terminal configurations
 augroup terminal_config
   autocmd!
-  autocmd TermOpen * startinsert
   autocmd TermOpen * setlocal statusline=%{b:term_title}
   autocmd TermOpen * setlocal nonumber
   autocmd TermClose * if !v:event.status | exe 'bdelete! '..expand('<abuf>') | endif
