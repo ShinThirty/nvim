@@ -259,3 +259,18 @@
 [submodule "pack/lang/start/yaml-companion"]
 	path = pack/lang/start/yaml-companion
 	url = git@github.com:someone-stole-my-name/yaml-companion.nvim.git
+[submodule "pack/edit/start/speeddating"]
+	path = pack/edit/start/speeddating
+	url = git@github.com:tpope/vim-speeddating.git
+[submodule "pack/vcs/start/rhubarb"]
+	path = pack/vcs/start/rhubarb
+	url = git@github.com:tpope/vim-rhubarb.git
+[submodule "pack/edit/start/capslock"]
+	path = pack/edit/start/capslock
+	url = git@github.com:tpope/vim-capslock.git
+[submodule "pack/ui/start/characterize"]
+	path = pack/ui/start/characterize
+	url = git@github.com:tpope/vim-characterize.git
+[submodule "pack/ui/start/marks"]
+	path = pack/ui/start/marks
+	url = git@github.com:chentoast/marks.nvim.git
