@@ -14,8 +14,8 @@ map(
   "<leader><leader>b",
   [[<Cmd>lua require"dap".set_breakpoint(nil, nil, vim.fn.input("Log point message: "))<CR>]]
 )
-map("n", "<leader>dr", [[<cmd>lua require"dap".repl.toggle()<CR>]])
-map("n", "<leader>dl", [[<cmd>lua require"dap".run_last()<CR>]])
-map("n", "<leader>dK", [[<cmd>lua require"dap.ui.widgets".hover()<CR>]])
+map("n", "<leader><leader>dr", [[<cmd>lua require"dap".repl.toggle()<CR>]])
+map("n", "<leader><leader>dl", [[<cmd>lua require"dap".run_last()<CR>]])
+map("n", "<leader><leader>dK", [[<cmd>lua require"dap.ui.widgets".hover()<CR>]])
 
 require("nvim-dap-virtual-text").setup {}

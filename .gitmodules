@@ -94,9 +94,6 @@
 [submodule "pack/util/start/unimpaired"]
 	path = pack/util/start/unimpaired
 	url = git@github.com:tpope/vim-unimpaired.git
-[submodule "pack/edit/start/targets"]
-	path = pack/edit/start/targets
-	url = git@github.com:wellle/targets.vim.git
 [submodule "pack/edit/start/textobj-entire"]
 	path = pack/edit/start/textobj-entire
 	url = git@github.com:kana/vim-textobj-entire.git
@@ -274,3 +271,57 @@
 [submodule "pack/ui/start/marks"]
 	path = pack/ui/start/marks
 	url = git@github.com:chentoast/marks.nvim.git
+[submodule "pack/edit/start/textobj-between"]
+	path = pack/edit/start/textobj-between
+	url = git@github.com:thinca/vim-textobj-between.git
+[submodule "pack/edit/start/textobj-blanklines"]
+	path = pack/edit/start/textobj-blanklines
+	url = git@github.com:deathlyfrantic/vim-textobj-blanklines.git
+[submodule "pack/edit/start/textobj-datetime"]
+	path = pack/edit/start/textobj-datetime
+	url = git@github.com:kana/vim-textobj-datetime.git
+[submodule "pack/edit/start/textobj-diff"]
+	path = pack/edit/start/textobj-diff
+	url = git@github.com:kana/vim-textobj-diff.git
+[submodule "pack/edit/start/textobj-fold"]
+	path = pack/edit/start/textobj-fold
+	url = git@github.com:somini/vim-textobj-fold.git
+[submodule "pack/edit/start/textobj-heredocs"]
+	path = pack/edit/start/textobj-heredocs
+	url = git@github.com:rsrchboy/vim-textobj-heredocs.git
+[submodule "pack/edit/start/textobj-lastpat"]
+	path = pack/edit/start/textobj-lastpat
+	url = git@github.com:kana/vim-textobj-lastpat.git
+[submodule "pack/edit/start/textobj-line"]
+	path = pack/edit/start/textobj-line
+	url = git@github.com:kana/vim-textobj-line.git
+[submodule "pack/edit/start/textobj-matchit"]
+	path = pack/edit/start/textobj-matchit
+	url = git@github.com:adriaanzon/vim-textobj-matchit.git
+[submodule "pack/edit/start/textobj-parameter"]
+	path = pack/edit/start/textobj-parameter
+	url = git@github.com:sgur/vim-textobj-parameter.git
+[submodule "pack/edit/start/textobj-pastedtext"]
+	path = pack/edit/start/textobj-pastedtext
+	url = git@github.com:saaguero/vim-textobj-pastedtext.git
+[submodule "pack/edit/start/textobj-space"]
+	path = pack/edit/start/textobj-space
+	url = git@github.com:saihoooooooo/vim-textobj-space.git
+[submodule "pack/edit/start/textobj-toplevel"]
+	path = pack/edit/start/textobj-toplevel
+	url = git@github.com:adolenc/vim-textobj-toplevel.git
+[submodule "pack/edit/start/textobj-uri"]
+	path = pack/edit/start/textobj-uri
+	url = git@github.com:jceb/vim-textobj-uri.git
+[submodule "pack/edit/start/textobj-variable-segment"]
+	path = pack/edit/start/textobj-variable-segment
+	url = git@github.com:Julian/vim-textobj-variable-segment.git
+[submodule "pack/edit/start/textobj-xmlattr"]
+	path = pack/edit/start/textobj-xmlattr
+	url = git@github.com:whatyouhide/vim-textobj-xmlattr.git
+[submodule "pack/edit/start/textobj-sentence"]
+	path = pack/edit/start/textobj-sentence
+	url = git@github.com:preservim/vim-textobj-sentence.git
+[submodule "pack/edit/start/textobj-quote"]
+	path = pack/edit/start/textobj-quote
+	url = git@github.com:preservim/vim-textobj-quote.git
