@@ -325,3 +325,9 @@
 [submodule "pack/edit/start/textobj-quote"]
 	path = pack/edit/start/textobj-quote
 	url = git@github.com:preservim/vim-textobj-quote.git
+[submodule "pack/edit/start/SchemaStore"]
+	path = pack/edit/start/SchemaStore
+	url = git@github.com:b0o/SchemaStore.nvim.git
+[submodule "pack/edit/start/textobj-diagnostic"]
+	path = pack/edit/start/textobj-diagnostic
+	url = git@github.com:andrewferrier/textobj-diagnostic.nvim.git
