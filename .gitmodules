@@ -331,3 +331,6 @@
 [submodule "pack/edit/start/textobj-diagnostic"]
 	path = pack/edit/start/textobj-diagnostic
 	url = git@github.com:andrewferrier/textobj-diagnostic.nvim.git
+[submodule "pack/edit/start/mini.trailspace"]
+	path = pack/edit/start/mini.trailspace
+	url = git@github.com:echasnovski/mini.trailspace.git
