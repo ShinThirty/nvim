@@ -140,5 +140,7 @@ null_ls.setup {
     formatting.taplo,
 
     diagnostics.vint.with { extra_args = { "--enable-neovim" } },
+
+    diagnostics.trail_space,
   },
 }
