@@ -337,3 +337,6 @@
 [submodule "pack/ui/start/diffview"]
 	path = pack/ui/start/diffview
 	url = git@github.com:sindrets/diffview.nvim.git
+[submodule "pack/vcs/start/flog"]
+	path = pack/vcs/start/flog
+	url = git@github.com:rbong/vim-flog.git
