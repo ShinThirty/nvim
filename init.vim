@@ -46,9 +46,6 @@ tnoremap <C-k> <C-\><C-N><C-w>k
 tnoremap <C-l> <C-\><C-N><C-w>l
 tnoremap <expr> <C-R> '<C-\><C-N>"'.nr2char(getchar()).'pi'
 
-" in case you forgot to sudo
-cnoremap w!! %!sudo tee > /dev/null %
-
 augroup ftdetect_general
   autocmd!
 

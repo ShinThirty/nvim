@@ -334,3 +334,6 @@
 [submodule "pack/edit/start/mini.trailspace"]
 	path = pack/edit/start/mini.trailspace
 	url = git@github.com:echasnovski/mini.trailspace.git
+[submodule "pack/ui/start/diffview"]
+	path = pack/ui/start/diffview
+	url = git@github.com:sindrets/diffview.nvim.git
