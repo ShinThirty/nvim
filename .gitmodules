@@ -340,3 +340,6 @@
 [submodule "pack/vcs/start/flog"]
 	path = pack/vcs/start/flog
 	url = git@github.com:rbong/vim-flog.git
+[submodule "pack/code/start/cmp-look"]
+	path = pack/code/start/cmp-look
+	url = git@github.com:octaltree/cmp-look.git

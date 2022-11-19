@@ -139,6 +139,25 @@ cmp.setup.filetype({ "dap-repl", "dapui_watches", "dapui_hover" }, {
     { name = "dap" },
   },
 })
+cmp.setup.filetype({ "text", "markdown" }, {
+  sources = cmp.config.sources {
+    { name = "nvim_lsp" },
+    { name = "tags" },
+    { name = "treesitter" },
+    { name = "ultisnips" }, -- For ultisnips users.
+    { name = "calc" },
+    { name = "rg", keyword_length = 3 },
+    { name = "buffer" },
+    {
+      name = "look",
+      keyword_length = 2,
+      option = {
+        convert_case = true,
+        loud = true,
+      },
+    },
+  },
+})
 
 -- Use buffer source for `/`.
 cmp.setup.cmdline("/", {
