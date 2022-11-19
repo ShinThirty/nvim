@@ -6,14 +6,14 @@ local map = function(mode, lhs, rhs) utils.map(mode, lhs, rhs, { silent = true }
 local on_attach = utils.on_attach
 
 -- Code Action
-map({ "n", "v" }, "<leader>ca", "<cmd>CodeActionMenu<CR>")
+map({ "n", "x" }, "<leader>ca", "<cmd>CodeActionMenu<CR>")
 -- Code Lens
 map("n", "<leader>cl", "<cmd>lua vim.lsp.codelens.run()<CR>")
 -- Definition
 map("n", "gD", "<cmd>lua vim.lsp.buf.definition()<CR>")
 -- Diagnsotic jump can use `<c-o>` to jump back
-map("n", "[d", "<cmd>lua vim.diagnostic.goto_prev { wrap = false }<CR>")
-map("n", "]d", "<cmd>lua vim.diagnostic.goto_next { wrap = false }<CR>")
+map("n", "[d", "<cmd>lua vim.diagnostic.goto_prev()<CR>")
+map("n", "]d", "<cmd>lua vim.diagnostic.goto_next()<CR>")
 -- Only jump to error
 map("n", "[E", function() vim.diagnostic.goto_prev { severity = vim.diagnostic.severity.ERROR } end)
 map("n", "]E", function() vim.diagnostic.goto_next { severity = vim.diagnostic.severity.ERROR } end)
@@ -32,9 +32,9 @@ map("n", "<leader>dcs", "<cmd>lua vim.lsp.buf.document_symbol()<CR>")
 -- Hover Doc
 map("n", "K", "<cmd>lua vim.lsp.buf.hover()<CR>")
 -- Implementation
-map("n", "gi", "<cmd>lua vim.lsp.buf.implementation()<CR>")
+map("n", "<leader>gi", "<cmd>lua vim.lsp.buf.implementation()<CR>")
 -- References
-map("n", "gh", "<cmd>lua vim.lsp.buf.references()<CR>")
+map("n", "<leader>gh", "<cmd>lua vim.lsp.buf.references()<CR>")
 -- Rename
 require("inc_rename").setup {
   input_buffer_type = "dressing",
