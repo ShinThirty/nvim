@@ -21,6 +21,7 @@ set wildignore=log/**,node_modules/**,target/**,tmp/**,*.rbc
 set wildmode=longest,list,full
 
 " keyboard shortcuts
+nnoremap <Space> <Nop>
 let mapleader = ' '
 nnoremap <C-h> <C-w>h
 nnoremap <C-j> <C-w>j
