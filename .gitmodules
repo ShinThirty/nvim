@@ -343,3 +343,6 @@
 [submodule "pack/edit/start/cleverf"]
 	path = pack/edit/start/cleverf
 	url = git@github.com:rhysd/clever-f.vim.git
+[submodule "pack/project/start/rooter"]
+	path = pack/project/start/rooter
+	url = git@github.com:airblade/vim-rooter.git
