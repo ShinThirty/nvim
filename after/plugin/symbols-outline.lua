@@ -1,2 +1,2 @@
 require("symbols-outline").setup()
-vim.keymap.set("n", "<leader>o", "<cmd>SymbolsOutline<CR>")
+vim.keymap.set("n", "<leader>]", "<cmd>SymbolsOutline<CR>")

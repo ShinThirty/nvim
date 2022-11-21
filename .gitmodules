@@ -82,9 +82,6 @@
 [submodule "pack/vcs/start/fugitive"]
 	path = pack/vcs/start/fugitive
 	url = git@github.com:tpope/vim-fugitive.git
-[submodule "pack/ui/start/tagbar"]
-	path = pack/ui/start/tagbar
-	url = git@github.com:preservim/tagbar.git
 [submodule "pack/ui/start/undotree"]
 	path = pack/ui/start/undotree
 	url = git@github.com:mbbill/undotree.git
@@ -295,9 +292,6 @@
 [submodule "pack/edit/start/textobj-line"]
 	path = pack/edit/start/textobj-line
 	url = git@github.com:kana/vim-textobj-line.git
-[submodule "pack/edit/start/textobj-matchit"]
-	path = pack/edit/start/textobj-matchit
-	url = git@github.com:adriaanzon/vim-textobj-matchit.git
 [submodule "pack/edit/start/textobj-parameter"]
 	path = pack/edit/start/textobj-parameter
 	url = git@github.com:sgur/vim-textobj-parameter.git
@@ -343,3 +337,9 @@
 [submodule "pack/code/start/cmp-look"]
 	path = pack/code/start/cmp-look
 	url = git@github.com:octaltree/cmp-look.git
+[submodule "pack/edit/start/matchup"]
+	path = pack/edit/start/matchup
+	url = git@github.com:andymass/vim-matchup.git
+[submodule "pack/edit/start/cleverf"]
+	path = pack/edit/start/cleverf
+	url = git@github.com:rhysd/clever-f.vim.git
