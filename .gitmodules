@@ -346,3 +346,12 @@
 [submodule "pack/project/start/rooter"]
 	path = pack/project/start/rooter
 	url = git@github.com:airblade/vim-rooter.git
+[submodule "pack/code/start/qf"]
+	path = pack/code/start/qf
+	url = git@github.com:romainl/vim-qf.git
+[submodule "pack/edit/start/yoink"]
+	path = pack/edit/start/yoink
+	url = git@github.com:svermeulen/vim-yoink.git
+[submodule "pack/ui/start/CursorLineCurrentWindow"]
+	path = pack/ui/start/CursorLineCurrentWindow
+	url = git@github.com:inkarkat/vim-CursorLineCurrentWindow.git

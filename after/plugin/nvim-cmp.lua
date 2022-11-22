@@ -1,3 +1,5 @@
+vim.o.completeopt = "menu,menuone,noselect"
+
 local t = function(str) return vim.api.nvim_replace_termcodes(str, true, true, true) end
 
 local cmp = require "cmp"
