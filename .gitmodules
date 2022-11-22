@@ -355,3 +355,6 @@
 [submodule "pack/ui/start/CursorLineCurrentWindow"]
 	path = pack/ui/start/CursorLineCurrentWindow
 	url = git@github.com:inkarkat/vim-CursorLineCurrentWindow.git
+[submodule "pack/code/start/polyglot"]
+	path = pack/code/start/polyglot
+	url = git@github.com:sheerun/vim-polyglot.git
