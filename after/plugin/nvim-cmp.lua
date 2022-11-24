@@ -2,6 +2,10 @@ vim.o.completeopt = "menu,menuone,noselect"
 
 local t = function(str) return vim.api.nvim_replace_termcodes(str, true, true, true) end
 
+-- Setup autopairs before nvim-cmp so that the <CR> mapping is populated correctly
+local npairs = require "nvim-autopairs"
+npairs.setup()
+
 local cmp = require "cmp"
 local lspkind = require "lspkind"
 cmp.setup {
