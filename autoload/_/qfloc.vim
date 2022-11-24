@@ -62,7 +62,7 @@ function! _#qfloc#navigate(command) abort
   if &foldopen =~? 'quickfix' && foldclosed(line('.')) != -1
     normal! zv
   endif
-  normal zz
+  normal! zz
 endfunction
 
 " Removes item under the cursor from quickfix/location list and reloads it
@@ -116,7 +116,7 @@ endfunction
 " Populate quickfix list with selected files
 function! _#qfloc#build_quickfix_list(lines) abort
   " Remember location to get back to after we're done with quickfix list
-  normal mQ
+  normal! mQ
 
   call setqflist(map(copy(a:lines), '{ "filename": v:val, "lnum": 1, "col": 1 }'))
   botright copen

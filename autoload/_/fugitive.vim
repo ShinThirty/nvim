@@ -30,7 +30,7 @@ endfunction
 " open the file in a diff mode, comparing it to a previous revision
 " e.g. Gdiff <commit~>:<file>
 function! _#fugitive#OpenFileSnapshotInCommitBuffer() abort
-  silent norm O
+  silent normal! O
   wincmd o
   diffoff
   e!

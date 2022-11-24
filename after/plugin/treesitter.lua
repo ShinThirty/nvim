@@ -117,6 +117,9 @@ ts.setup {
   matchup = {
     enable = true,
   },
+  endwise = {
+    enable = true,
+  },
 }
 
 local parser_config = require("nvim-treesitter.parsers").get_parser_configs()

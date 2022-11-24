@@ -102,7 +102,13 @@ cmp.setup {
     ["<C-Space>"] = cmp.mapping(cmp.mapping.complete(), { "i", "c" }),
     ["<C-e>"] = cmp.mapping { i = cmp.mapping.close(), c = cmp.mapping.close() },
     ["<CR>"] = cmp.mapping {
-      i = cmp.mapping.confirm { behavior = cmp.ConfirmBehavior.Replace, select = false },
+      i = function(fallback)
+        if cmp.visible() then
+          cmp.confirm { behavior = cmp.ConfirmBehavior.Replace, select = false }
+        else
+          fallback()
+        end
+      end,
       c = function(fallback)
         if cmp.visible() then
           cmp.confirm { behavior = cmp.ConfirmBehavior.Replace, select = false }
