@@ -29,5 +29,9 @@ augroup ftdetect_general
   autocmd BufRead,BufNewFile gitconfig set filetype=gitconfig
 augroup END
 
+" disable netrw
+let g:loaded_netrw = 1
+let g:loaded_netrwPlugin = 1
+
 " include impatient
 lua require('impatient')
