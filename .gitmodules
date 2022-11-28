@@ -358,3 +358,6 @@
 [submodule "pack/edit/start/treesitter-endwise"]
 	path = pack/edit/start/treesitter-endwise
 	url = git@github.com:RRethy/nvim-treesitter-endwise.git
+[submodule "pack/edit/start/treesj"]
+	path = pack/edit/start/treesj
+	url = git@github.com:Wansmer/treesj.git
