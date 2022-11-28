@@ -65,6 +65,13 @@ lspconfig.jsonls.setup {
   },
 }
 
+-- marksman
+-- https://github.com/artempyanykh/marksman
+lspconfig.marksman.setup {
+  on_attach = on_attach,
+  capabilities = capabilities,
+}
+
 -- sumneko_lua
 -- https://github.com/sumneko/lua-language-server
 lspconfig.sumneko_lua.setup {
