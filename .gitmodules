@@ -153,7 +153,7 @@
 	url = git@github.com:chaoren/vim-wordmotion.git
 [submodule "pack/edit/start/move"]
 	path = pack/edit/start/move
-	url = git@github.com:fedepujol/move.nvim.git
+	url = git@github.com:hinell/move.nvim.git
 [submodule "pack/util/start/startuptime"]
 	path = pack/util/start/startuptime
 	url = git@github.com:dstein64/vim-startuptime.git
