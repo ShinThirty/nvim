@@ -72,6 +72,13 @@ lspconfig.marksman.setup {
   capabilities = capabilities,
 }
 
+-- pylsp
+-- https://github.com/python-lsp/python-lsp-server
+lspconfig.pylsp.setup {
+  on_attach = on_attach,
+  capabilities = capabilities,
+}
+
 -- sumneko_lua
 -- https://github.com/sumneko/lua-language-server
 lspconfig.sumneko_lua.setup {
