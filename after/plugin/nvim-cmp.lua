@@ -9,7 +9,9 @@ npairs.setup()
 local cmp = require "cmp"
 local lspkind = require "lspkind"
 cmp.setup {
-  enabled = function() return vim.api.nvim_buf_get_option(0, "buftype") ~= "prompt" or require("cmp_dap").is_dap_buffer() end,
+  enabled = function()
+    return vim.api.nvim_buf_get_option(0, "buftype") ~= "prompt" or require("cmp_dap").is_dap_buffer()
+  end,
   snippet = {
     -- REQUIRED - you must specify a snippet engine
     expand = function(args)

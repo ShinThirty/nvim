@@ -361,3 +361,6 @@
 [submodule "pack/util/start/oil"]
 	path = pack/util/start/oil
 	url = git@github.com:stevearc/oil.nvim.git
+[submodule "pack/util/start/neodev"]
+	path = pack/util/start/neodev
+	url = git@github.com:folke/neodev.nvim.git
