@@ -82,9 +82,9 @@ lspconfig.pylsp.setup {
   capabilities = capabilities,
 }
 
--- sumneko_lua
--- https://github.com/sumneko/lua-language-server
-lspconfig.sumneko_lua.setup {
+-- lua_ls
+-- https://github.com/LuaLS/lua-language-server
+lspconfig.lua_ls.setup {
   on_attach = on_attach,
   capabilities = capabilities,
   settings = {
