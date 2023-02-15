@@ -33,5 +33,11 @@ augroup END
 let g:loaded_netrw = 1
 let g:loaded_netrwPlugin = 1
 
+" load providers
+let g:python3_host_prog = '~/.runtimes/py3nvim/bin/python'
+let g:loaded_ruby_provider = 0
+let g:node_host_prog = '~/.local/bin/neovim-node-host'
+let g:loaded_perl_provider = 0
+
 " include impatient
 lua require('impatient')
