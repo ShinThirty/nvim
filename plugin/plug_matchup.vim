@@ -38,7 +38,7 @@ let g:matchup_matchpref = {
 " Jump into mathcit nearest block (use g% instead of z%)
 " This follows the spirit of using 'g{X}' mappings to jump somewhere
 nmap g% <Plug>(matchup-z%)
-xmap g% <Plug>(matchip-z%)
+xmap g% <Plug>(matchup-z%)
 
 " Text objects. Use im/am instead of i%/a% ('m' stands for [m]atchit)
 xmap am a%
