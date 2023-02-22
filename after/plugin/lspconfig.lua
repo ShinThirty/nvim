@@ -80,6 +80,18 @@ lspconfig.marksman.setup {
 lspconfig.pylsp.setup {
   on_attach = on_attach,
   capabilities = capabilities,
+  settings = {
+    pylsp = {
+      plugins = {
+        flake8 = {
+          maxLineLength = 120,
+        },
+        pycodestyle = {
+          maxLineLength = 120,
+        },
+      },
+    },
+  },
 }
 
 -- lua_ls
