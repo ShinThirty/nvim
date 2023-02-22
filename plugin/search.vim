@@ -33,20 +33,12 @@ endif
 command! -nargs=* Todos silent grep --word-regexp -e 'TODO' -e 'FIXME' -e 'BUG' | redraw!
 command! -nargs=* BTodos silent grep --word-regexp -e 'TODO' -e 'FIXME' -e 'BUG' % | redraw!
 
-" <leader>/{motion}, use motion to select text to search
-nnoremap <silent> <leader>/ :set operatorfunc=_#search#search_from_textobj<CR>g@
-" Search for visual selection
-xnoremap <silent> <leader>/ :<C-u>exe "normal! mG" <bar> FzfLua grep_visual<CR>
 " Search for word under the cursor
-nnoremap <silent> <leader>/w :exe "normal! mG" <bar> FzfLua grep_cword<CR>
-" Search for WORD under the cursor
-nnoremap <silent> <leader>/W :exe "normal! mG" <bar> FzfLua grep_cWORD<CR>
-" Repeat buffer-local search project-wide
-nnoremap <silent> <leader>// :exe "normal! mG" <bar> lua require("fzf-lua").grep { search = vim.fn.getreg("/") }<CR>
+nnoremap <silent> <leader>/w :exe "normal! mG" <bar> Telescope grep_string<CR>
 " Get back to the location before the search started
 nnoremap <silent> <leader>? `G
 " Start instant search with ripgrep right away without any prompts
-nnoremap <silent> g/ :exe "normal! mG" <bar> FzfLua grep<CR>
+nnoremap <silent> g/ :exe "normal! mG" <bar> Telescope live_grep<CR>
 
 augroup aug_search
   autocmd!

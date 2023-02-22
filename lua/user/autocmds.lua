@@ -1,0 +1,85 @@
+local augroup = vim.api.nvim_create_augroup
+local autocmd = vim.api.nvim_create_autocmd
+
+local group = augroup("on_bufenter", { clear = true })
+autocmd("BufEnter", {
+  callback = function() vim.opt_local.formatoptions:remove { "r", "o" } end,
+  desc = "After pressing <Enter> in insert mode, and on 'o' or 'O', disable inserting comment leader.",
+  group = group,
+  pattern = "*",
+})
+
+group = augroup("highlight_onyank", { clear = true })
+autocmd("TextYankPost", {
+  callback = function()
+    vim.highlight.on_yank { higroup = "IncSearch", timeout = 500, on_visual = true, on_macro = true }
+  end,
+  desc = "Highlight selection on yank.",
+  group = group,
+  pattern = "*",
+})
+
+group = augroup("update_file", { clear = true })
+autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+  callback = function()
+    local regex = vim.regex [[\(c\|r.?\|!\|t\)]]
+    local mode = vim.api.nvim_get_mode()["mode"]
+    if (not regex:match_str(mode)) and vim.fn.getcmdwintype() == "" then vim.cmd "checktime" end
+  end,
+  desc = "If the file is changed outside of neovim, reload it automatically.",
+  group = group,
+  pattern = "*",
+})
+autocmd("FileChangedShellPost", {
+  callback = function() vim.notify("File changed on disk. Buffer reloaded!", vim.log.levels.WARN) end,
+  desc = "If the file is changed outside of neovim, reload it automatically.",
+  group = group,
+  pattern = "*",
+})
+
+group = augroup("restore_cur_pos", { clear = true })
+autocmd("BufReadPost", {
+  command = [[if line("'\"") > 1 && line("'\"") <= line("$") | execute "normal! g`\"zz" | endif]],
+  desc = "Restore cursor position to last known position on read.",
+  group = group,
+  pattern = "*",
+})
+
+group = augroup("terminal_config", { clear = true })
+autocmd("TermOpen", {
+  command = [[setlocal statusline=%{b:term_title}]],
+  group = group,
+  pattern = "*",
+})
+autocmd("TermOpen", {
+  command = [[setlocal nonumber]],
+  group = group,
+  pattern = "*",
+})
+autocmd("TermClose", {
+  command = [[if !v:event.status | exe 'bdelete! '..expand('<abuf>') | endif]],
+  group = group,
+  pattern = "*",
+})
+
+group = augroup("ftdetect_general", { clear = true })
+autocmd({ "BufRead", "BufNewFile" }, {
+  command = [[set filetype=yaml]],
+  group = group,
+  pattern = "*.fdoc",
+})
+autocmd({ "BufRead", "BufNewFile" }, {
+  command = [[set filetype=markdown]],
+  group = group,
+  pattern = "*.md",
+})
+autocmd({ "BufRead", "BufNewFile" }, {
+  command = [[set spell]],
+  group = group,
+  pattern = "*.md",
+})
+autocmd({ "BufRead", "BufNewFile" }, {
+  command = [[set filetype=gitconfig]],
+  group = group,
+  pattern = "gitconfig",
+})
