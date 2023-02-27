@@ -42,16 +42,17 @@ cmp.setup {
       vim_item.menu = vim_item.kind
         .. " "
         .. ({
-          omni = "[Omni]",
           buffer = "[Buf]",
-          nvim_lsp = "[Lsp]",
-          luasnip = "[Snip]",
-          path = "[Path]",
           calc = "[Calc]",
+          emoji = "[Emoji]",
+          look = "[Look]",
+          luasnip = "[Snip]",
+          nvim_lsp = "[Lsp]",
+          omni = "[Omni]",
+          path = "[Path]",
+          rg = "[Rg]",
           tags = "[Tags]",
           treesitter = "[Tree]",
-          rg = "[Rg]",
-          look = "[Look]",
         })[entry.source.name]
       vim_item.kind = icons[vim_item.kind]
       return vim_item
@@ -172,5 +173,6 @@ cmp.setup.filetype({ "text", "markdown" }, {
         loud = true,
       },
     },
+    { name = "emoji" },
   },
 })
