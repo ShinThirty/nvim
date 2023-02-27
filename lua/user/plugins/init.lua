@@ -452,8 +452,9 @@ local plugins = {
     dependencies = "folke/twilight.nvim",
     config = function() require("user.plugins.config.others").zen_mode() end,
     cmd = "ZenMode",
+    keys = "<leader><leader>z",
   },
-  "airblade/vim-rooter",
+  { "airblade/vim-rooter", config = function() require("user.plugins.config.others").vimrooter() end },
   "chaoren/vim-wordmotion",
 }
 

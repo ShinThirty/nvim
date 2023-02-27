@@ -155,7 +155,11 @@ local buttons = {
     dashboard.button("e", "  New file", ":ene <BAR> startinsert <CR>"),
     dashboard.button("o", "ﭯ  Recently opened files", ":Telescope oldfiles<CR>"),
     dashboard.button("f", "  Find file", ":lua require('telescope.builtin').find_files()<CR>"),
-    dashboard.button("p", "  Find project", ":Telescope repo list<CR>"),
+    dashboard.button(
+      "p",
+      "  Find project",
+      [[:lua require'telescope'.extensions.repo.cached_list{file_ignore_patterns={"/%.cache/", "/%.cargo/", "/%.local/"}}<CR>]]
+    ),
     dashboard.button("r", "  Find word", ":lua require('telescope.builtin').live_grep()<CR>"),
     dashboard.button(
       "g",

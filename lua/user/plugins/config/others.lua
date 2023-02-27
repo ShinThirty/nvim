@@ -1,6 +1,3 @@
-local map = vim.keymap.set
-local s_opts = { silent = true }
-
 -- Contains configs for plugins
 local M = {}
 
@@ -112,6 +109,21 @@ M.undotree = function() vim.keymap.set("n", "<leader>[", vim.cmd["UndotreeToggle
 M.zen_mode = function()
   vim.keymap.set("n", "<leader><leader>z", vim.cmd["ZenMode"], { silent = true })
   require("zen-mode").setup()
+end
+
+-- vim-rooter changes the working directory to the project root when you open a file or directory.
+M.vimrooter = function()
+  -- Apply 'change dir to project root' behavior for all files
+  vim.g.rooter_targets = "*"
+
+  -- Project root is indicated by .git repo root
+  vim.g.rooter_patterns = { ".git" }
+
+  -- Change directory for a single buffer
+  vim.g.rooter_cd_cmd = "lcd"
+
+  -- Do not echo when directory is changed
+  vim.g.rooter_silent_chdir = 1
 end
 
 return M
