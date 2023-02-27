@@ -20,6 +20,9 @@ local sources = {
   formatting.taplo,
 
   diagnostics.trail_space,
+
+  diagnostics.markdownlint,
+  diagnostics.vale,
 }
 
 null_ls.setup {
