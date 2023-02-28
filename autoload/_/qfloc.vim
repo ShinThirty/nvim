@@ -44,27 +44,6 @@ function! _#qfloc#quit(list_type) abort
 
 endfunction
 
-" Navigate thru lists, open closed folds, and recenter screen
-function! _#qfloc#navigate(command) abort
-  try
-    exe a:command
-  catch /E553/
-    echohl WarningMsg
-    echo 'No more items in a list'
-    echohl None
-    return
-  catch /\(E776\|E42\)/
-    echohl WarningMsg
-    echo 'No location or quickfix list'
-    echohl None
-    return
-  endtry
-  if &foldopen =~? 'quickfix' && foldclosed(line('.')) != -1
-    normal! zv
-  endif
-  normal! zz
-endfunction
-
 " Removes item under the cursor from quickfix/location list and reloads it
 function! _#qfloc#remove_line() abort
   let list_type = qf#IsLocWindowOpen(0) ? 'loc' : 'qf'
@@ -111,14 +90,4 @@ function! _#qfloc#remove_line() abort
     " Display the next item, so we don't start at first one
     exe 'll ' . current_line_nr
   endif
-endfunction
-
-" Populate quickfix list with selected files
-function! _#qfloc#build_quickfix_list(lines) abort
-  " Remember location to get back to after we're done with quickfix list
-  normal! mQ
-
-  call setqflist(map(copy(a:lines), '{ "filename": v:val, "lnum": 1, "col": 1 }'))
-  botright copen
-  cc
 endfunction

@@ -25,13 +25,3 @@ function! _#fugitive#OnStatusBufferEnterOrLeave(isEnter) abort
     endif
   endif
 endfunction
-
-" In a fugitive commit window, when cursor is over file diff
-" open the file in a diff mode, comparing it to a previous revision
-" e.g. Gdiff <commit~>:<file>
-function! _#fugitive#OpenFileSnapshotInCommitBuffer() abort
-  silent normal! O
-  wincmd o
-  diffoff
-  e!
-endfunction

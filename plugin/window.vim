@@ -32,10 +32,6 @@ nnoremap <C-w>< :exe "vert resize " . float2nr(round(winwidth(0) * 1/_resize_fac
 nnoremap <C-w>+ :exe "resize " . float2nr(round(winheight(0) * _resize_factor))<CR>
 nnoremap <C-w>- :exe "resize " . float2nr(round(winheight(0) * 1/_resize_factor))<CR>
 
-" Smart quit window function
-command QuitWindow call _#window#QuitWindow()
-nnoremap <silent> <C-w>q :QuitWindow<CR>
-
 " Quit all windows, exit Vim
 nnoremap <silent> <leader>Q :confirm qall<CR>
 

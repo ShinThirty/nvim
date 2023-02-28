@@ -64,5 +64,5 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "qf",
   group = aug_quickfix_list,
-  callback = function() vim.keymap.set("n", "<CR>", [[<CR>zvzz]], { silent = true, buffer = true, expr = true }) end,
+  callback = function() vim.keymap.set("n", "<CR>", [[<CR>zvzz]], { silent = true, buffer = true, remap = true }) end,
 })

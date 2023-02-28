@@ -39,7 +39,7 @@ M.mapping = {
   ["<Up>"] = cmp.mapping(cmp.mapping.select_prev_item { behavior = cmp.SelectBehavior.Select }, { "i" }),
   ["<C-b>"] = cmp.mapping(cmp.mapping.scroll_docs(-4), { "i" }),
   ["<C-f>"] = cmp.mapping(cmp.mapping.scroll_docs(4), { "i" }),
-  ["<C-Space>"] = cmp.mapping(cmp.mapping.complete(), { "i" }),
+  ["<C-Space>"] = cmp.mapping(cmp.mapping.complete {}, { "i" }),
   ["<C-e>"] = cmp.mapping { i = cmp.mapping.close() },
   ["<CR>"] = cmp.mapping {
     i = function(fallback)
