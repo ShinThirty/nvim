@@ -16,7 +16,6 @@ M.capabilities.textDocument.completion.completionItem = {
 M.capabilities = require("cmp_nvim_lsp").default_capabilities(M.capabilities)
 
 local navic_present, navic = pcall(require, "nvim-navic")
-local goto_preview_present, goto_preview = pcall(require, "goto-preview")
 
 -- Use the following when ls attches to a buffer
 M.on_attach = function(client, bufnr)
@@ -44,20 +43,17 @@ M.on_attach = function(client, bufnr)
   -- Code Lens
   vim.keymap.set("n", "<leader>cl", vim.lsp.codelens.run, opts)
   -- Definition
-  vim.keymap.set("n", "gD", vim.lsp.buf.definition, opts)
-  -- Preview if goto-preview is installed
-  if goto_preview_present then
-    vim.keymap.set("n", "gd", goto_preview.goto_preview_definition, opts)
-    vim.keymap.set("n", "q", goto_preview.close_all_win, opts)
-  end
+  vim.keymap.set("n", "gd", "<cmd>Glance definitions<CR>", opts)
+  -- Type Definition
+  vim.keymap.set("n", "gY", "<cmd>Glance type_definitions<CR>", opts)
+  -- Implementation
+  vim.keymap.set("n", "<leader>gi", "<cmd>Glance implementations<CR>", opts)
+  -- References
+  vim.keymap.set("n", "<leader>gh", "<cmd>Glance references<CR>", opts)
   -- Hover Doc
   vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-  -- Implementation
-  vim.keymap.set("n", "<leader>gi", vim.lsp.buf.implementation, opts)
   -- Rename
   vim.keymap.set("n", "<leader><leader>r", vim.lsp.buf.rename, opts)
-  -- References
-  vim.keymap.set("n", "<leader>gh", vim.lsp.buf.references, opts)
   -- All workspace diagnostics
   vim.keymap.set("n", "<leader>aa", vim.diagnostic.setqflist, opts)
   -- All workspace errors

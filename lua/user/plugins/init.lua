@@ -90,8 +90,9 @@ local plugins = {
     config = function() require "user.plugins.config.lspconfig" end,
     dependencies = {
       {
-        "rmagatti/goto-preview",
-        config = function() require("goto-preview").setup {} end,
+        "dnlhc/glance.nvim",
+        config = function() require("glance").setup {} end,
+        cmd = "Glance",
       },
       {
         "weilbith/nvim-code-action-menu",
