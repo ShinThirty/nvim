@@ -332,6 +332,12 @@ local plugins = {
   { "somini/vim-textobj-fold", dependencies = "kana/vim-textobj-user" },
   { "thinca/vim-textobj-between", dependencies = "kana/vim-textobj-user" },
   { "whatyouhide/vim-textobj-xmlattr", dependencies = "kana/vim-textobj-user" },
+  {
+    "akinsho/toggleterm.nvim",
+    keys = { "<leader>x" },
+    config = function() require "user.plugins.config.toggleterm" end,
+    version = "*",
+  },
 
   -- ------------------------------ Telescope ----------------------------- --
   {
@@ -458,6 +464,10 @@ local plugins = {
   },
   { "airblade/vim-rooter", config = function() require("user.plugins.config.others").vimrooter() end },
   "chaoren/vim-wordmotion",
+  {
+    "willothy/flatten.nvim",
+    config = true,
+  },
 }
 
 local opts = {
