@@ -124,10 +124,6 @@ local plugins = {
     init = function() require("user.plugins.config.others").refactoring() end,
   },
   {
-    "j-hui/fidget.nvim",
-    config = true,
-  },
-  {
     "simrat39/symbols-outline.nvim",
     keys = "<leader>]",
     cmd = "SymbolsOutline",
