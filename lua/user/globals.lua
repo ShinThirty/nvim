@@ -14,6 +14,7 @@ M.parsers = {
   "haskell",
   "html",
   "ini",
+  "java",
   "javascript",
   "json",
   "lua",
