@@ -1,7 +1,7 @@
 local def_opts = { silent = true }
 local ht = require "haskell-tools"
 local lspconfig_utils = require "user.plugins.config.lspconfig.utils"
-ht.setup {
+vim.g.haskell_tools = {
   hls = {
     -- See nvim-lspconfig's  suggested configuration for keymaps, etc.
     on_attach = function(client, bufnr)

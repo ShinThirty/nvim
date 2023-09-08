@@ -149,9 +149,9 @@ local plugins = {
       "nvim-lua/plenary.nvim",
       "nvim-telescope/telescope.nvim",
     },
-    branch = "1.x.x",
+    branch = "2.x.x",
     config = function() require "user.plugins.config.haskell-tools" end,
-    ft = { "haskell", "lhaskell" },
+    ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
   },
   {
     "scalameta/nvim-metals",
