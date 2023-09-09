@@ -157,7 +157,7 @@ local plugins = {
     "scalameta/nvim-metals",
     dependencies = "nvim-lua/plenary.nvim",
     config = function() require "user.plugins.config.metals" end,
-    ft = { "scala", "sbt" },
+    ft = { "scala", "sbt", "java" },
   },
   {
     "someone-stole-my-name/yaml-companion.nvim",
