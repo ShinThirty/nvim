@@ -91,7 +91,7 @@ local plugins = {
     dependencies = {
       {
         "dnlhc/glance.nvim",
-        config = function() require("glance").setup {} end,
+        config = function() require("glance").setup() end,
         cmd = "Glance",
       },
       {
@@ -357,6 +357,14 @@ local plugins = {
     config = function() require "user.plugins.config.telescope" end,
     cmd = "Telescope",
     keys = { "<leader>tr", "<leader>tf", "<F5>" },
+  },
+  {
+    "luc-tielen/telescope_hoogle",
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+    config = function() require("user.plugins.config.others").telescope_hoogle() end,
+    ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
   },
 
   -- ------------------------- Buffer, Statusline ------------------------- --
