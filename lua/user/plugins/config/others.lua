@@ -42,6 +42,12 @@ end
 
 M.luasnip = function() require("luasnip.loaders.from_vscode").lazy_load() end
 
+M.haskell_snippets = function()
+  local ls = require "luasnip"
+  local haskell_snippets = require("haskell-snippets").all
+  ls.add_snippets("haskell", haskell_snippets, { key = "haskell" })
+end
+
 M.neogen = function() require("neogen").setup { enabled = true } end
 
 M.oil = function()
@@ -51,14 +57,22 @@ M.oil = function()
 end
 
 M.refactoring = function()
-  vim.api.nvim_create_user_command("ExtractFunction", function() require("refactoring").refactor "Extract Function" end, {
-    force = true,
-    range = true,
-  })
-  vim.api.nvim_create_user_command("ExtractVariable", function() require("refactoring").refactor "Extract Variable" end, {
-    force = true,
-    range = true,
-  })
+  vim.api.nvim_create_user_command(
+    "ExtractFunction",
+    function() require("refactoring").refactor "Extract Function" end,
+    {
+      force = true,
+      range = true,
+    }
+  )
+  vim.api.nvim_create_user_command(
+    "ExtractVariable",
+    function() require("refactoring").refactor "Extract Variable" end,
+    {
+      force = true,
+      range = true,
+    }
+  )
   vim.api.nvim_create_user_command(
     "ExtractFunctionToFile",
     function() require("refactoring").refactor "Extract Function To File" end,

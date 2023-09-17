@@ -154,6 +154,11 @@ local plugins = {
     ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
   },
   {
+    "mrcjkb/haskell-snippets.nvim",
+    config = function() require("user.plugins.config.others").haskell_snippets() end,
+    ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
+  },
+  {
     "scalameta/nvim-metals",
     dependencies = "nvim-lua/plenary.nvim",
     config = function() require "user.plugins.config.metals" end,
