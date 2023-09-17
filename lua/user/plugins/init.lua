@@ -472,7 +472,6 @@ local plugins = {
     keys = "<leader><leader>z",
   },
   { "airblade/vim-rooter", config = function() require("user.plugins.config.others").vimrooter() end },
-  "chaoren/vim-wordmotion",
   {
     "willothy/flatten.nvim",
     config = true,
