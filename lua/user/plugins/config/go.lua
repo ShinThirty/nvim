@@ -10,7 +10,9 @@ go.setup {
     lspconfig_utils.on_attach(client, bufnr)
   end,
   lsp_keymaps = false,
-  lsp_diag_hdlr = false,
+  diagnostic = {
+    hdlr = false,
+  },
   dap_debug_keymap = false,
   dap_debug_gui = false,
   textobjects = false,
