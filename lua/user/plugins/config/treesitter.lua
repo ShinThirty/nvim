@@ -33,10 +33,6 @@ require("nvim-treesitter.configs").setup {
   autotag = {
     enable = true,
   },
-  context_commentstring = {
-    enable = true,
-    enable_autocmd = false,
-  },
   textobjects = {
     select = {
       enable = true,
@@ -126,3 +122,6 @@ require("nvim-treesitter.configs").setup {
 
 require("nvim-treesitter.install").prefer_git = false
 require("treesitter-context").setup()
+require("ts_context_commentstring").setup {
+  enable_autocmd = false,
+}
