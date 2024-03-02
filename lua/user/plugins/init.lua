@@ -182,6 +182,10 @@ local plugins = {
     "gennaro-tedesco/nvim-jqx",
     ft = { "json", "yaml" },
   },
+  {
+    "j-hui/fidget.nvim",
+    opts = {},
+  },
 
   -- --------------------------------- DAP -------------------------------- --
   {
