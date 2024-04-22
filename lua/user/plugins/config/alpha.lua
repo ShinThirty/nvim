@@ -19,7 +19,7 @@ local function footer()
   local total_plugins = require("lazy").stats().count
   local date = os.date "%d-%m-%Y"
   local time = os.date "%H:%M:%S"
-  return "[ " .. total_plugins .. " plugins] [ " .. date .. "] [ " .. time .. "]"
+  return "[󰂓 " .. total_plugins .. " plugins] [ " .. date .. "] [ " .. time .. "]"
 end
 
 local function icon(fn)
@@ -153,14 +153,14 @@ local buttons = {
     { type = "text", val = "Quick links", opts = { hl = "Constant", position = "center" } },
     { type = "padding", val = 1 },
     dashboard.button("e", "  New file", ":ene <BAR> startinsert <CR>"),
-    dashboard.button("o", "ﭯ  Recently opened files", ":Telescope oldfiles<CR>"),
-    dashboard.button("f", "  Find file", ":lua require('telescope.builtin').find_files()<CR>"),
+    dashboard.button("o", "󰙰  Recently opened files", ":Telescope oldfiles<CR>"),
+    dashboard.button("f", "󰈞  Find file", ":lua require('telescope.builtin').find_files()<CR>"),
     dashboard.button(
       "p",
-      "  Find project",
+      "󰅩  Find project",
       [[:lua require'telescope'.extensions.repo.cached_list{file_ignore_patterns={"/%.cache/", "/%.cargo/", "/%.local/"}}<CR>]]
     ),
-    dashboard.button("r", "  Find word", ":lua require('telescope.builtin').live_grep()<CR>"),
+    dashboard.button("r", "󰊄  Find word", ":lua require('telescope.builtin').live_grep()<CR>"),
     dashboard.button(
       "g",
       "  Find modified file",
@@ -170,8 +170,8 @@ local buttons = {
     dashboard.button("t", "  Show todo", ":TodoTelescope<CR>"),
     dashboard.button("l", "  Lazy", ":Lazy<CR>"),
     dashboard.button("u", "  Sync plugins", ":Lazy sync<CR>"),
-    dashboard.button("h", "  Neovim Check health", ":checkhealth<CR>"),
-    dashboard.button("q", "  Quit", "<Cmd>qa<CR>"),
+    dashboard.button("h", "󰋠  Neovim Check health", ":checkhealth<CR>"),
+    dashboard.button("q", "󰅚  Quit", "<Cmd>qa<CR>"),
   },
   position = "center",
 }

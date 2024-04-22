@@ -1,4 +1,4 @@
-local get_hex = require("cokeline/utils").get_hex
+local get_hex = require("cokeline.hlgroups").get_hl_attr
 local mappings = require "cokeline/mappings"
 
 local comments_fg = get_hex("Comment", "fg")
@@ -82,7 +82,7 @@ local components = {
   },
 
   close_or_unsaved = {
-    text = function(buffer) return buffer.is_modified and "●" or "" end,
+    text = function(buffer) return buffer.is_modified and "●" or "󰅖" end,
     fg = function(buffer) return buffer.is_modified and "#282828" or nil end,
     delete_buffer_on_left_click = true,
     truncation = { priority = 1 },
