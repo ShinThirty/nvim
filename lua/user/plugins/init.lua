@@ -24,7 +24,6 @@ local plugins = {
   {
     "nvim-treesitter/nvim-treesitter",
     dependencies = {
-      "HiPhish/nvim-ts-rainbow2",
       "JoosepAlviste/nvim-ts-context-commentstring",
       "nvim-treesitter/nvim-treesitter-context",
       "nvim-treesitter/nvim-treesitter-textobjects",
@@ -83,6 +82,7 @@ local plugins = {
     dependencies = "nvim-lua/plenary.nvim",
     cmd = { "DiffviewFileHistory", "DiffviewOpen" },
   },
+  "HiPhish/rainbow-delimiters.nvim",
 
   -- --------------------------------- LSP -------------------------------- --
   {
