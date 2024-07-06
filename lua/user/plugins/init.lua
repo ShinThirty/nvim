@@ -95,8 +95,7 @@ local plugins = {
         cmd = "Glance",
       },
       {
-        "weilbith/nvim-code-action-menu",
-        cmd = "CodeActionMenu",
+        "aznhe21/actions-preview.nvim",
       },
       {
         "b0o/schemastore.nvim",
