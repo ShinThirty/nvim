@@ -394,7 +394,6 @@ local plugins = {
   "tpope/vim-characterize",
   "tpope/vim-eunuch",
   "tpope/vim-fugitive",
-  "tpope/vim-repeat",
   "tpope/vim-speeddating",
   "tpope/vim-unimpaired",
   { "andymass/vim-matchup", config = function() require "user.plugins.config.matchup" end },
