@@ -21,6 +21,7 @@ M.parsers = {
   "python",
   "scala",
   "vim",
+  "vimdoc",
   "yaml",
 }
 M.servers =
