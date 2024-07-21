@@ -24,7 +24,19 @@ M.parsers = {
   "vimdoc",
   "yaml",
 }
-M.servers =
-  { "bashls", "jsonls", "marksman", "pylsp", "lua_ls", "taplo", "html", "cssls", "eslint", "emmet_ls", "terraformls" }
+M.servers = {
+  "bashls",
+  "clangd",
+  "jsonls",
+  "marksman",
+  "pylsp",
+  "lua_ls",
+  "taplo",
+  "html",
+  "cssls",
+  "eslint",
+  "emmet_ls",
+  "terraformls",
+}
 
 return M
