@@ -40,17 +40,12 @@ M.specific_configs = {
     },
   },
   html = {
-    cmd = { "vscode-html-language-server.cmd", "--stdio" },
     -- Disable builtin formatter
     init_options = {
       provideFormatter = false,
     },
   },
-  cssls = {
-    cmd = { "vscode-css-language-server.cmd", "--stdio" },
-  },
   eslint = {
-    cmd = { "vscode-eslint-language-server.cmd", "--stdio" },
     root_dir = lspconfig_util.root_pattern(
       ".eslintrc",
       ".eslintrc.js",

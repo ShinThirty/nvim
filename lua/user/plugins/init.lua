@@ -105,7 +105,7 @@ local plugins = {
   },
   "folke/neodev.nvim",
   {
-    "jose-elias-alvarez/null-ls.nvim",
+    "nvimtools/none-ls.nvim",
     dependencies = "nvim-lua/plenary.nvim",
     config = function() require "user.plugins.config.null_ls" end,
   },
@@ -183,6 +183,11 @@ local plugins = {
   },
   {
     "j-hui/fidget.nvim",
+    opts = {},
+  },
+  {
+    "pmizio/typescript-tools.nvim",
+    dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
     opts = {},
   },
 
