@@ -33,7 +33,6 @@ M.servers = {
   "marksman",
   "pylsp",
   "lua_ls",
-  "taplo",
   "html",
   "cssls",
   "eslint",
