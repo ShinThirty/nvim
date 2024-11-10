@@ -211,6 +211,7 @@ local plugins = {
     "L3MON4D3/LuaSnip",
     config = function() require("user.plugins.config.others").luasnip() end,
     event = "VeryLazy",
+    build = "make install_jsregexp",
   },
   {
     "rafamadriz/friendly-snippets",
