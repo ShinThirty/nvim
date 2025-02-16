@@ -123,10 +123,11 @@ local plugins = {
     init = function() require("user.plugins.config.others").refactoring() end,
   },
   {
-    "simrat39/symbols-outline.nvim",
+    "hedyhli/outline.nvim",
+    cmd = { "Outline", "OutlineOpen" },
     keys = "<leader>]",
-    cmd = "SymbolsOutline",
-    config = function() require("user.plugins.config.others").symbols_outline() end,
+    config = function() require("user.plugins.config.others").outline() end,
+    lazy = true,
   },
   {
     "Kasama/nvim-custom-diagnostic-highlight",
@@ -378,19 +379,13 @@ local plugins = {
 
   -- ------------------------- Buffer, Statusline ------------------------- --
   {
-    "noib3/nvim-cokeline",
-    config = function() require "user.plugins.config.cokeline" end,
+    "lewis6991/gitsigns.nvim",
+    config = function() require "user.plugins.config.gitsigns" end,
   },
   {
-    "freddiehaddad/feline.nvim",
-    config = function() require "user.plugins.config.feline" end,
-    dependencies = {
-      {
-        "lewis6991/gitsigns.nvim",
-        config = function() require "user.plugins.config.gitsigns" end,
-        lazy = true,
-      },
-    },
+    "nvim-lualine/lualine.nvim",
+    config = function() require "user.plugins.config.lualine" end,
+    dependencies = { "nvim-tree/nvim-web-devicons" },
   },
   "SmiteshP/nvim-navic",
 
@@ -402,7 +397,10 @@ local plugins = {
   "tpope/vim-fugitive",
   "tpope/vim-speeddating",
   "tpope/vim-unimpaired",
-  { "andymass/vim-matchup", config = function() require "user.plugins.config.matchup" end },
+  {
+    "andymass/vim-matchup",
+    config = function() require "user.plugins.config.matchup" end,
+  },
   {
     "rhysd/clever-f.vim",
     config = function() require("user.plugins.config.others").clever_f() end,
@@ -479,7 +477,10 @@ local plugins = {
     cmd = "ZenMode",
     keys = "<leader><leader>z",
   },
-  { "airblade/vim-rooter", config = function() require("user.plugins.config.others").vimrooter() end },
+  {
+    "airblade/vim-rooter",
+    config = function() require("user.plugins.config.others").vimrooter() end,
+  },
   {
     "willothy/flatten.nvim",
     config = true,

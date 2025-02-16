@@ -102,9 +102,9 @@ M.illuminate = function()
   }
 end
 
-M.symbols_outline = function()
-  require("symbols-outline").setup()
-  vim.keymap.set("n", "<leader>]", "<cmd>SymbolsOutline<CR>")
+M.outline = function()
+  vim.keymap.set("n", "<leader>]", "<cmd>Outline<CR>", { desc = "Toggle Outline" })
+  require("outline").setup()
 end
 
 M.clever_f = function()
