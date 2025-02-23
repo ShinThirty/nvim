@@ -13,20 +13,6 @@ M.specific_configs = {
       },
     },
   },
-  pylsp = {
-    settings = {
-      pylsp = {
-        plugins = {
-          flake8 = {
-            maxLineLength = 120,
-          },
-          pycodestyle = {
-            maxLineLength = 120,
-          },
-        },
-      },
-    },
-  },
   lua_ls = {
     settings = {
       Lua = {
