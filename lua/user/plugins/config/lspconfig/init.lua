@@ -10,10 +10,6 @@ vim.diagnostic.config {
   severity_sort = false,
 }
 
--- Set square borders
-vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "single" })
-vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "single" })
-
 -- Setup neodev BEFORE lspconfig
 local neodev_present, neodev = pcall(require, "neodev")
 if not neodev_present then return end

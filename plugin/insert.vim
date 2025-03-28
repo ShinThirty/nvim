@@ -6,7 +6,6 @@ let g:__loaded_insert = 1
 " When pasting from clipboard, Vim acts as though each character has been typed by hand.
 " "set paste" option turns off Insert mode mappings and autoindentation, so text is pasted verbatim, and is not reindented. No formatting is done
 nnoremap <silent> <leader>tp :set paste!<CR>
-set pastetoggle=<F11>
 
 " Tweak autocompletion behavior for <C-n>/<C-p> in insert mode
 " Default is ".,w,b,u,t,i" without "i", where:

@@ -51,7 +51,7 @@ M.on_attach = function(client, bufnr)
   -- References
   vim.keymap.set("n", "<leader>gh", "<cmd>Glance references<CR>", opts)
   -- Hover Doc
-  vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+  vim.keymap.set("n", "K", function() vim.lsp.buf.hover { border = "single" } end, opts)
   -- Rename
   vim.keymap.set("n", "<leader><leader>r", vim.lsp.buf.rename, opts)
   -- All workspace diagnostics
@@ -67,7 +67,7 @@ M.on_attach = function(client, bufnr)
   -- Document Symbol
   vim.keymap.set("n", "<leader>dcs", vim.lsp.buf.document_symbol, opts)
   -- Signature Help
-  vim.keymap.set("n", "<leader><leader>h", vim.lsp.buf.signature_help, opts)
+  vim.keymap.set("n", "<leader><leader>h", function() vim.lsp.buf.signature_help { border = "single" } end, opts)
   -- Workspace Symbol
   vim.keymap.set("n", "<leader>wss", vim.lsp.buf.workspace_symbol, opts)
   -- Format on save if formatting is available
