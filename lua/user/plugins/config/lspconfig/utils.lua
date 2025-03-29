@@ -22,11 +22,21 @@ M.on_attach = function(client, bufnr)
   -- Mappings
   local opts = { buffer = bufnr, silent = true }
   -- Diagnsotic jump can use `<c-o>` to jump back
-  vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
-  vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
+  vim.keymap.set("n", "[d", function() vim.diagnostic.jump { count = -1 } end, opts)
+  vim.keymap.set("n", "]d", function() vim.diagnostic.jump { count = 1 } end, opts)
   -- Only jump to error
-  vim.keymap.set("n", "[E", function() vim.diagnostic.goto_prev { severity = vim.diagnostic.severity.ERROR } end, opts)
-  vim.keymap.set("n", "]E", function() vim.diagnostic.goto_next { severity = vim.diagnostic.severity.ERROR } end, opts)
+  vim.keymap.set(
+    "n",
+    "[E",
+    function() vim.diagnostic.jump { count = -1, severity = vim.diagnostic.severity.ERROR } end,
+    opts
+  )
+  vim.keymap.set(
+    "n",
+    "]E",
+    function() vim.diagnostic.jump { count = 1, severity = vim.diagnostic.severity.ERROR } end,
+    opts
+  )
   -- Diagnsotics in floating window
   vim.keymap.set("n", "<leader>K", function()
     local float_opts = {
@@ -57,9 +67,19 @@ M.on_attach = function(client, bufnr)
   -- All workspace diagnostics
   vim.keymap.set("n", "<leader>aa", vim.diagnostic.setqflist, opts)
   -- All workspace errors
-  vim.keymap.set("n", "<leader>ae", function() vim.diagnostic.setqflist { severity = "E" } end, opts)
+  vim.keymap.set(
+    "n",
+    "<leader>ae",
+    function() vim.diagnostic.setqflist { severity = vim.diagnostic.severity.ERROR } end,
+    opts
+  )
   -- All workspace warnings
-  vim.keymap.set("n", "<leader>aw", function() vim.diagnostic.setqflist { severity = "W" } end, opts)
+  vim.keymap.set(
+    "n",
+    "<leader>aw",
+    function() vim.diagnostic.setqflist { severity = vim.diagnostic.severity.WARN } end,
+    opts
+  )
   -- Buffer diagnostics only
   vim.keymap.set("n", "<leader>al", vim.diagnostic.setloclist, opts)
   -- Formatting

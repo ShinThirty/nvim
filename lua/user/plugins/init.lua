@@ -398,10 +398,6 @@ local plugins = {
   "tpope/vim-speeddating",
   "tpope/vim-unimpaired",
   {
-    "andymass/vim-matchup",
-    config = function() require "user.plugins.config.matchup" end,
-  },
-  {
     "rhysd/clever-f.vim",
     config = function() require("user.plugins.config.others").clever_f() end,
     event = "VeryLazy",
