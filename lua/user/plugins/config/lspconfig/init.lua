@@ -15,9 +15,6 @@ local neodev_present, neodev = pcall(require, "neodev")
 if not neodev_present then return end
 neodev.setup {}
 
-local lspconfig_present, lspconfig = pcall(require, "lspconfig")
-if not lspconfig_present then return end
-
 -- Server configs
 local servers = require "user.plugins.config.lspconfig.servers"
 
@@ -25,5 +22,6 @@ local servers = require "user.plugins.config.lspconfig.servers"
 for _, lsp in ipairs(require("user.globals").servers) do
   local config = servers.specific_configs[lsp] or {}
   config = vim.tbl_extend("keep", config, servers.default_config)
-  lspconfig[lsp].setup(config)
+  vim.lsp.config(lsp, config)
+  vim.lsp.enable(lsp)
 end
