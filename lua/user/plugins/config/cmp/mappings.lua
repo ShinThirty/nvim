@@ -45,8 +45,6 @@ M.mapping = {
     i = function(fallback)
       if cmp.visible() then
         cmp.confirm { behavior = cmp.ConfirmBehavior.Replace, select = false }
-      elseif vim.api.nvim_call_function("delimitMate#WithinEmptyPair", {}) then
-        M.feedkey "<Plug>delimitMateCR"
       else
         fallback()
       end

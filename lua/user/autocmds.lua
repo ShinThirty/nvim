@@ -8,6 +8,15 @@ autocmd("BufEnter", {
   group = group,
   pattern = "*",
 })
+autocmd("BufEnter", {
+  callback = function()
+    local root = vim.fs.dirname(vim.fs.find({ ".git", "Makefile" }, { upward = true })[1])
+    if root then vim.cmd.cd(root) end
+  end,
+  desc = "Changes the working directory to the project root when one open a file or directory.",
+  group = group,
+  pattern = "*",
+})
 
 group = augroup("highlight_onyank", { clear = true })
 autocmd("TextYankPost", {

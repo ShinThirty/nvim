@@ -82,28 +82,12 @@ M.on_attach = function(client, bufnr)
   )
   -- Buffer diagnostics only
   vim.keymap.set("n", "<leader>al", vim.diagnostic.setloclist, opts)
-  -- Formatting
-  vim.keymap.set({ "n", "x" }, "<leader><leader>f", function() vim.lsp.buf.format { async = true } end, opts)
   -- Document Symbol
   vim.keymap.set("n", "<leader>dcs", vim.lsp.buf.document_symbol, opts)
   -- Signature Help
   vim.keymap.set("n", "<leader><leader>h", function() vim.lsp.buf.signature_help { border = "single" } end, opts)
   -- Workspace Symbol
   vim.keymap.set("n", "<leader>wss", vim.lsp.buf.workspace_symbol, opts)
-  -- Format on save if formatting is available
-  if
-    client.server_capabilities.documentFormattingProvider
-    or client.server_capabilities.documentRangeFormattingProvider
-  then
-    local group = vim.api.nvim_create_augroup("lsp_format_onsave", { clear = false })
-    vim.api.nvim_clear_autocmds { buffer = bufnr, group = group }
-    vim.api.nvim_create_autocmd("BufWritePre", {
-      buffer = bufnr,
-      callback = function() vim.lsp.buf.format { timeout_ms = 2000 } end,
-      desc = "Format using lsp/null-ls on save.",
-      group = group,
-    })
-  end
   -- Attach navic if it is present
   if navic_present and client.server_capabilities.documentSymbolProvider then navic.attach(client, bufnr) end
 end

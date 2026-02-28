@@ -1,18 +1,6 @@
 -- Contains configs for plugins
 local M = {}
 
-M.comment = function()
-  require("Comment").setup {
-    pre_hook = require("ts_context_commentstring.integrations.comment_nvim").create_pre_hook(),
-  }
-end
-
-M.fastfold = function()
-  vim.g.fastfold_savehook = 0
-  vim.g.fastfold_fold_command_suffixes = { "x", "X" }
-  vim.g.fastfold_fold_movement_commands = { "]z", "[z", "zj", "zk" }
-end
-
 M.lsp_signature = function()
   require("lsp_signature").setup {
     bind = true,
@@ -128,21 +116,6 @@ M.undotree = function() vim.keymap.set("n", "<leader>[", vim.cmd["UndotreeToggle
 M.zen_mode = function()
   vim.keymap.set("n", "<leader><leader>z", vim.cmd["ZenMode"], { silent = true })
   require("zen-mode").setup()
-end
-
--- vim-rooter changes the working directory to the project root when you open a file or directory.
-M.vimrooter = function()
-  -- Apply 'change dir to project root' behavior for all files
-  vim.g.rooter_targets = "*"
-
-  -- Project root is indicated by .git repo root
-  vim.g.rooter_patterns = { ".git" }
-
-  -- Change directory for a single buffer
-  vim.g.rooter_cd_cmd = "lcd"
-
-  -- Do not echo when directory is changed
-  vim.g.rooter_silent_chdir = 1
 end
 
 return M

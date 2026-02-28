@@ -24,7 +24,6 @@ local plugins = {
   {
     "nvim-treesitter/nvim-treesitter",
     dependencies = {
-      "JoosepAlviste/nvim-ts-context-commentstring",
       "nvim-treesitter/nvim-treesitter-context",
       "nvim-treesitter/nvim-treesitter-textobjects",
       "windwp/nvim-ts-autotag",
@@ -43,8 +42,27 @@ local plugins = {
     config = function() require "user.plugins.config.devicons" end,
   },
   {
-    "NvChad/nvim-colorizer.lua",
-    config = function() require("colorizer").setup {} end,
+    "catgoose/nvim-colorizer.lua",
+    event = "BufReadPre",
+    opts = {
+      filetypes = {
+        "*",
+        "!lazy",
+        "!mason",
+      },
+      options = {
+        parsers = {
+          css = true,
+          hex = {
+            enable = true,
+          },
+          names = true,
+        },
+        display = {
+          mode = "background",
+        },
+      },
+    },
   },
   {
     "kevinhwang91/nvim-hlslens",
@@ -76,7 +94,6 @@ local plugins = {
     cmd = "UndotreeToggle",
   },
   "inkarkat/vim-CursorLineCurrentWindow",
-  "sheerun/vim-polyglot",
   {
     "sindrets/diffview.nvim",
     dependencies = "nvim-lua/plenary.nvim",
@@ -104,10 +121,18 @@ local plugins = {
     },
   },
   "folke/neodev.nvim",
+  -- Formatting
   {
-    "nvimtools/none-ls.nvim",
-    dependencies = "nvim-lua/plenary.nvim",
-    config = function() require "user.plugins.config.null_ls" end,
+    "stevearc/conform.nvim",
+    event = { "BufWritePre" },
+    cmd = { "ConformInfo" },
+    config = function() require "user.plugins.config.conform" end,
+  },
+  -- Linting
+  {
+    "mfussenegger/nvim-lint",
+    event = { "BufReadPre", "BufNewFile" },
+    config = function() require "user.plugins.config.nvim-lint" end,
   },
   {
     "ray-x/lsp_signature.nvim",
@@ -175,14 +200,6 @@ local plugins = {
     ft = { "yaml" },
   },
   {
-    "chrisbra/csv.vim",
-    ft = { "csv" },
-  },
-  {
-    "gennaro-tedesco/nvim-jqx",
-    ft = { "json", "yaml" },
-  },
-  {
     "j-hui/fidget.nvim",
     opts = {},
   },
@@ -238,8 +255,9 @@ local plugins = {
     event = "InsertEnter",
   },
   {
-    "Raimondi/delimitMate",
-    event = "VeryLazy",
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    opts = {},
   },
 
   -- ------------------------------ Features ------------------------------ --
@@ -250,23 +268,6 @@ local plugins = {
       vim.g.startuptime_event_width = 50
     end,
     cmd = "StartupTime",
-  },
-  {
-    "skywind3000/asyncrun.vim",
-    cmd = {
-      "Asyncbuild",
-      "AsyncStop",
-    },
-  },
-  {
-    "numToStr/Comment.nvim",
-    config = function() require("user.plugins.config.others").comment() end,
-    keys = {
-      { mode = "n", "gb" },
-      { mode = "v", "gb" },
-      { mode = "n", "gc" },
-      { mode = "v", "gc" },
-    },
   },
   {
     "goolord/alpha-nvim",
@@ -307,42 +308,13 @@ local plugins = {
       require("which-key").setup {}
     end,
   },
-  { "Julian/vim-textobj-variable-segment", dependencies = "kana/vim-textobj-user" },
-  { "adolenc/vim-textobj-toplevel", dependencies = "kana/vim-textobj-user" },
-  { "deathlyfrantic/vim-textobj-blanklines", dependencies = "kana/vim-textobj-user" },
-  { "idbrii/textobj-word-column.vim", dependencies = "kana/vim-textobj-user" },
-  { "jceb/vim-textobj-uri", dependencies = "kana/vim-textobj-user" },
-  { "kana/vim-textobj-datetime", dependencies = "kana/vim-textobj-user" },
-  { "kana/vim-textobj-diff", dependencies = "kana/vim-textobj-user" },
   { "kana/vim-textobj-entire", dependencies = "kana/vim-textobj-user" },
   { "kana/vim-textobj-indent", dependencies = "kana/vim-textobj-user" },
-  { "kana/vim-textobj-lastpat", dependencies = "kana/vim-textobj-user" },
-  { "kana/vim-textobj-line", dependencies = "kana/vim-textobj-user" },
-  {
-    "preservim/vim-textobj-quote",
-    dependencies = "kana/vim-textobj-user",
-    config = require("user.plugins.config.textobj_user").quote(),
-  },
-  {
-    "preservim/vim-textobj-sentence",
-    dependencies = "kana/vim-textobj-user",
-    config = require("user.plugins.config.textobj_user").sentence(),
-  },
-  { "rsrchboy/vim-textobj-heredocs", dependencies = "kana/vim-textobj-user" },
-  {
-    "saaguero/vim-textobj-pastedtext",
-    dependencies = "kana/vim-textobj-user",
-    config = require("user.plugins.config.textobj_user").pastedtext(),
-  },
-  { "saihoooooooo/vim-textobj-space", dependencies = "kana/vim-textobj-user" },
   {
     "sgur/vim-textobj-parameter",
     dependencies = "kana/vim-textobj-user",
     config = require("user.plugins.config.textobj_user").parameter(),
   },
-  { "somini/vim-textobj-fold", dependencies = "kana/vim-textobj-user" },
-  { "thinca/vim-textobj-between", dependencies = "kana/vim-textobj-user" },
-  { "whatyouhide/vim-textobj-xmlattr", dependencies = "kana/vim-textobj-user" },
   {
     "akinsho/toggleterm.nvim",
     keys = { "<leader>x" },
@@ -395,6 +367,11 @@ local plugins = {
   "tpope/vim-characterize",
   "tpope/vim-eunuch",
   "tpope/vim-fugitive",
+  {
+    "akinsho/git-conflict.nvim",
+    version = "*",
+    config = true,
+  },
   "tpope/vim-speeddating",
   "tpope/vim-unimpaired",
   {
@@ -413,20 +390,8 @@ local plugins = {
     event = "VeryLazy",
   },
   {
-    "christoomey/vim-titlecase",
-    keys = "gz",
-  },
-  {
     "junegunn/vim-easy-align",
     cmd = "EasyAlign",
-  },
-  {
-    "antoinemadec/FixCursorHold.nvim",
-    config = function() vim.g.curshold_updatime = 500 end,
-  },
-  {
-    "Konfekt/FastFold",
-    config = function() require("user.plugins.config.others").fastfold() end,
   },
   {
     "anuvyklack/pretty-fold.nvim",
@@ -472,10 +437,6 @@ local plugins = {
     config = function() require("user.plugins.config.others").zen_mode() end,
     cmd = "ZenMode",
     keys = "<leader><leader>z",
-  },
-  {
-    "airblade/vim-rooter",
-    config = function() require("user.plugins.config.others").vimrooter() end,
   },
   {
     "willothy/flatten.nvim",
