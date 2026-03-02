@@ -38,28 +38,40 @@ require("nvim-treesitter.configs").setup {
       lookahead = true,
 
       keymaps = {
-        -- You can use the capture groups defined in textobjects.scm
-        ["aratt"] = { query = "@attribute.outer", desc = "Select outer part of a attribute region" },
-        ["iratt"] = { query = "@attribute.inner", desc = "Select inner part of a attribute region" },
-        ["arblk"] = { query = "@block.outer", desc = "Select outer part of a block region" },
-        ["irblk"] = { query = "@block.inner", desc = "Select inner part of a block region" },
-        ["arcll"] = { query = "@call.outer", desc = "Select outer part of a call region" },
-        ["ircll"] = { query = "@call.inner", desc = "Select inner part of a call region" },
-        ["arcls"] = { query = "@class.outer", desc = "Select outer part of a class region" },
-        ["ircls"] = { query = "@class.inner", desc = "Select inner part of a class region" },
-        ["arcom"] = { query = "@comment.outer", desc = "Select outer part of a comment region" },
-        ["arcon"] = { query = "@conditional.outer", desc = "Select outer part of a conditional region" },
-        ["ircon"] = { query = "@conditional.inner", desc = "Select inner part of a conditional region" },
-        ["arfrm"] = { query = "@frame.outer", desc = "Select outer part of a frame region" },
-        ["irfrm"] = { query = "@frame.inner", desc = "Select inner part of a frame region" },
-        ["arfun"] = { query = "@function.outer", desc = "Select outer part of a function region" },
-        ["irfun"] = { query = "@function.inner", desc = "Select inner part of a function region" },
-        ["arlop"] = { query = "@loop.outer", desc = "Select outer part of a loop region" },
-        ["irlop"] = { query = "@loop.inner", desc = "Select inner part of a loop region" },
-        ["arpar"] = { query = "@parameter.outer", desc = "Select outer part of a parameter region" },
-        ["irpar"] = { query = "@parameter.inner", desc = "Select inner part of a parameter region" },
-        ["irscp"] = { query = "@scopename.inner", desc = "Select inner part of a scopename region" },
-        ["arstm"] = { query = "@statement.outer", desc = "Select outer part of a statement region" },
+        -- Functions (most common)
+        ["af"] = { query = "@function.outer", desc = "around function" },
+        ["if"] = { query = "@function.inner", desc = "inner function" },
+
+        -- Classes
+        ["ac"] = { query = "@class.outer", desc = "around class" },
+        ["ic"] = { query = "@class.inner", desc = "inner class" },
+
+        -- Blocks
+        ["ab"] = { query = "@block.outer", desc = "around block" },
+        ["ib"] = { query = "@block.inner", desc = "inner block" },
+
+        -- Loops
+        ["al"] = { query = "@loop.outer", desc = "around loop" },
+        ["il"] = { query = "@loop.inner", desc = "inner loop" },
+
+        -- Conditionals (use 'o' for cOndition)
+        ["ao"] = { query = "@conditional.outer", desc = "around conditional" },
+        ["io"] = { query = "@conditional.inner", desc = "inner conditional" },
+
+        -- Parameters/Arguments (use capital A)
+        ["aA"] = { query = "@parameter.outer", desc = "around argument" },
+        ["iA"] = { query = "@parameter.inner", desc = "inner argument" },
+
+        -- Calls (use capital K for Kall)
+        ["aK"] = { query = "@call.outer", desc = "around call" },
+        ["iK"] = { query = "@call.inner", desc = "inner call" },
+
+        -- Comments (use capital O)
+        ["aO"] = { query = "@comment.outer", desc = "around comment" },
+
+        -- Attributes (use 't' for aTtribute)
+        ["at"] = { query = "@attribute.outer", desc = "around attribute" },
+        ["it"] = { query = "@attribute.inner", desc = "inner attribute" },
       },
       selection_modes = {
         ["@block.outer"] = "<c-v>", -- blockwise
@@ -73,14 +85,14 @@ require("nvim-treesitter.configs").setup {
     swap = {
       enable = true,
       swap_next = {
-        ["<leader><leader>sp"] = "@parameter.outer",
-        ["<leader><leader>sf"] = "@function.outer",
-        ["<leader><leader>sc"] = "@class.outer",
+        ["<leader>ma"] = "@parameter.outer",
+        ["<leader>mf"] = "@function.outer",
+        ["<leader>mc"] = "@class.outer",
       },
       swap_previous = {
-        ["<leader><leader>sP"] = "@parameter.outer",
-        ["<leader><leader>sF"] = "@function.outer",
-        ["<leader><leader>sC"] = "@class.outer",
+        ["<leader>MA"] = "@parameter.outer",
+        ["<leader>MF"] = "@function.outer",
+        ["<leader>MC"] = "@class.outer",
       },
     },
     move = {

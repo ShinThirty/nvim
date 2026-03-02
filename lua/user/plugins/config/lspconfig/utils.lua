@@ -38,7 +38,7 @@ M.on_attach = function(client, bufnr)
     opts
   )
   -- Diagnsotics in floating window
-  vim.keymap.set("n", "<leader>K", function()
+  vim.keymap.set("n", "<leader>dd", function()
     local float_opts = {
       focusable = false,
       close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
@@ -49,43 +49,43 @@ M.on_attach = function(client, bufnr)
     vim.diagnostic.open_float(nil, float_opts)
   end, opts)
   -- Code Action
-  vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, opts)
+  vim.keymap.set({ "n", "x" }, "<leader>la", vim.lsp.buf.code_action, opts)
   -- Code Lens
-  vim.keymap.set("n", "<leader>cl", vim.lsp.codelens.run, opts)
+  vim.keymap.set("n", "<leader>ll", vim.lsp.codelens.run, opts)
   -- Definition
   vim.keymap.set("n", "gd", "<cmd>Glance definitions<CR>", opts)
   -- Type Definition
   vim.keymap.set("n", "gY", "<cmd>Glance type_definitions<CR>", opts)
   -- Implementation
-  vim.keymap.set("n", "<leader>gi", "<cmd>Glance implementations<CR>", opts)
+  vim.keymap.set("n", "<leader>li", "<cmd>Glance implementations<CR>", opts)
   -- References
-  vim.keymap.set("n", "<leader>gh", "<cmd>Glance references<CR>", opts)
+  vim.keymap.set("n", "<leader>lr", "<cmd>Glance references<CR>", opts)
   -- Hover Doc
   vim.keymap.set("n", "K", function() vim.lsp.buf.hover { border = "single" } end, opts)
   -- Rename
-  vim.keymap.set("n", "<leader><leader>r", vim.lsp.buf.rename, opts)
+  vim.keymap.set("n", "<leader>lR", vim.lsp.buf.rename, opts)
   -- All workspace diagnostics
-  vim.keymap.set("n", "<leader>aa", vim.diagnostic.setqflist, opts)
+  vim.keymap.set("n", "<leader>da", vim.diagnostic.setqflist, opts)
   -- All workspace errors
   vim.keymap.set(
     "n",
-    "<leader>ae",
+    "<leader>de",
     function() vim.diagnostic.setqflist { severity = vim.diagnostic.severity.ERROR } end,
     opts
   )
   -- All workspace warnings
   vim.keymap.set(
     "n",
-    "<leader>aw",
+    "<leader>dw",
     function() vim.diagnostic.setqflist { severity = vim.diagnostic.severity.WARN } end,
     opts
   )
   -- Buffer diagnostics only
-  vim.keymap.set("n", "<leader>al", vim.diagnostic.setloclist, opts)
+  vim.keymap.set("n", "<leader>dl", vim.diagnostic.setloclist, opts)
   -- Document Symbol
   vim.keymap.set("n", "<leader>dcs", vim.lsp.buf.document_symbol, opts)
   -- Signature Help
-  vim.keymap.set("n", "<leader><leader>h", function() vim.lsp.buf.signature_help { border = "single" } end, opts)
+  vim.keymap.set("n", "<leader>ls", function() vim.lsp.buf.signature_help { border = "single" } end, opts)
   -- Workspace Symbol
   vim.keymap.set("n", "<leader>wss", vim.lsp.buf.workspace_symbol, opts)
   -- Attach navic if it is present

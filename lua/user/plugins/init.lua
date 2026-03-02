@@ -73,9 +73,7 @@ local plugins = {
     "echasnovski/mini.cursorword",
     version = "*",
     event = "VeryLazy",
-    config = function()
-      require("mini.cursorword").setup({ delay = 100 })
-    end,
+    config = function() require("mini.cursorword").setup { delay = 100 } end,
   },
   {
     "stevearc/dressing.nvim",
@@ -239,9 +237,7 @@ local plugins = {
     "echasnovski/mini.pairs",
     version = "*",
     event = "InsertEnter",
-    config = function()
-      require("mini.pairs").setup()
-    end,
+    config = function() require("mini.pairs").setup() end,
   },
   {
     "echasnovski/mini.comment",
@@ -250,9 +246,9 @@ local plugins = {
     config = function()
       require("mini.comment").setup()
       -- Add Ctrl-/ mappings for commenting
-      vim.keymap.set('n', '<C-/>', 'gcc', { remap = true, silent = true })
-      vim.keymap.set('i', '<C-/>', '<C-o>gcc', { remap = true, silent = true })
-      vim.keymap.set('v', '<C-/>', 'gc', { remap = true, silent = true })
+      vim.keymap.set("n", "<C-/>", "gcc", { remap = true, silent = true })
+      vim.keymap.set("i", "<C-/>", "<C-o>gcc", { remap = true, silent = true })
+      vim.keymap.set("v", "<C-/>", "gc", { remap = true, silent = true })
     end,
   },
 
@@ -294,18 +290,18 @@ local plugins = {
     version = "*",
     keys = { "sa", "sd", "sr", "sf", "sF", "sh", "sn" },
     config = function()
-      require("mini.surround").setup({
+      require("mini.surround").setup {
         highlight_duration = 500,
         mappings = {
-          add = "sa",            -- Add surrounding in Normal and Visual modes
-          delete = "sd",         -- Delete surrounding
-          find = "sf",           -- Find surrounding (to the right)
-          find_left = "sF",      -- Find surrounding (to the left)
-          highlight = "sh",      -- Highlight surrounding
-          replace = "sr",        -- Replace surrounding
+          add = "sa", -- Add surrounding in Normal and Visual modes
+          delete = "sd", -- Delete surrounding
+          find = "sf", -- Find surrounding (to the right)
+          find_left = "sF", -- Find surrounding (to the left)
+          highlight = "sh", -- Highlight surrounding
+          replace = "sr", -- Replace surrounding
           update_n_lines = "sn", -- Update `n_lines`
         },
-      })
+      }
     end,
   },
   {
@@ -313,7 +309,7 @@ local plugins = {
     config = function()
       vim.o.timeout = true
       vim.o.timeoutlen = 300
-      require("which-key").setup {}
+      require "user.plugins.config.which-key"
     end,
   },
   { "kana/vim-textobj-entire", dependencies = "kana/vim-textobj-user" },
@@ -401,9 +397,7 @@ local plugins = {
     "echasnovski/mini.align",
     version = "*",
     keys = { "ga", "gA" },
-    config = function()
-      require("mini.align").setup()
-    end,
+    config = function() require("mini.align").setup() end,
   },
   {
     "anuvyklack/pretty-fold.nvim",
