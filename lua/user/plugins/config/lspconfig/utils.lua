@@ -49,7 +49,7 @@ M.on_attach = function(client, bufnr)
     vim.diagnostic.open_float(nil, float_opts)
   end, opts)
   -- Code Action
-  vim.keymap.set({ "n", "x" }, "<leader>ca", require("actions-preview").code_actions, opts)
+  vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, opts)
   -- Code Lens
   vim.keymap.set("n", "<leader>cl", vim.lsp.codelens.run, opts)
   -- Definition

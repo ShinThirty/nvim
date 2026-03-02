@@ -66,17 +66,16 @@ local plugins = {
   },
   {
     "kevinhwang91/nvim-hlslens",
-    dependencies = "haya14busa/vim-asterisk",
     keys = { "n", "N", "*", "#", "g*", "g#" },
     config = function() require "user.plugins.config.hlslens" end,
   },
   {
-    "RRethy/vim-illuminate",
-    config = function() require("user.plugins.config.others").illuminate() end,
-  },
-  {
-    "kosayoda/nvim-lightbulb",
-    config = function() require("nvim-lightbulb").setup { autocmd = { enabled = true } } end,
+    "echasnovski/mini.cursorword",
+    version = "*",
+    event = "VeryLazy",
+    config = function()
+      require("mini.cursorword").setup({ delay = 100 })
+    end,
   },
   {
     "stevearc/dressing.nvim",
@@ -93,7 +92,6 @@ local plugins = {
     config = function() require("user.plugins.config.others").undotree() end,
     cmd = "UndotreeToggle",
   },
-  "inkarkat/vim-CursorLineCurrentWindow",
   {
     "sindrets/diffview.nvim",
     dependencies = "nvim-lua/plenary.nvim",
@@ -110,9 +108,6 @@ local plugins = {
         "dnlhc/glance.nvim",
         config = function() require("glance").setup() end,
         cmd = "Glance",
-      },
-      {
-        "aznhe21/actions-preview.nvim",
       },
       {
         "b0o/schemastore.nvim",
@@ -155,10 +150,6 @@ local plugins = {
     lazy = true,
   },
   {
-    "Kasama/nvim-custom-diagnostic-highlight",
-    config = true,
-  },
-  {
     "ray-x/go.nvim",
     dependencies = { -- optional packages
       "ray-x/guihua.lua",
@@ -188,16 +179,6 @@ local plugins = {
     dependencies = "nvim-lua/plenary.nvim",
     config = function() require "user.plugins.config.metals" end,
     ft = { "scala", "sbt", "java" },
-  },
-  {
-    "someone-stole-my-name/yaml-companion.nvim",
-    dependencies = {
-      { "neovim/nvim-lspconfig" },
-      { "nvim-lua/plenary.nvim" },
-      { "nvim-telescope/telescope.nvim" },
-    },
-    config = function() require "user.plugins.config.yaml_companion" end,
-    ft = { "yaml" },
   },
   {
     "j-hui/fidget.nvim",
@@ -255,9 +236,24 @@ local plugins = {
     event = "InsertEnter",
   },
   {
-    "windwp/nvim-autopairs",
+    "echasnovski/mini.pairs",
+    version = "*",
     event = "InsertEnter",
-    opts = {},
+    config = function()
+      require("mini.pairs").setup()
+    end,
+  },
+  {
+    "echasnovski/mini.comment",
+    version = "*",
+    keys = { "gc", "gb", { "<C-/>", mode = { "n", "v", "i" } } },
+    config = function()
+      require("mini.comment").setup()
+      -- Add Ctrl-/ mappings for commenting
+      vim.keymap.set('n', '<C-/>', 'gcc', { remap = true, silent = true })
+      vim.keymap.set('i', '<C-/>', '<C-o>gcc', { remap = true, silent = true })
+      vim.keymap.set('v', '<C-/>', 'gc', { remap = true, silent = true })
+    end,
   },
 
   -- ------------------------------ Features ------------------------------ --
@@ -294,11 +290,23 @@ local plugins = {
     },
   },
   {
-    "kylechui/nvim-surround",
-    opts = {
-      highlight = { duration = 500 },
-      move_cursor = false,
-    },
+    "echasnovski/mini.surround",
+    version = "*",
+    keys = { "sa", "sd", "sr", "sf", "sF", "sh", "sn" },
+    config = function()
+      require("mini.surround").setup({
+        highlight_duration = 500,
+        mappings = {
+          add = "sa",            -- Add surrounding in Normal and Visual modes
+          delete = "sd",         -- Delete surrounding
+          find = "sf",           -- Find surrounding (to the right)
+          find_left = "sF",      -- Find surrounding (to the left)
+          highlight = "sh",      -- Highlight surrounding
+          replace = "sr",        -- Replace surrounding
+          update_n_lines = "sn", -- Update `n_lines`
+        },
+      })
+    end,
   },
   {
     "folke/which-key.nvim",
@@ -390,8 +398,12 @@ local plugins = {
     event = "VeryLazy",
   },
   {
-    "junegunn/vim-easy-align",
-    cmd = "EasyAlign",
+    "echasnovski/mini.align",
+    version = "*",
+    keys = { "ga", "gA" },
+    config = function()
+      require("mini.align").setup()
+    end,
   },
   {
     "anuvyklack/pretty-fold.nvim",
@@ -420,10 +432,6 @@ local plugins = {
     version = "*",
     config = function() require "user.plugins.config.mini-trailspace" end,
     cmd = { "StripWhitespace", "StripLastLines" },
-  },
-  {
-    "hinell/move.nvim",
-    config = function() require "user.plugins.config.move" end,
   },
   {
     "folke/todo-comments.nvim",

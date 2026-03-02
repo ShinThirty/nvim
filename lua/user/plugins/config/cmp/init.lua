@@ -27,7 +27,6 @@ local icons = {
 }
 
 local cmp = require "cmp"
-local cmp_autopairs = require "nvim-autopairs.completion.cmp"
 local cmp_mappings = require "user.plugins.config.cmp.mappings"
 
 cmp.setup {
@@ -177,5 +176,3 @@ cmp.setup.filetype({ "text", "markdown" }, {
     { name = "emoji" },
   },
 })
-
-cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done())

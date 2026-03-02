@@ -92,6 +92,6 @@ end)
 local map = vim.keymap.set
 local opts = { silent = true }
 
-map("n", "<leader>tr", function() require("user.plugins.config.telescope.sources").my_git_status() end, opts)
+map("n", "<leader>tr", function() require("user.plugins.config.telescope.sources").frecency() end, opts)
 map("n", "<leader>tf", function() require("user.plugins.config.telescope.sources").git_or_find() end, opts)
 map("n", "<F5>", function() require("user.plugins.config.telescope.sources").reload_modules() end, opts)
