@@ -68,4 +68,9 @@ M.my_git_status = function(opts)
   require("telescope.builtin").git_status(opts)
 end
 
+M.frecency = function()
+  local opts = dropdown { prompt_title = "Recent Files" }
+  require("telescope.builtin").oldfiles(opts)
+end
+
 return M

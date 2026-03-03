@@ -94,4 +94,9 @@ local opts = { silent = true }
 
 map("n", "<leader>fr", function() require("user.plugins.config.telescope.sources").frecency() end, opts)
 map("n", "<leader>ff", function() require("user.plugins.config.telescope.sources").git_or_find() end, opts)
+map("n", "<leader>fg", function() require("telescope.builtin").live_grep() end, opts)
+map("n", "<leader>fb", function() require("telescope.builtin").buffers() end, opts)
+map("n", "<leader>fh", function() require("telescope.builtin").help_tags() end, opts)
+map("n", "<leader>fm", function() require("telescope.builtin").marks() end, opts)
+map("n", "<leader>fk", function() require("telescope.builtin").keymaps() end, opts)
 map("n", "<F5>", function() require("user.plugins.config.telescope.sources").reload_modules() end, opts)

@@ -130,6 +130,16 @@ wk.add {
   { "<leader>MF", desc = "Swap previous function" },
   { "<leader>MC", desc = "Swap previous class" },
 
+  -- Join/Split operations (treesj)
+  { "<leader>j", desc = "Toggle join/split" },
+  { "<leader>jj", desc = "Join block" },
+  { "<leader>js", desc = "Split block" },
+
+  -- Todo comments
+  { "<leader>to", group = "+todo" },
+  { "<leader>toq", desc = "Todo quickfix" },
+  { "<leader>tol", desc = "Todo location list" },
+
   -- Other leader mappings
   { "<leader>[", desc = "Toggle undotree" },
   { "<leader>]", desc = "Toggle outline" },
