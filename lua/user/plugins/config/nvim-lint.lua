@@ -7,8 +7,6 @@ lint.linters_by_ft = {
   zsh = { "zsh" },
   sh = { "zsh" },
   bash = { "zsh" },
-  -- vale for prose (works on multiple filetypes)
-  text = { "vale" },
 }
 
 -- Custom linter for trailing whitespace (replaces trail_space)
