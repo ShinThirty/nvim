@@ -1,1 +1,1 @@
-set guifont=JetBrainsMono\ Nerd\ Font:h12
+set guifont=FantasqueSansM\ Nerd\ Font\ Mono:h16
