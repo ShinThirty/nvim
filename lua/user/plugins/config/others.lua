@@ -36,11 +36,6 @@ M.haskell_snippets = function()
   ls.add_snippets("haskell", haskell_snippets, { key = "haskell" })
 end
 
-M.telescope_hoogle = function()
-  local telescope = require "telescope"
-  telescope.load_extension "hoogle"
-end
-
 M.neogen = function() require("neogen").setup { enabled = true } end
 
 M.oil = function()
@@ -112,10 +107,5 @@ M.clever_f = function()
 end
 
 M.undotree = function() vim.keymap.set("n", "<leader>[", vim.cmd["UndotreeToggle"], { silent = true }) end
-
-M.zen_mode = function()
-  vim.keymap.set("n", "<leader><leader>z", vim.cmd["ZenMode"], { silent = true })
-  require("zen-mode").setup()
-end
 
 return M

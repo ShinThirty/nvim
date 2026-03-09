@@ -70,20 +70,10 @@ local plugins = {
     config = function() require "user.plugins.config.hlslens" end,
   },
   {
-    "echasnovski/mini.cursorword",
-    version = "*",
-    event = "VeryLazy",
-    config = function() require("mini.cursorword").setup { delay = 100 } end,
-  },
-  {
-    "stevearc/dressing.nvim",
-    event = "VeryLazy",
-  },
-  {
-    "rcarriga/nvim-notify",
+    "folke/snacks.nvim",
     lazy = false,
     priority = 1000,
-    config = function() require "user.plugins.config.notify" end,
+    config = function() require "user.plugins.config.snacks" end,
   },
   {
     "mbbill/undotree",
@@ -162,7 +152,6 @@ local plugins = {
     "mrcjkb/haskell-tools.nvim",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "nvim-telescope/telescope.nvim",
     },
     branch = "2.x.x",
     config = function() require "user.plugins.config.haskell-tools" end,
@@ -195,7 +184,7 @@ local plugins = {
     config = function() require "user.plugins.config.dap" end,
     dependencies = "ofirgall/goto-breakpoints.nvim",
     keys = {
-      "<leader>dc",
+      "<F5>",
       "<leader>b",
       "<leader>B",
       "<leader><leader>b",
@@ -277,10 +266,6 @@ local plugins = {
     cmd = "StartupTime",
   },
   {
-    "goolord/alpha-nvim",
-    config = function() require "user.plugins.config.alpha" end,
-  },
-  {
     "danymat/neogen",
     dependencies = "nvim-treesitter/nvim-treesitter",
     config = function() require("user.plugins.config.others").neogen() end,
@@ -334,53 +319,7 @@ local plugins = {
     dependencies = "kana/vim-textobj-user",
     config = require("user.plugins.config.textobj_user").parameter(),
   },
-  {
-    "akinsho/toggleterm.nvim",
-    keys = { "<leader>x" },
-    config = function() require "user.plugins.config.toggleterm" end,
-    version = "*",
-  },
 
-  -- ------------------------------ Telescope ----------------------------- --
-  {
-    "nvim-telescope/telescope.nvim",
-    branch = "0.1.x",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "cljoly/telescope-repo.nvim",
-      "nvim-telescope/telescope-dap.nvim",
-      {
-        "nvim-telescope/telescope-fzf-native.nvim",
-        build = "make",
-      },
-      "nvim-telescope/telescope-live-grep-args.nvim",
-    },
-    config = function() require "user.plugins.config.telescope" end,
-    cmd = "Telescope",
-    keys = {
-      "<leader>ff",
-      "<leader>fr",
-      "<leader>fg",
-      "<leader>fb",
-      "<leader>fh",
-      "<leader>fm",
-      "<leader>fk",
-      "<leader>/w",
-      "g/",
-      "<leader>GS",
-      "<leader>Glo",
-      "<leader>Glb",
-      "<F5>",
-    },
-  },
-  {
-    "luc-tielen/telescope_hoogle",
-    dependencies = {
-      "nvim-telescope/telescope.nvim",
-    },
-    config = function() require("user.plugins.config.others").telescope_hoogle() end,
-    ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
-  },
 
   -- ------------------------- Buffer, Statusline ------------------------- --
   {
@@ -462,13 +401,6 @@ local plugins = {
     config = function() require "user.plugins.config.todo-comments" end,
     cmd = { "TodoQuickFix", "TodoLocList" },
     keys = { "<leader>toq", "<leader>tol" },
-  },
-  {
-    "folke/zen-mode.nvim",
-    dependencies = "folke/twilight.nvim",
-    config = function() require("user.plugins.config.others").zen_mode() end,
-    cmd = "ZenMode",
-    keys = "<leader><leader>z",
   },
   {
     "willothy/flatten.nvim",

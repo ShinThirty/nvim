@@ -1,6 +1,9 @@
 local navic = require "nvim-navic"
 
 require("lualine").setup {
+  options = {
+    theme = "gruvbox_dark",
+  },
   tabline = {
     lualine_a = { "buffers" },
     lualine_b = {},
@@ -16,11 +19,8 @@ require("lualine").setup {
   },
   extensions = {
     "fugitive",
-    "fzf",
     "lazy",
     "oil",
     "quickfix",
-    "symbols-outline",
-    "toggleterm",
   },
 }

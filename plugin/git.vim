@@ -10,11 +10,6 @@ command! -nargs=* GdiffUpstream tabedit % | exe "Gdiffsplit ".system("git merge-
 
 " Git status
 nnoremap <silent> <leader>Gs :Git<CR>
-nnoremap <silent> <leader>GS :Telescope git_files<CR>
-
-" Git log (reachable from HEAD, --all commits, only commits that affect current file)
-nnoremap <silent> <leader>Glo :Telescope git_commits<CR>
-nnoremap <silent> <leader>Glb :Telescope git_bcommits<CR>
 
 " Load file snapshots from previous revisions into a loclist
 nnoremap <silent> <leader>Gh :0Gclog<CR>

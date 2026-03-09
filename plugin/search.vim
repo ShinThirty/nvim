@@ -33,12 +33,8 @@ endif
 command! -nargs=* Todos silent grep --word-regexp -e 'TODO' -e 'FIXME' -e 'BUG' | redraw!
 command! -nargs=* BTodos silent grep --word-regexp -e 'TODO' -e 'FIXME' -e 'BUG' % | redraw!
 
-" Search for word under the cursor
-nnoremap <silent> <leader>/w :exe "normal! mG" <bar> Telescope grep_string<CR>
 " Get back to the location before the search started
 nnoremap <silent> <leader>? `G
-" Start instant search with ripgrep right away without any prompts
-nnoremap <silent> g/ :exe "normal! mG" <bar> Telescope live_grep<CR>
 
 augroup aug_search
   autocmd!

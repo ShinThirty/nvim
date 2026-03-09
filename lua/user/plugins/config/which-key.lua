@@ -30,6 +30,7 @@ wk.add {
   { "<leader>fh", desc = "Help tags" },
   { "<leader>fm", desc = "Marks" },
   { "<leader>fk", desc = "Keymaps" },
+  { "<leader>fn", desc = "Notifications" },
 
   -- Git operations (gitsigns)
   { "<leader>g", group = " Git" },
