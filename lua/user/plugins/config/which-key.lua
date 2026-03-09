@@ -73,6 +73,9 @@ wk.add {
   { "<leader>tq", desc = "Quickfix" },
   { "<leader>tl", desc = "Location list" },
   { "<leader>ta", desc = "Toggle alternate" },
+  { "<leader>tD", desc = "Diagnostics" },
+  { "<leader>tn", desc = "Relative line numbers" },
+  { "<leader>ti", desc = "Inlay hints" },
 
   -- Move/Swap operations
   { "<leader>m", group = " Move/Swap" },
@@ -93,7 +96,19 @@ wk.add {
   { "<leader>toq", desc = "Todo quickfix" },
   { "<leader>tol", desc = "Todo location list" },
 
+  -- Git (uppercase G, snacks)
+  { "<leader>G", group = " Git (snacks)" },
+  { "<leader>GS", desc = "Git files" },
+  { "<leader>Glo", desc = "Git log" },
+  { "<leader>Glb", desc = "Git log (file)" },
+  { "<leader>Go", desc = "Open in git host" },
+
+  -- Code operations
+  { "<leader>c", group = " Code" },
+  { "<leader>cR", desc = "Rename file (LSP)" },
+
   -- Other leader mappings
+  { "<leader>w", desc = "Delete buffer" },
   { "<leader>[", desc = "Toggle undotree" },
   { "<leader>]", desc = "Toggle outline" },
   { "<leader>x", desc = "Toggle terminal" },

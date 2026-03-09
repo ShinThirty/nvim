@@ -1,4 +1,6 @@
 require("snacks").setup {
+  bigfile = {},
+  quickfile = {},
   picker = {
     win = {
       input = {
@@ -13,6 +15,14 @@ require("snacks").setup {
   notifier = {
     style = "minimal",
   },
+  rename = {},
+  gitbrowse = {},
+  indent = {},
+  scope = {},
+  toggle = {},
+  bufdelete = {},
+  scroll = {},
+  dim = {},
   dashboard = {
     preset = {
       header = [[
@@ -45,7 +55,7 @@ require("snacks").setup {
     },
   },
   terminal = {},
-  words = { enabled = true },
+  words = {},
   zen = {},
   input = {},
 }
@@ -83,3 +93,18 @@ map("n", "<leader>x", function() Snacks.terminal.toggle() end, opts)
 
 -- Zen mode
 map("n", "<leader><leader>z", function() Snacks.zen() end, opts)
+
+-- Buffer delete
+map("n", "<leader>w", function() Snacks.bufdelete() end, opts)
+
+-- Git browse
+map({ "n", "v" }, "<leader>Go", function() Snacks.gitbrowse() end, opts)
+
+-- Rename file
+map("n", "<leader>cR", function() Snacks.rename.rename_file() end, opts)
+
+-- Toggles
+map("n", "<leader>tw", function() Snacks.toggle.option("wrap"):toggle() end, opts)
+map("n", "<leader>tD", function() Snacks.toggle.diagnostics():toggle() end, opts)
+map("n", "<leader>tn", function() Snacks.toggle.option("relativenumber"):toggle() end, opts)
+map("n", "<leader>ti", function() Snacks.toggle.inlay_hints():toggle() end, opts)
