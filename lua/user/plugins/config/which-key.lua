@@ -196,8 +196,6 @@ wk.add {
 }
 
 -- Windows-specific keymaps
-if IS_WINDOWS then
-  wk.add {
-    { "<leader><leader>e", desc = "Open Explorer" },
-  }
-end
+if IS_WINDOWS then wk.add {
+  { "<leader><leader>e", desc = "Open Explorer" },
+} end

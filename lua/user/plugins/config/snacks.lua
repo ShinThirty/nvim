@@ -33,7 +33,12 @@ require("snacks").setup {
 ██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║
 ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝]],
       keys = {
-        { icon = " ", key = "1", desc = "Load last session", action = ":lua require('persistence').load({ last = true })" },
+        {
+          icon = " ",
+          key = "1",
+          desc = "Load last session",
+          action = ":lua require('persistence').load({ last = true })",
+        },
         { icon = " ", key = "2", desc = "Load session", action = ":lua require('persistence').load()" },
         { icon = " ", key = "e", desc = "New file", action = ":ene | startinsert" },
         { icon = "󰙰 ", key = "o", desc = "Recent files", action = ":lua Snacks.picker.recent()" },

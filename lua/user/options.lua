@@ -52,3 +52,7 @@ local undo_dir = globals.home_path .. sep .. ".cache" .. sep .. "vim" .. sep .. 
 if not vim.fn.isdirectory(undo_dir) then vim.fn.mkdir(undo_dir, "p") end
 vim.opt.undodir = undo_dir
 vim.opt.undofile = true
+
+-- Syntax-highlighted foldtext (Neovim 0.10+)
+vim.opt.foldtext = ""
+vim.opt.fillchars:append { fold = " " }

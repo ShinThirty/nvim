@@ -124,11 +124,6 @@ local plugins = {
     config = function() require "user.plugins.config.nvim-lint" end,
   },
   {
-    "ray-x/lsp_signature.nvim",
-    dependencies = "nvim-lspconfig",
-    config = function() require("user.plugins.config.others").lsp_signature() end,
-  },
-  {
     "ThePrimeagen/refactoring.nvim",
     dependencies = {
       "nvim-lua/plenary.nvim",
@@ -171,10 +166,7 @@ local plugins = {
   },
   {
     "mrcjkb/haskell-tools.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    branch = "2.x.x",
+    version = "^7",
     config = function() require "user.plugins.config.haskell-tools" end,
     ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
     cond = not IS_WINDOWS,
@@ -191,10 +183,6 @@ local plugins = {
     config = function() require "user.plugins.config.metals" end,
     ft = { "scala", "sbt", "java" },
     cond = not IS_WINDOWS,
-  },
-  {
-    "j-hui/fidget.nvim",
-    opts = {},
   },
   {
     "pmizio/typescript-tools.nvim",
@@ -246,41 +234,16 @@ local plugins = {
     event = "VeryLazy",
   },
   {
-    "hrsh7th/nvim-cmp",
-    dependencies = {
-      "hrsh7th/cmp-buffer",
-      "hrsh7th/cmp-calc",
-      "hrsh7th/cmp-cmdline",
-      "hrsh7th/cmp-emoji",
-      "hrsh7th/cmp-nvim-lsp",
-      "hrsh7th/cmp-path",
-      "lukas-reineke/cmp-rg",
-      "octaltree/cmp-look",
-      "quangnguyen30192/cmp-nvim-tags",
-      "ray-x/cmp-treesitter",
-      { "rcarriga/cmp-dap", cond = not IS_WINDOWS },
-      "saadparwaiz1/cmp_luasnip",
-    },
-    config = function() require "user.plugins.config.cmp" end,
-    event = "InsertEnter",
+    "saghen/blink.cmp",
+    version = "*",
+    event = { "InsertEnter", "CmdlineEnter" },
+    config = function() require "user.plugins.config.blink" end,
   },
   {
     "echasnovski/mini.pairs",
     version = "*",
     event = "InsertEnter",
     config = function() require("mini.pairs").setup() end,
-  },
-  {
-    "echasnovski/mini.comment",
-    version = "*",
-    keys = { "gc", "gb", { "<C-/>", mode = { "n", "v", "i" } } },
-    config = function()
-      require("mini.comment").setup()
-      -- Add Ctrl-/ mappings for commenting
-      vim.keymap.set("n", "<C-/>", "gcc", { remap = true, silent = true })
-      vim.keymap.set("i", "<C-/>", "<C-o>gcc", { remap = true, silent = true })
-      vim.keymap.set("v", "<C-/>", "gc", { remap = true, silent = true })
-    end,
   },
 
   -- ------------------------------ Features ------------------------------ --
@@ -373,16 +336,29 @@ local plugins = {
     config = true,
   },
   "tpope/vim-speeddating",
-  "tpope/vim-unimpaired",
   {
-    "rhysd/clever-f.vim",
-    config = function() require("user.plugins.config.others").clever_f() end,
+    "echasnovski/mini.bracketed",
+    version = "*",
     event = "VeryLazy",
+    opts = {
+      -- Disable suffixes that conflict with existing mappings
+      comment = { suffix = "" }, -- [c/]c used by gitsigns (git hunks)
+      diagnostic = { suffix = "" }, -- [d/]d used by lspconfig
+      treesitter = { suffix = "" }, -- [t/]t not needed, treesitter-textobjects handles this
+    },
   },
   {
-    "romainl/vim-qf",
-    config = function() require "user.plugins.config.qfloc" end,
+    "folke/flash.nvim",
     event = "VeryLazy",
+    opts = {
+      modes = {
+        search = { enabled = false },
+        char = {
+          enabled = true,
+          jump_labels = true,
+        },
+      },
+    },
   },
   {
     "kevinhwang91/nvim-bqf",
@@ -394,16 +370,6 @@ local plugins = {
     version = "*",
     keys = { "ga", "gA" },
     config = function() require("mini.align").setup() end,
-  },
-  {
-    "anuvyklack/pretty-fold.nvim",
-    config = function() require "user.plugins.config.pretty_fold" end,
-  },
-  {
-    "rmagatti/alternate-toggler",
-    config = function() vim.keymap.set("n", "<leader>ta", "<Cmd>:ToggleAlternate<CR>") end,
-    cmd = "ToggleAlternate",
-    keys = "<leader>ta",
   },
   {
     "gbprod/substitute.nvim",

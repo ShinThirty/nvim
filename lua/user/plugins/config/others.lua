@@ -1,20 +1,6 @@
 -- Contains configs for plugins
 local M = {}
 
-M.lsp_signature = function()
-  require("lsp_signature").setup {
-    bind = true,
-    hint_enable = false,
-    hint_prefix = "",
-    floating_window = true,
-    hi_parameter = "ThemerHeadingH1",
-    extra_trigger_chars = { "(", "," },
-    handler_opts = {
-      border = "single",
-    },
-  }
-end
-
 M.luasnip = function() require("luasnip.loaders.from_vscode").lazy_load() end
 
 M.haskell_snippets = function()
@@ -70,22 +56,6 @@ M.illuminate = function()
       "oil",
     },
   }
-end
-
-M.clever_f = function()
-  -- Add highlighting for f/t searches
-  -- Uses f/t to advance to next match instead of using ';' and ','
-  vim.g.clever_f_ignore_case = 1
-  vim.g.clever_f_smart_case = 1
-
-  -- Use same highlighting group as a normal search
-  vim.g.clever_f_mark_char_color = "IncSearch"
-
-  -- Use ; character as a placeholder for any sign characters
-  vim.g.clever_f_chars_match_any_signs = ";"
-
-  -- Always want to search forward with f and always want to search backward with F
-  vim.g.clever_f_fix_key_direction = 1
 end
 
 M.undotree = function() vim.keymap.set("n", "<leader>[", vim.cmd["UndotreeToggle"], { silent = true }) end

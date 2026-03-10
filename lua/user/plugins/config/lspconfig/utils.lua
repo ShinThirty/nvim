@@ -1,19 +1,7 @@
 local M = {}
 
 -- Snippet, autocompletion support
-M.capabilities = vim.lsp.protocol.make_client_capabilities()
-M.capabilities.textDocument.completion.completionItem = {
-  documentationFormat = { "markdown", "plaintext" },
-  snippetSupport = true,
-  resolveSupport = {
-    properties = {
-      "documentation",
-      "detail",
-      "additionalTextEdits",
-    },
-  },
-}
-M.capabilities = require("cmp_nvim_lsp").default_capabilities(M.capabilities)
+M.capabilities = require("blink.cmp").get_lsp_capabilities()
 
 local navic_present, navic = pcall(require, "nvim-navic")
 
