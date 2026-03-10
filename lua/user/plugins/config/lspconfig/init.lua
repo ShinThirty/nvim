@@ -10,11 +10,6 @@ vim.diagnostic.config {
   severity_sort = false,
 }
 
--- Setup neodev BEFORE lspconfig
-local neodev_present, neodev = pcall(require, "neodev")
-if not neodev_present then return end
-neodev.setup {}
-
 -- Server configs
 local servers = require "user.plugins.config.lspconfig.servers"
 

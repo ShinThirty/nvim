@@ -5,14 +5,6 @@ local utils = require "user.plugins.config.lspconfig.utils"
 
 -- Specific server config
 M.specific_configs = {
-  json_ls = {
-    settings = {
-      json = {
-        schemas = require("schemastore").json.schemas(),
-        validate = { enable = true },
-      },
-    },
-  },
   lua_ls = {
     on_init = function(client)
       if client.workspace_folders then
@@ -53,12 +45,17 @@ M.specific_configs = {
     },
   },
   html = {
+    cmd = IS_WINDOWS and { "vscode-html-language-server.cmd", "--stdio" } or nil,
     -- Disable builtin formatter
     init_options = {
       provideFormatter = false,
     },
   },
+  cssls = IS_WINDOWS and {
+    cmd = { "vscode-css-language-server.cmd", "--stdio" },
+  } or nil,
   eslint = {
+    cmd = IS_WINDOWS and { "vscode-eslint-language-server.cmd", "--stdio" } or nil,
     root_dir = lspconfig_util.root_pattern(
       ".eslintrc",
       ".eslintrc.js",
@@ -75,6 +72,25 @@ M.specific_configs = {
     filetypes = { "html" },
   },
 }
+
+-- Windows-only servers
+if IS_WINDOWS then
+  M.specific_configs.powershell_es = {
+    bundle_path = require("user.globals").home_path .. [[\scoop\apps\powershelleditorservices\current]],
+  }
+end
+
+-- Unix-only servers
+if not IS_WINDOWS then
+  M.specific_configs.json_ls = {
+    settings = {
+      json = {
+        schemas = require("schemastore").json.schemas(),
+        validate = { enable = true },
+      },
+    },
+  }
+end
 
 -- Common config for all servers
 M.default_config = {

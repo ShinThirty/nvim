@@ -17,6 +17,12 @@ autocmd("BufEnter", {
   group = group,
   pattern = "*",
 })
+autocmd("BufEnter", {
+  callback = function() require("user.utils").set_title() end,
+  desc = "Set application window title.",
+  group = group,
+  pattern = "*",
+})
 
 group = augroup("highlight_onyank", { clear = true })
 autocmd("TextYankPost", {

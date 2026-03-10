@@ -31,7 +31,11 @@ local cmp_mappings = require "user.plugins.config.cmp.mappings"
 
 cmp.setup {
   enabled = function()
-    return vim.api.nvim_buf_get_option(0, "buftype") ~= "prompt" or require("cmp_dap").is_dap_buffer()
+    if vim.api.nvim_buf_get_option(0, "buftype") == "prompt" then
+      local ok, cmp_dap = pcall(require, "cmp_dap")
+      return ok and cmp_dap.is_dap_buffer()
+    end
+    return true
   end,
   snippet = {
     expand = function(args) require("luasnip").lsp_expand(args.body) end,
@@ -152,11 +156,13 @@ cmp.setup.filetype("gitcommit", {
   },
 })
 
-cmp.setup.filetype({ "dap-repl", "dapui_watches", "dapui_hover" }, {
-  sources = cmp.config.sources {
-    { name = "dap" },
-  },
-})
+if not IS_WINDOWS then
+  cmp.setup.filetype({ "dap-repl", "dapui_watches", "dapui_hover" }, {
+    sources = cmp.config.sources {
+      { name = "dap" },
+    },
+  })
+end
 
 cmp.setup.filetype({ "text", "markdown" }, {
   sources = cmp.config.sources {

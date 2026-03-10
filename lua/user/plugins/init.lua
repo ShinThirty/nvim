@@ -101,10 +101,15 @@ local plugins = {
       {
         "b0o/schemastore.nvim",
         event = "VeryLazy",
+        cond = not IS_WINDOWS,
       },
     },
   },
-  "folke/neodev.nvim",
+  {
+    "folke/lazydev.nvim",
+    ft = "lua",
+    opts = {},
+  },
   -- Formatting
   {
     "stevearc/conform.nvim",
@@ -132,21 +137,37 @@ local plugins = {
     init = function() require("user.plugins.config.others").refactoring() end,
   },
   {
-    "hedyhli/outline.nvim",
-    cmd = { "Outline", "OutlineOpen" },
+    "stevearc/aerial.nvim",
+    cmd = "AerialToggle",
     keys = "<leader>]",
-    config = function() require("user.plugins.config.others").outline() end,
-    lazy = true,
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "nvim-tree/nvim-web-devicons",
+    },
+    config = function()
+      require("aerial").setup {
+        backends = { "lsp", "treesitter", "markdown", "man" },
+        layout = {
+          default_direction = "prefer_right",
+          placement = "edge",
+        },
+        attach_mode = "global",
+        filter_kind = false,
+        show_guides = true,
+      }
+      vim.keymap.set("n", "<leader>]", "<cmd>AerialToggle<CR>", { silent = true })
+    end,
   },
   {
     "ray-x/go.nvim",
-    dependencies = { -- optional packages
+    dependencies = {
       "ray-x/guihua.lua",
       "neovim/nvim-lspconfig",
       "nvim-treesitter/nvim-treesitter",
     },
     config = function() require "user.plugins.config.go" end,
     ft = { "go", "gomod" },
+    cond = not IS_WINDOWS,
   },
   {
     "mrcjkb/haskell-tools.nvim",
@@ -156,17 +177,20 @@ local plugins = {
     branch = "2.x.x",
     config = function() require "user.plugins.config.haskell-tools" end,
     ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
+    cond = not IS_WINDOWS,
   },
   {
     "mrcjkb/haskell-snippets.nvim",
     config = function() require("user.plugins.config.others").haskell_snippets() end,
     ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
+    cond = not IS_WINDOWS,
   },
   {
     "scalameta/nvim-metals",
     dependencies = "nvim-lua/plenary.nvim",
     config = function() require "user.plugins.config.metals" end,
     ft = { "scala", "sbt", "java" },
+    cond = not IS_WINDOWS,
   },
   {
     "j-hui/fidget.nvim",
@@ -176,6 +200,7 @@ local plugins = {
     "pmizio/typescript-tools.nvim",
     dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
     opts = {},
+    cond = not IS_WINDOWS,
   },
 
   -- --------------------------------- DAP -------------------------------- --
@@ -197,6 +222,7 @@ local plugins = {
       "<F9>",
       "<F10>",
     },
+    cond = not IS_WINDOWS,
   },
   {
     "theHamsta/nvim-dap-virtual-text",
@@ -205,6 +231,7 @@ local plugins = {
       "mfussenegger/nvim-dap",
       "nvim-treesitter/nvim-treesitter",
     },
+    cond = not IS_WINDOWS,
   },
 
   -- ----------------------------- Completion ----------------------------- --
@@ -212,7 +239,7 @@ local plugins = {
     "L3MON4D3/LuaSnip",
     config = function() require("user.plugins.config.others").luasnip() end,
     event = "VeryLazy",
-    build = "make install_jsregexp",
+    build = not IS_WINDOWS and "make install_jsregexp" or nil,
   },
   {
     "rafamadriz/friendly-snippets",
@@ -231,7 +258,7 @@ local plugins = {
       "octaltree/cmp-look",
       "quangnguyen30192/cmp-nvim-tags",
       "ray-x/cmp-treesitter",
-      "rcarriga/cmp-dap",
+      { "rcarriga/cmp-dap", cond = not IS_WINDOWS },
       "saadparwaiz1/cmp_luasnip",
     },
     config = function() require "user.plugins.config.cmp" end,
@@ -276,13 +303,16 @@ local plugins = {
     config = function() require("user.plugins.config.others").oil() end,
   },
   {
-    "Shatur/neovim-session-manager",
-    dependencies = "nvim-lua/plenary.nvim",
-    config = function() require("user.plugins.config.others").session() end,
-    cmd = "SessionManager",
+    "folke/persistence.nvim",
+    event = "BufReadPre",
+    opts = {
+      dir = vim.fn.stdpath "data" .. "/sessions/",
+      options = { "buffers", "curdir", "tabpages", "winsize" },
+    },
     keys = {
-      { mode = "n", "<leader>ss" },
-      { mode = "n", "<leader>ls" },
+      { "<leader>Ss", function() require("persistence").save() end, desc = "Save session" },
+      { "<leader>Sl", function() require("persistence").load() end, desc = "Load session" },
+      { "<leader>SL", function() require("persistence").load { last = true } end, desc = "Load last session" },
     },
   },
   {
@@ -312,14 +342,12 @@ local plugins = {
       require "user.plugins.config.which-key"
     end,
   },
-  { "kana/vim-textobj-entire", dependencies = "kana/vim-textobj-user" },
-  { "kana/vim-textobj-indent", dependencies = "kana/vim-textobj-user" },
   {
-    "sgur/vim-textobj-parameter",
-    dependencies = "kana/vim-textobj-user",
-    config = require("user.plugins.config.textobj_user").parameter(),
+    "echasnovski/mini.ai",
+    version = "*",
+    event = "VeryLazy",
+    config = function() require "user.plugins.config.mini_ai" end,
   },
-
 
   -- ------------------------- Buffer, Statusline ------------------------- --
   {

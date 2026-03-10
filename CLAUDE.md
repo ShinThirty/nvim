@@ -2,15 +2,16 @@
 
 ## Overview
 
-Personal neovim configuration. This is a git submodule of the parent dotfiles repo.
+Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows 11). This is a git submodule of the parent dotfiles repo.
 
 ## Structure
 
-- `init.lua` - Entry point, loads: autocmds -> options -> utils -> plugins
-- `lua/user/globals.lua` - Shared constants (paths, treesitter parsers, LSP servers)
-- `lua/user/options.lua` - Vim options
-- `lua/user/autocmds.lua` - Autocommands
-- `lua/user/utils.lua` - Utility functions
+- `init.lua` - Entry point, sets `IS_WINDOWS` global, loads: autocmds -> options -> utils -> mappings -> plugins
+- `lua/user/globals.lua` - Shared constants (paths, treesitter parsers, LSP servers — platform-conditional)
+- `lua/user/options.lua` - Vim options (includes persistent undo setup)
+- `lua/user/autocmds.lua` - Autocommands (project root detection, title, yank highlight, etc.)
+- `lua/user/utils.lua` - Utility functions (cleanup, open_url, set_title — cross-platform)
+- `lua/user/mappings.lua` - Cross-platform and Windows-specific keymaps (open URL/repo, Explorer)
 - `lua/user/plugins/init.lua` - Plugin declarations (lazy.nvim)
 - `lua/user/plugins/config/` - Per-plugin configuration files
 - `lua/user/plugins/config/others.lua` - Small plugin configs grouped together
@@ -19,22 +20,36 @@ Personal neovim configuration. This is a git submodule of the parent dotfiles re
 
 ## Key conventions
 
-- **Theme**: gruvbox-baby (gruvbox dark hard)
+- **Theme**: gruvbox-baby (gruvbox dark hard, transparent mode)
 - **Plugin manager**: lazy.nvim, plugins declared in `plugins/init.lua`, configs in `plugins/config/`
+- **Cross-platform**: `IS_WINDOWS` global set in `init.lua`, used to gate platform-specific behavior
 - **Snacks.nvim**: Primary UI framework — picker, dashboard, notifier, terminal, indent, dim, scroll, toggles, and more
 - **Which-key**: All keymaps documented in `plugins/config/which-key.lua` — update it when adding/changing keymaps
-- **LSP servers**: Declared in `globals.lua`, configured in `plugins/config/lspconfig/`
+- **LSP servers**: Declared in `globals.lua` (platform-conditional), configured in `plugins/config/lspconfig/`
 - **Treesitter parsers**: Declared in `globals.lua`
-- **Keymaps**: Lua keymaps in plugin config files, vimscript keymaps in `plugin/*.vim`
+- **Keymaps**: Lua keymaps in plugin config files and `mappings.lua`, vimscript keymaps in `plugin/*.vim`
+- **Text objects**: mini.ai (entire buffer, indent, argument)
+- **Session management**: persistence.nvim (`<leader>S` namespace)
+- **Outline**: aerial.nvim (LSP + treesitter backends)
+- **Formatting**: conform.nvim (on save)
+- **Linting**: nvim-lint
+- **Lua LSP**: lazydev.nvim
+
+## Platform-specific gating
+
+- **Windows-only**: `powershell_es` LSP server, Explorer keymap, `.cmd` suffix for LSP commands
+- **Unix-only**: go.nvim, haskell-tools, nvim-metals, typescript-tools, nvim-dap, schemastore, additional LSP servers (basedpyright, bashls, clangd, jsonls, terraformls)
+- **Cross-platform**: Everything else (treesitter, snacks, cmp, gitsigns, conform, etc.)
 
 ## Submodule notes
 
 - This is a git submodule — commits must happen inside this directory
 - Parent repo may lack git credentials — use `git format-patch` to generate patches
-- Git identity not inherited from parent — pass `-c user.name/email` when committing
+- Do not specify `-c user.name` or `-c user.email` when committing — the machine's git config already has the correct credentials
 
 ## Adding a new plugin
 
 1. Add the plugin spec to `lua/user/plugins/init.lua`
 2. Create config file at `lua/user/plugins/config/<name>.lua` (or add to `others.lua` if small)
 3. Add keymap descriptions to `lua/user/plugins/config/which-key.lua`
+4. If platform-specific, use `cond = not IS_WINDOWS` or `cond = IS_WINDOWS` in the lazy spec

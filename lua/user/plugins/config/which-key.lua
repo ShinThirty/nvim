@@ -107,10 +107,21 @@ wk.add {
   { "<leader>c", group = " Code" },
   { "<leader>cR", desc = "Rename file (LSP)" },
 
+  -- Session management
+  { "<leader>S", group = " Session" },
+  { "<leader>Ss", desc = "Save session" },
+  { "<leader>Sl", desc = "Load session" },
+  { "<leader>SL", desc = "Load last session" },
+
+  -- Open operations
+  { "<leader>o", group = " Open" },
+  { "<leader>ou", desc = "Open URL at cursor" },
+  { "<leader>or", desc = "Open plugin repo" },
+
   -- Other leader mappings
   { "<leader>w", desc = "Delete buffer" },
   { "<leader>[", desc = "Toggle undotree" },
-  { "<leader>]", desc = "Toggle outline" },
+  { "<leader>]", desc = "Toggle outline (aerial)" },
   { "<leader>x", desc = "Toggle terminal" },
 
   -- ══════════════════════════════════════════════════════════
@@ -168,6 +179,12 @@ wk.add {
   { "it", desc = "inner attribute", mode = { "o", "x" } },
   { "ih", desc = "inner git hunk", mode = { "o", "x" } },
 
+  -- mini.ai text objects
+  { "ae", desc = "around entire buffer", mode = { "o", "x" } },
+  { "ie", desc = "inner entire buffer", mode = { "o", "x" } },
+  { "aa", desc = "around argument", mode = { "o", "x" } },
+  { "ia", desc = "inner argument", mode = { "o", "x" } },
+
   -- ══════════════════════════════════════════════════════════
   -- MISC OPERATIONS
   -- ══════════════════════════════════════════════════════════
@@ -177,3 +194,10 @@ wk.add {
   { "M", desc = "Split line at cursor" },
   { "-", desc = "Open parent directory (oil)" },
 }
+
+-- Windows-specific keymaps
+if IS_WINDOWS then
+  wk.add {
+    { "<leader><leader>e", desc = "Open Explorer" },
+  }
+end

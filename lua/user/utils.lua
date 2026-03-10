@@ -27,18 +27,18 @@ end
 --- @vararg string args for program
 function M.launch_ext_prog(prog, ...) vim.fn.system(prog .. " " .. table.concat({ ... }, " ")) end
 
-function M.open_url(url, prefix) M.launch_ext_prog("start", (prefix or "") .. url) end
-
+function M.open_url(url, prefix)
+  local open_cmd = IS_WINDOWS and "start" or "open"
+  M.launch_ext_prog(open_cmd, (prefix or "") .. url)
+end
 
 --- Set window title
 function M.set_title()
   local file = vim.fn.expand "%:p:t"
-  local cwd = vim.fn.split(vim.fn.expand("%:p:h"):gsub("/", "\\"), "\\")
+  local sep = IS_WINDOWS and "\\" or "/"
+  local cwd = vim.fn.split(vim.fn.expand("%:p:h"):gsub("/", sep), sep)
 
-  local present, utils = pcall(require, "user.plugins.config.heirline.utils")
-  if not present then return end
-
-  if file ~= "" and not utils.buffer_is_plugin() then
+  if file ~= "" then
     vim.opt.titlestring = cwd[#cwd] .. "/" .. file
   else
     vim.opt.titlestring = "Neovim"

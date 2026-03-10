@@ -15,19 +15,6 @@ M.lsp_signature = function()
   }
 end
 
-M.session = function()
-  local path = require "plenary.path"
-  require("session_manager").setup {
-    sessions_dir = path:new(vim.fn.stdpath "data", "sessions"),
-    path_replacer = "__",
-    colon_replacer = "++",
-    autoload_mode = require("session_manager.config").AutoloadMode.Disabled,
-    autosave_last_session = false,
-    autosave_ignore_not_normal = true,
-    autosave_only_in_session = true,
-  }
-end
-
 M.luasnip = function() require("luasnip.loaders.from_vscode").lazy_load() end
 
 M.haskell_snippets = function()
@@ -83,11 +70,6 @@ M.illuminate = function()
       "oil",
     },
   }
-end
-
-M.outline = function()
-  vim.keymap.set("n", "<leader>]", "<cmd>Outline<CR>", { desc = "Toggle Outline" })
-  require("outline").setup()
 end
 
 M.clever_f = function()

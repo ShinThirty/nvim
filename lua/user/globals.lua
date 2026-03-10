@@ -18,6 +18,7 @@ M.parsers = {
   "javascript",
   "json",
   "lua",
+  "pascal",
   "python",
   "scala",
   "tsx",
@@ -27,16 +28,26 @@ M.parsers = {
   "yaml",
 }
 M.servers = {
-  "basedpyright",
-  "bashls",
-  "clangd",
   "cssls",
   "emmet_ls",
   "eslint",
   "html",
-  "jsonls",
   "lua_ls",
-  "terraformls",
+  "vimls",
 }
+
+if IS_WINDOWS then
+  vim.list_extend(M.servers, {
+    "powershell_es",
+  })
+else
+  vim.list_extend(M.servers, {
+    "basedpyright",
+    "bashls",
+    "clangd",
+    "jsonls",
+    "terraformls",
+  })
+end
 
 return M
