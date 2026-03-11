@@ -38,7 +38,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows 11). T
 ## Platform-specific gating
 
 - **Windows-only**: `powershell_es` LSP server, Explorer keymap, `.cmd` suffix for LSP commands
-- **Unix-only**: go.nvim, haskell-tools, nvim-metals, typescript-tools, nvim-dap, schemastore, additional LSP servers (basedpyright, bashls, clangd, jsonls, terraformls)
+- **Unix-only**: go.nvim, haskell-tools, typescript-tools, nvim-dap, schemastore, additional LSP servers (basedpyright, bashls, clangd, jsonls, terraformls)
 - **Cross-platform**: Everything else (treesitter, snacks, cmp, gitsigns, conform, etc.)
 
 ## Submodule notes

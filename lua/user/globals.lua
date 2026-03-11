@@ -20,7 +20,6 @@ M.parsers = {
   "lua",
   "pascal",
   "python",
-  "scala",
   "tsx",
   "typescript",
   "vim",

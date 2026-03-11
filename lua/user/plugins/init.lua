@@ -178,13 +178,6 @@ local plugins = {
     cond = not IS_WINDOWS,
   },
   {
-    "scalameta/nvim-metals",
-    dependencies = "nvim-lua/plenary.nvim",
-    config = function() require "user.plugins.config.metals" end,
-    ft = { "scala", "sbt", "java" },
-    cond = not IS_WINDOWS,
-  },
-  {
     "pmizio/typescript-tools.nvim",
     dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
     opts = {},
