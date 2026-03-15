@@ -21,8 +21,6 @@ require("snacks").setup {
   scope = {},
   toggle = {},
   bufdelete = {},
-  scroll = {},
-  dim = {},
   dashboard = {
     preset = {
       header = [[

@@ -23,7 +23,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows 11). T
 - **Theme**: gruvbox-baby (gruvbox dark hard, transparent mode)
 - **Plugin manager**: lazy.nvim, plugins declared in `plugins/init.lua`, configs in `plugins/config/`
 - **Cross-platform**: `IS_WINDOWS` global set in `init.lua`, used to gate platform-specific behavior
-- **Snacks.nvim**: Primary UI framework — picker, dashboard, notifier, terminal, indent, dim, scroll, toggles, and more
+- **Snacks.nvim**: Primary UI framework — picker, dashboard, notifier, terminal, indent, toggles, and more
 - **Which-key**: All keymaps documented in `plugins/config/which-key.lua` — update it when adding/changing keymaps
 - **LSP servers**: Declared in `globals.lua` (platform-conditional), configured in `plugins/config/lspconfig/`
 - **Treesitter parsers**: Declared in `globals.lua`
