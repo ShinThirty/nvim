@@ -2,12 +2,12 @@
 
 ## Overview
 
-Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows 11). This is a git submodule of the parent dotfiles repo.
+Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This is a git submodule of the parent dotfiles repo.
 
 ## Structure
 
 - `init.lua` - Entry point, sets `IS_WINDOWS` global, loads: autocmds -> options -> utils -> mappings -> plugins
-- `lua/user/globals.lua` - Shared constants (paths, treesitter parsers, LSP servers — platform-conditional)
+- `lua/user/globals.lua` - Shared constants (paths, treesitter parsers, LSP servers, formatters, linters — platform-conditional)
 - `lua/user/options.lua` - Vim options (includes persistent undo setup)
 - `lua/user/autocmds.lua` - Autocommands (project root detection, title, yank highlight, etc.)
 - `lua/user/utils.lua` - Utility functions (cleanup, open_url, set_title — cross-platform)
@@ -25,20 +25,20 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows 11). T
 - **Cross-platform**: `IS_WINDOWS` global set in `init.lua`, used to gate platform-specific behavior
 - **Snacks.nvim**: Primary UI framework — picker, dashboard, notifier, terminal, indent, toggles, and more
 - **Which-key**: All keymaps documented in `plugins/config/which-key.lua` — update it when adding/changing keymaps
-- **LSP servers**: Declared in `globals.lua` (platform-conditional), configured in `plugins/config/lspconfig/`
+- **LSP servers**: Declared in `globals.lua` (platform-conditional), installed by mason.nvim, configured in `plugins/config/lspconfig/`
 - **Treesitter parsers**: Declared in `globals.lua`
 - **Keymaps**: Lua keymaps in plugin config files and `mappings.lua`, vimscript keymaps in `plugin/*.vim`
 - **Text objects**: mini.ai (entire buffer, indent, argument)
 - **Session management**: persistence.nvim (`<leader>S` namespace)
 - **Outline**: aerial.nvim (LSP + treesitter backends)
-- **Formatting**: conform.nvim (on save)
-- **Linting**: nvim-lint
+- **Formatting**: conform.nvim (on save), formatters declared in `globals.lua`, installed by mason-tool-installer
+- **Linting**: nvim-lint, linters declared in `globals.lua`, installed by mason-tool-installer
 - **Lua LSP**: lazydev.nvim
 
 ## Platform-specific gating
 
-- **Windows-only**: `powershell_es` LSP server, Explorer keymap, `.cmd` suffix for LSP commands
-- **Unix-only**: go.nvim, haskell-tools, typescript-tools, nvim-dap, schemastore, additional LSP servers (basedpyright, bashls, clangd, jsonls, terraformls)
+- **Windows-only**: `powershell_es` LSP server, Explorer keymap
+- **Unix-only**: go.nvim, haskell-tools, typescript-tools, nvim-dap, `bashls` LSP server
 - **Cross-platform**: Everything else (treesitter, snacks, cmp, gitsigns, conform, etc.)
 
 ## Submodule notes

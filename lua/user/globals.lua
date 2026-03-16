@@ -27,12 +27,27 @@ M.parsers = {
   "yaml",
 }
 M.servers = {
+  "basedpyright",
+  "clangd",
   "cssls",
   "emmet_ls",
   "eslint",
   "html",
+  "jsonls",
   "lua_ls",
+  "terraformls",
   "vimls",
+}
+
+M.formatters = {
+  "prettierd",
+  "shellharden",
+  "shfmt",
+  "stylua",
+}
+M.linters = {
+  "markdownlint",
+  "selene",
 }
 
 if IS_WINDOWS then
@@ -41,11 +56,7 @@ if IS_WINDOWS then
   })
 else
   vim.list_extend(M.servers, {
-    "basedpyright",
     "bashls",
-    "clangd",
-    "jsonls",
-    "terraformls",
   })
 end
 

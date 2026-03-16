@@ -13,10 +13,12 @@ vim.diagnostic.config {
 -- Server configs
 local servers = require "user.plugins.config.lspconfig.servers"
 
--- Setup language servers
-for _, lsp in ipairs(require("user.globals").servers) do
-  local config = servers.specific_configs[lsp] or {}
-  config = vim.tbl_extend("keep", config, servers.default_config)
-  vim.lsp.config(lsp, config)
-  vim.lsp.enable(lsp)
+-- Apply default config to all servers
+vim.lsp.config("*", servers.default_config)
+
+-- Apply specific overrides
+for name, config in pairs(servers.specific_configs) do
+  vim.lsp.config(name, config)
 end
+
+-- mason-lspconfig handles vim.lsp.enable() via automatic_enable

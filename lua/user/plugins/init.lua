@@ -94,6 +94,17 @@ local plugins = {
     config = function() require "user.plugins.config.lspconfig" end,
     dependencies = {
       {
+        "mason-org/mason.nvim",
+        opts = {},
+      },
+      {
+        "mason-org/mason-lspconfig.nvim",
+        opts = {
+          ensure_installed = require("user.globals").servers,
+          automatic_enable = true,
+        },
+      },
+      {
         "dnlhc/glance.nvim",
         config = function() require("glance").setup() end,
         cmd = "Glance",
@@ -101,9 +112,19 @@ local plugins = {
       {
         "b0o/schemastore.nvim",
         event = "VeryLazy",
-        cond = not IS_WINDOWS,
       },
     },
+  },
+  {
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    dependencies = { "mason-org/mason.nvim" },
+    opts = function()
+      local globals = require "user.globals"
+      local tools = {}
+      vim.list_extend(tools, globals.formatters)
+      vim.list_extend(tools, globals.linters)
+      return { ensure_installed = tools }
+    end,
   },
   {
     "folke/lazydev.nvim",
