@@ -33,16 +33,16 @@ require("blink.cmp").setup {
     ["<Down>"] = { "select_next", "fallback" },
     ["<Up>"] = { "select_prev", "fallback" },
     ["<CR>"] = { "accept", "fallback" },
-    ["<C-b>"] = { "scroll_documentation_up", "fallback" },
-    ["<C-f>"] = { "scroll_documentation_down", "fallback" },
     ["<C-Space>"] = { "show", "fallback" },
-    ["<C-e>"] = { "cancel", "fallback" },
   },
   cmdline = {
     keymap = {
-      ["<Tab>"] = { "accept", "fallback" },
-      ["<C-j>"] = { "select_next", "fallback" },
-      ["<C-k>"] = { "select_prev", "fallback" },
+      ["<Tab>"] = { "select_next", "show", "fallback" },
+      ["<S-Tab>"] = { "select_prev", "fallback" },
+      ["<Down>"] = { "select_next", "fallback" },
+      ["<Up>"] = { "select_prev", "fallback" },
+      ["<CR>"] = { "accept", "fallback" },
+      ["<C-Space>"] = { "show", "fallback" },
     },
     sources = function()
       local type = vim.fn.getcmdtype()
