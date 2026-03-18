@@ -19,8 +19,5 @@ set smartindent
 " Limitation: you cannot have soft wrap at specified line width (textwidth is responsible for hard wraps). The only workaround is to limit the width of the window using "set columns = 80"
 set wrap
 
-" Toggle wrap
-nnoremap <leader>tw :<C-u>setl wrap!<CR>
-
 " no octal numbering for <C-A> and <C-X>
 set nrformats-=octal

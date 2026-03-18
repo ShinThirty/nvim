@@ -38,8 +38,13 @@ local plugins = {
     keys = { "<leader>j", "<leader>jj", "<leader>js" },
   },
   {
-    "nvim-tree/nvim-web-devicons",
-    config = function() require "user.plugins.config.devicons" end,
+    "echasnovski/mini.icons",
+    version = "*",
+    lazy = false,
+    config = function()
+      require("mini.icons").setup()
+      MiniIcons.mock_nvim_web_devicons()
+    end,
   },
   {
     "catgoose/nvim-colorizer.lua",
@@ -105,11 +110,6 @@ local plugins = {
         },
       },
       {
-        "dnlhc/glance.nvim",
-        config = function() require("glance").setup() end,
-        cmd = "Glance",
-      },
-      {
         "b0o/schemastore.nvim",
         event = "VeryLazy",
       },
@@ -151,28 +151,6 @@ local plugins = {
       "nvim-treesitter/nvim-treesitter",
     },
     init = function() require("user.plugins.config.others").refactoring() end,
-  },
-  {
-    "stevearc/aerial.nvim",
-    cmd = "AerialToggle",
-    keys = "<leader>]",
-    dependencies = {
-      "nvim-treesitter/nvim-treesitter",
-      "nvim-tree/nvim-web-devicons",
-    },
-    config = function()
-      require("aerial").setup {
-        backends = { "lsp", "treesitter", "markdown", "man" },
-        layout = {
-          default_direction = "prefer_right",
-          placement = "edge",
-        },
-        attach_mode = "global",
-        filter_kind = false,
-        show_guides = true,
-      }
-      vim.keymap.set("n", "<leader>]", "<cmd>AerialToggle<CR>", { silent = true })
-    end,
   },
   {
     "ray-x/go.nvim",
@@ -334,7 +312,7 @@ local plugins = {
   {
     "nvim-lualine/lualine.nvim",
     config = function() require "user.plugins.config.lualine" end,
-    dependencies = { "nvim-tree/nvim-web-devicons" },
+    dependencies = { "echasnovski/mini.icons" },
   },
   "SmiteshP/nvim-navic",
 
@@ -375,9 +353,20 @@ local plugins = {
     },
   },
   {
-    "kevinhwang91/nvim-bqf",
-    config = function() require "user.plugins.config.bqf" end,
-    event = "VeryLazy",
+    "folke/trouble.nvim",
+    cmd = "Trouble",
+    keys = {
+      { "<leader>dd", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer diagnostics" },
+      { "<leader>da", "<cmd>Trouble diagnostics toggle<cr>", desc = "All diagnostics" },
+      { "<leader>]", "<cmd>Trouble symbols toggle focus=false<cr>", desc = "Toggle symbols outline" },
+      { "<leader>lr", "<cmd>Trouble lsp_references toggle<cr>", desc = "References" },
+      { "<leader>li", "<cmd>Trouble lsp_implementations toggle<cr>", desc = "Implementations" },
+      { "gd", "<cmd>Trouble lsp_definitions toggle<cr>", desc = "Definitions" },
+      { "gY", "<cmd>Trouble lsp_type_definitions toggle<cr>", desc = "Type definitions" },
+      { "<leader>tq", "<cmd>Trouble qflist toggle<cr>", desc = "Quickfix" },
+      { "<leader>tl", "<cmd>Trouble loclist toggle<cr>", desc = "Location list" },
+    },
+    opts = {},
   },
   {
     "echasnovski/mini.align",
@@ -413,6 +402,36 @@ local plugins = {
   {
     "willothy/flatten.nvim",
     config = true,
+  },
+  {
+    "kevinhwang91/nvim-ufo",
+    dependencies = "kevinhwang91/promise-async",
+    event = "BufReadPost",
+    opts = {
+      provider_selector = function()
+        return { "treesitter", "indent" }
+      end,
+    },
+    keys = {
+      { "zR", function() require("ufo").openAllFolds() end, desc = "Open all folds" },
+      { "zM", function() require("ufo").closeAllFolds() end, desc = "Close all folds" },
+      { "zp", function() require("ufo").peekFoldedLinesUnderCursor() end, desc = "Peek fold" },
+    },
+  },
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    ft = "markdown",
+    opts = {},
+  },
+  {
+    "MagicDuck/grug-far.nvim",
+    cmd = "GrugFar",
+    keys = {
+      { "<leader>fR", function() require("grug-far").open() end, desc = "Search and replace" },
+      { "<leader>fR", function() require("grug-far").with_visual_selection() end, mode = "v", desc = "Search and replace (selection)" },
+    },
+    opts = {},
   },
 }
 

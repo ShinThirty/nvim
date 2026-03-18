@@ -7,6 +7,7 @@ set foldenable
 set foldlevelstart=99
 set foldlevel=99
 set foldcolumn=1
+set foldmethod=manual
 
 " What triggers automatic fold opening
 set foldopen-=block

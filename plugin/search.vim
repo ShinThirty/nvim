@@ -14,7 +14,7 @@ set gdefault
 nnoremap <silent> g? :call <SID>PrintSearchTotalCount()<CR>
 
 " Toggle search highlighting
-nnoremap <silent> <leader>l :set hlsearch!<cr>
+nnoremap <silent> <leader>th :set hlsearch!<cr>
 
 " Shortcuts for substitute as ex command
 nnoremap <C-s> :%s/

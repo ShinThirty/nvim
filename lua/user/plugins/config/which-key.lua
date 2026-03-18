@@ -31,6 +31,7 @@ wk.add {
   { "<leader>fm", desc = "Marks" },
   { "<leader>fk", desc = "Keymaps" },
   { "<leader>fn", desc = "Notifications" },
+  { "<leader>fR", desc = "Search and replace" },
 
   -- Git operations (gitsigns)
   { "<leader>g", group = " Git" },
@@ -53,15 +54,10 @@ wk.add {
   { "<leader>ls", desc = "Signature help" },
   { "<leader>ll", desc = "Code lens" },
 
-  -- Diagnostics
+  -- Diagnostics (trouble.nvim)
   { "<leader>d", group = " Diagnostics" },
-  { "<leader>dd", desc = "Show diagnostic" },
-  { "<leader>da", desc = "All diagnostics (quickfix)" },
-  { "<leader>de", desc = "All errors (quickfix)" },
-  { "<leader>dw", desc = "All warnings (quickfix)" },
-  { "<leader>dl", desc = "Local diagnostics (loclist)" },
-  { "<leader>dc", group = "+document" },
-  { "<leader>dcs", desc = "Document symbols" },
+  { "<leader>dd", desc = "Buffer diagnostics" },
+  { "<leader>da", desc = "All diagnostics" },
 
   -- Toggle operations
   { "<leader>t", group = " Toggle" },
@@ -75,6 +71,7 @@ wk.add {
   { "<leader>ta", desc = "Toggle alternate" },
   { "<leader>tD", desc = "Diagnostics" },
   { "<leader>tn", desc = "Relative line numbers" },
+  { "<leader>th", desc = "Search highlighting" },
   { "<leader>ti", desc = "Inlay hints" },
 
   -- Move/Swap operations
@@ -96,9 +93,19 @@ wk.add {
   { "<leader>toq", desc = "Todo quickfix" },
   { "<leader>tol", desc = "Todo location list" },
 
-  -- Git (uppercase G, snacks)
-  { "<leader>G", group = " Git (snacks)" },
-  { "<leader>GS", desc = "Git files" },
+  -- Git (uppercase G, fugitive + snacks)
+  { "<leader>G", group = " Git" },
+  { "<leader>Gs", desc = "Git status (fugitive)" },
+  { "<leader>Gh", desc = "File history (Gclog)" },
+  { "<leader>Ge", desc = "Return to working tree (Gedit)" },
+  { "<leader>Gb", desc = "Git blame (fugitive)" },
+  { "<leader>Gd", group = "+diff" },
+  { "<leader>Gdw", desc = "Diff working tree" },
+  { "<leader>Gd~", desc = "Diff ancestor" },
+  { "<leader>Gdh", desc = "Diff HEAD" },
+  { "<leader>Gu", desc = "Undo changes (Gread)" },
+  { "<leader>GS", desc = "Git files (snacks)" },
+  { "<leader>Gl", group = "+log" },
   { "<leader>Glo", desc = "Git log" },
   { "<leader>Glb", desc = "Git log (file)" },
   { "<leader>Go", desc = "Open in git host" },
@@ -118,11 +125,21 @@ wk.add {
   { "<leader>ou", desc = "Open URL at cursor" },
   { "<leader>or", desc = "Open plugin repo" },
 
+  -- Substitute/Exchange
+  { "<leader>s", desc = "Substitute range (operator)", mode = "n" },
+  { "<leader>s", desc = "Substitute range (visual)", mode = "x" },
+  { "<leader>ss", desc = "Substitute word" },
+
   -- Other leader mappings
   { "<leader>w", desc = "Delete buffer" },
   { "<leader>[", desc = "Toggle undotree" },
-  { "<leader>]", desc = "Toggle outline (aerial)" },
+  { "<leader>]", desc = "Toggle symbols outline" },
   { "<leader>x", desc = "Toggle terminal" },
+  { "<leader>z", desc = "Focus fold" },
+  { "<leader>Q", desc = "Quit all" },
+  { "<leader>?", desc = "Jump to last search position" },
+  { "<leader><leader>z", desc = "Zen mode" },
+  { "<leader>/w", desc = "Grep word" },
 
   -- ══════════════════════════════════════════════════════════
   -- NON-LEADER KEYBINDINGS
@@ -188,6 +205,25 @@ wk.add {
   -- ══════════════════════════════════════════════════════════
   -- MISC OPERATIONS
   -- ══════════════════════════════════════════════════════════
+
+  -- Substitute (replace text with register)
+  { "s", desc = "Substitute (operator)", mode = "n" },
+  { "ss", desc = "Substitute line", mode = "n" },
+  { "S", desc = "Substitute to end of line", mode = "n" },
+  { "s", desc = "Substitute (visual)", mode = "x" },
+
+  -- Folding (nvim-ufo)
+  { "zR", desc = "Open all folds" },
+  { "zM", desc = "Close all folds" },
+  { "zp", desc = "Peek fold" },
+  { "zJ", desc = "Next opened fold" },
+  { "zK", desc = "Prev opened fold" },
+
+  -- Exchange
+  { "cx", desc = "Exchange (operator)" },
+  { "cxx", desc = "Exchange line" },
+  { "cxc", desc = "Exchange cancel" },
+  { "X", desc = "Exchange (visual)", mode = "x" },
 
   { "K", desc = "Hover documentation" },
   { "Y", desc = "Yank to end of line" },

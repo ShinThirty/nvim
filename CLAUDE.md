@@ -30,7 +30,11 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 - **Keymaps**: Lua keymaps in plugin config files and `mappings.lua`, vimscript keymaps in `plugin/*.vim`
 - **Text objects**: mini.ai (entire buffer, indent, argument)
 - **Session management**: persistence.nvim (`<leader>S` namespace)
-- **Outline**: aerial.nvim (LSP + treesitter backends)
+- **Diagnostics/LSP/Outline/Quickfix**: trouble.nvim (replaces aerial, glance, bqf)
+- **Search and replace**: grug-far.nvim (`<leader>fR`)
+- **Markdown rendering**: render-markdown.nvim
+- **Icons**: mini.icons (with nvim-web-devicons compatibility shim)
+- **Folding**: nvim-ufo (treesitter/indent providers, modern fold rendering)
 - **Formatting**: conform.nvim (on save), formatters declared in `globals.lua`, installed by mason-tool-installer
 - **Linting**: nvim-lint, linters declared in `globals.lua`, installed by mason-tool-installer
 - **Lua LSP**: lazydev.nvim

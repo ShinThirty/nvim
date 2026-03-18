@@ -1,35 +1,9 @@
-local function is_qf_open()
-  for _, win in ipairs(vim.fn.getwininfo()) do
-    if win.quickfix == 1 and win.loclist == 0 then return true end
-  end
-  return false
-end
-
 local function is_loc_open()
   for _, win in ipairs(vim.fn.getwininfo()) do
     if win.quickfix == 1 and win.loclist == 1 then return true end
   end
   return false
 end
-
--- Toggle quickfix
-vim.keymap.set("n", "<leader>tq", function()
-  if is_qf_open() then
-    vim.cmd "cclose"
-  else
-    vim.cmd "copen 10"
-  end
-end, { silent = true })
-
--- Toggle location list
-vim.keymap.set("n", "<leader>tl", function()
-  if is_loc_open() then
-    vim.cmd "lclose"
-  else
-    local ok = pcall(vim.cmd, "lopen 10")
-    if not ok then vim.notify("No location list", vim.log.levels.WARN) end
-  end
-end, { silent = true })
 
 local aug = vim.api.nvim_create_augroup("aug_quickfix_list", { clear = true })
 
