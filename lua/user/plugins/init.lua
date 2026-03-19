@@ -318,8 +318,6 @@ local plugins = {
 
   -- --------------------------------- QOL -------------------------------- --
   "tpope/vim-abolish",
-  "tpope/vim-capslock",
-  "tpope/vim-characterize",
   "tpope/vim-eunuch",
   "tpope/vim-fugitive",
   {
@@ -327,7 +325,6 @@ local plugins = {
     version = "*",
     config = true,
   },
-  "tpope/vim-speeddating",
   {
     "echasnovski/mini.bracketed",
     version = "*",
