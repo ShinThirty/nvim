@@ -32,7 +32,7 @@ conform.setup {
 
     return {
       timeout_ms = 2000,
-      lsp_fallback = true,
+      lsp_format = "fallback",
     }
   end,
 
@@ -50,7 +50,7 @@ vim.keymap.set(
   "<leader><leader>f",
   function()
     conform.format {
-      lsp_fallback = true,
+      lsp_format = "fallback",
       async = false,
       timeout_ms = 2000,
     }

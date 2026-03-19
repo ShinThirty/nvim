@@ -15,19 +15,19 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 - `lua/user/plugins/init.lua` - Plugin declarations (lazy.nvim)
 - `lua/user/plugins/config/` - Per-plugin configuration files
 - `lua/user/plugins/config/others.lua` - Small plugin configs grouped together
-- `plugin/` - Vimscript keymaps organized by category (colors, diff, folding, git, search, window, yank, etc.)
-- `after/colors/gruvbox-baby.vim` - Gruvbox theme overrides
+- `plugin/` - Lua keymaps and options organized by category (colors, diff, folding, git, search, window, yank, etc.)
+- `ginit.vim` - GUI-specific settings (font)
 
 ## Key conventions
 
-- **Theme**: gruvbox-baby (gruvbox dark hard, transparent mode)
+- **Theme**: gruvbox.nvim (gruvbox dark hard, transparent mode)
 - **Plugin manager**: lazy.nvim, plugins declared in `plugins/init.lua`, configs in `plugins/config/`
 - **Cross-platform**: `IS_WINDOWS` global set in `init.lua`, used to gate platform-specific behavior
 - **Snacks.nvim**: Primary UI framework — picker, dashboard, notifier, terminal, indent, toggles, and more
 - **Which-key**: All keymaps documented in `plugins/config/which-key.lua` — update it when adding/changing keymaps
 - **LSP servers**: Declared in `globals.lua` (platform-conditional), installed by mason.nvim, configured in `plugins/config/lspconfig/`
 - **Treesitter parsers**: Declared in `globals.lua`
-- **Keymaps**: Lua keymaps in plugin config files and `mappings.lua`, vimscript keymaps in `plugin/*.vim`
+- **Keymaps**: Lua keymaps in plugin config files, `mappings.lua`, and `plugin/*.lua`
 - **Text objects**: mini.ai (entire buffer, indent, argument)
 - **Session management**: persistence.nvim (`<leader>S` namespace)
 - **Diagnostics/LSP/Outline/Quickfix**: trouble.nvim (replaces aerial, glance, bqf)

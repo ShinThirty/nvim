@@ -36,7 +36,7 @@ M.on_attach = function(client, bufnr)
   -- Signature Help
   vim.keymap.set("n", "<leader>ls", function() vim.lsp.buf.signature_help { border = "single" } end, opts)
   -- Workspace Symbol
-  vim.keymap.set("n", "<leader>wss", vim.lsp.buf.workspace_symbol, opts)
+  vim.keymap.set("n", "<leader>lw", vim.lsp.buf.workspace_symbol, opts)
   -- Attach navic if it is present
   if navic_present and client.server_capabilities.documentSymbolProvider then navic.attach(client, bufnr) end
 end

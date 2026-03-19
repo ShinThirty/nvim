@@ -2,7 +2,7 @@ local navic = require "nvim-navic"
 
 require("lualine").setup {
   options = {
-    theme = "gruvbox_dark",
+    theme = "gruvbox",
   },
   tabline = {
     lualine_a = { "buffers" },

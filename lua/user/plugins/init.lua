@@ -1,5 +1,5 @@
 local lazypath = require("user.globals").lazy_path .. "/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system {
     "git",
     "clone",
@@ -14,7 +14,7 @@ vim.opt.rtp:prepend(lazypath)
 local plugins = {
   -- ------------------------------- Themes ------------------------------- --
   {
-    "luisiacc/gruvbox-baby",
+    "ellisonleao/gruvbox.nvim",
     lazy = false,
     priority = 1000,
     config = function() require "user.plugins.config.colorscheme" end,

@@ -53,6 +53,7 @@ wk.add {
   { "<leader>lR", desc = "Rename" },
   { "<leader>ls", desc = "Signature help" },
   { "<leader>ll", desc = "Code lens" },
+  { "<leader>lw", desc = "Workspace symbol" },
 
   -- Diagnostics (trouble.nvim)
   { "<leader>d", group = " Diagnostics" },
@@ -62,7 +63,6 @@ wk.add {
   -- Toggle operations
   { "<leader>t", group = " Toggle" },
   { "<leader>tw", desc = "Line wrap" },
-  { "<leader>tp", desc = "Paste mode" },
   { "<leader>tz", desc = "Folding" },
   { "<leader>tb", desc = "Git blame" },
   { "<leader>td", desc = "Git deleted lines" },
@@ -82,6 +82,11 @@ wk.add {
   { "<leader>MA", desc = "Swap previous argument" },
   { "<leader>MF", desc = "Swap previous function" },
   { "<leader>MC", desc = "Swap previous class" },
+
+  -- Peek definitions (treesitter)
+  { "<leader>p", group = " Peek" },
+  { "<leader>pfun", desc = "Peek function" },
+  { "<leader>pcls", desc = "Peek class" },
 
   -- Join/Split operations (treesj)
   { "<leader>j", desc = "Toggle join/split" },

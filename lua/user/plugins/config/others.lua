@@ -44,20 +44,6 @@ M.refactoring = function()
   )
 end
 
-M.illuminate = function()
-  require("illuminate").configure {
-    -- filetypes_denylist: filetypes to not illuminate, this overrides filetypes_allowlist
-    filetypes_denylist = {
-      "alpha",
-      "dirvish",
-      "fugitive",
-      "help",
-      "undotree",
-      "oil",
-    },
-  }
-end
-
 M.undotree = function() vim.keymap.set("n", "<leader>[", vim.cmd["UndotreeToggle"], { silent = true }) end
 
 return M
