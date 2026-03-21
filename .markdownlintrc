@@ -1,0 +1,28 @@
+{
+  "default": true,
+
+  "MD013": false,
+  "MD033": false,
+
+  "MD024": {
+    "siblings_only": true
+  },
+
+  "MD003": {
+    "style": "atx"
+  },
+
+  "MD004": {
+    "style": "consistent"
+  },
+
+  "MD026": {
+    "punctuation": ".,;:!"
+  },
+
+  "MD029": {
+    "style": "one"
+  },
+
+  "MD041": false
+}
