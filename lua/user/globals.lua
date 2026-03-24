@@ -27,7 +27,6 @@ M.parsers = {
   "yaml",
 }
 M.servers = {
-  "basedpyright",
   "clangd",
   "cssls",
   "emmet_ls",
@@ -35,7 +34,9 @@ M.servers = {
   "html",
   "jsonls",
   "lua_ls",
+  "ruff",
   "terraformls",
+  "ty",
   "vimls",
 }
 
