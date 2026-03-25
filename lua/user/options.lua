@@ -48,7 +48,7 @@ vim.opt.directory:remove { "." }
 -- Undo dir (persistent undo's)
 local globals = require "user.globals"
 local sep = IS_WINDOWS and "\\" or "/"
-local undo_dir = globals.home_path .. sep .. ".cache" .. sep .. "vim" .. sep .. "undo"
+local undo_dir = globals.home_path .. sep .. ".cache" .. sep .. "nvim" .. sep .. "undo"
 if not vim.fn.isdirectory(undo_dir) then vim.fn.mkdir(undo_dir, "p") end
 vim.opt.undodir = undo_dir
 vim.opt.undofile = true
