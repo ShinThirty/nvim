@@ -89,7 +89,8 @@ local plugins = {
   {
     "sindrets/diffview.nvim",
     dependencies = "nvim-lua/plenary.nvim",
-    cmd = { "DiffviewFileHistory", "DiffviewOpen" },
+    cmd = { "DiffviewFileHistory", "DiffviewOpen", "DiffviewClose" },
+    keys = "<leader>GD",
   },
   "HiPhish/rainbow-delimiters.nvim",
 
@@ -319,7 +320,6 @@ local plugins = {
   -- --------------------------------- QOL -------------------------------- --
   "tpope/vim-abolish",
   "tpope/vim-eunuch",
-  "tpope/vim-fugitive",
   {
     "akinsho/git-conflict.nvim",
     version = "*",

@@ -72,7 +72,11 @@ autocmd("TermOpen", {
   pattern = "*",
 })
 autocmd("TermClose", {
-  command = [[if !v:event.status | exe 'bdelete! '..expand('<abuf>') | endif]],
+  callback = function(args)
+    if vim.v.event.status == 0 and vim.api.nvim_buf_is_valid(args.buf) then
+      vim.api.nvim_buf_delete(args.buf, { force = true })
+    end
+  end,
   group = group,
   pattern = "*",
 })
@@ -86,7 +90,7 @@ autocmd("LspAttach", {
       end)
     end
   end,
-  desc = "Detach LSP from non-file URI buffers (fugitive://, gitsigns://, etc.).",
+  desc = "Detach LSP from non-file URI buffers (gitsigns://, etc.).",
   group = group,
 })
 

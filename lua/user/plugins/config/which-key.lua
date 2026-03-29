@@ -35,7 +35,8 @@ wk.add {
 
   -- Git operations (gitsigns)
   { "<leader>g", group = " Git" },
-  { "<leader>gb", desc = "Blame" },
+  { "<leader>gb", desc = "Blame line" },
+  { "<leader>GB", desc = "Blame buffer" },
   { "<leader>gd", desc = "Diff" },
   { "<leader>gD", desc = "Diff parent" },
   { "<leader>gs", desc = "Stage hunk" },
@@ -98,17 +99,13 @@ wk.add {
   { "<leader>toq", desc = "Todo quickfix" },
   { "<leader>tol", desc = "Todo location list" },
 
-  -- Git (uppercase G, fugitive + snacks)
+  -- Git (uppercase G, diffview + snacks)
   { "<leader>G", group = " Git" },
-  { "<leader>Gs", desc = "Git status (fugitive)" },
-  { "<leader>Gh", desc = "File history (Gclog)" },
-  { "<leader>Ge", desc = "Return to working tree (Gedit)" },
-  { "<leader>Gb", desc = "Git blame (fugitive)" },
-  { "<leader>Gd", group = "+diff" },
-  { "<leader>Gdw", desc = "Diff working tree" },
-  { "<leader>Gd~", desc = "Diff ancestor" },
-  { "<leader>Gdh", desc = "Diff HEAD" },
-  { "<leader>Gu", desc = "Undo changes (Gread)" },
+  { "<leader>GD", group = "+diffview" },
+  { "<leader>GDo", desc = "Diffview open" },
+  { "<leader>GDf", desc = "Diffview file history (file)" },
+  { "<leader>GDh", desc = "Diffview file history (branch)" },
+  { "<leader>GDq", desc = "Diffview close" },
   { "<leader>GS", desc = "Git files (snacks)" },
   { "<leader>Gl", group = "+log" },
   { "<leader>Glo", desc = "Git log" },

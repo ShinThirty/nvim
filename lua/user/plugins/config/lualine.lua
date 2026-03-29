@@ -18,7 +18,6 @@ require("lualine").setup {
     lualine_z = { "tabs" },
   },
   extensions = {
-    "fugitive",
     "lazy",
     "oil",
     "quickfix",

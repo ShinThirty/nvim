@@ -65,6 +65,7 @@ require("gitsigns").setup {
     map("n", "<leader>gR", gs.reset_buffer)
     map("n", "<leader>gp", gs.preview_hunk)
     map("n", "<leader>gb", function() gs.blame_line { full = true } end)
+    map("n", "<leader>GB", "<cmd>Gitsigns blame<CR>")
     map("n", "<leader>tb", gs.toggle_current_line_blame)
     map("n", "<leader>gd", gs.diffthis)
     map("n", "<leader>gD", function() gs.diffthis "~" end)
