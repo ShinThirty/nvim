@@ -321,11 +321,6 @@ local plugins = {
   "tpope/vim-abolish",
   "tpope/vim-eunuch",
   {
-    "akinsho/git-conflict.nvim",
-    version = "*",
-    config = true,
-  },
-  {
     "echasnovski/mini.bracketed",
     version = "*",
     event = "VeryLazy",
