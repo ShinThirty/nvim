@@ -214,6 +214,15 @@ wk.add {
   { "S", desc = "Substitute to end of line", mode = "n" },
   { "s", desc = "Substitute (visual)", mode = "x" },
 
+  -- Surround (mini.surround, nvim-surround-style keymaps)
+  { "gz", group = "Surround" },
+  { "gza", desc = "Add surround", mode = { "n", "x" } },
+  { "gzd", desc = "Delete surround", mode = "n" },
+  { "gzf", desc = "Find surround (right)", mode = "n" },
+  { "gzF", desc = "Find surround (left)", mode = "n" },
+  { "gzh", desc = "Highlight surround", mode = "n" },
+  { "gzr", desc = "Replace surround", mode = "n" },
+
   -- Folding (nvim-ufo)
   { "zR", desc = "Open all folds" },
   { "zM", desc = "Close all folds" },

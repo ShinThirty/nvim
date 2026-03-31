@@ -274,18 +274,17 @@ local plugins = {
   {
     "echasnovski/mini.surround",
     version = "*",
-    keys = { "sa", "sd", "sr", "sf", "sF", "sh", "sn" },
+    keys = { "gz" },
     config = function()
       require("mini.surround").setup {
         highlight_duration = 500,
         mappings = {
-          add = "sa", -- Add surrounding in Normal and Visual modes
-          delete = "sd", -- Delete surrounding
-          find = "sf", -- Find surrounding (to the right)
-          find_left = "sF", -- Find surrounding (to the left)
-          highlight = "sh", -- Highlight surrounding
-          replace = "sr", -- Replace surrounding
-          update_n_lines = "sn", -- Update `n_lines`
+          add = "gza",
+          delete = "gzd",
+          find = "gzf",
+          find_left = "gzF",
+          highlight = "gzh",
+          replace = "gzr",
         },
       }
     end,
@@ -400,9 +399,7 @@ local plugins = {
     dependencies = "kevinhwang91/promise-async",
     event = "BufReadPost",
     opts = {
-      provider_selector = function()
-        return { "treesitter", "indent" }
-      end,
+      provider_selector = function() return { "treesitter", "indent" } end,
     },
     keys = {
       { "zR", function() require("ufo").openAllFolds() end, desc = "Open all folds" },
@@ -421,7 +418,12 @@ local plugins = {
     cmd = "GrugFar",
     keys = {
       { "<leader>fR", function() require("grug-far").open() end, desc = "Search and replace" },
-      { "<leader>fR", function() require("grug-far").with_visual_selection() end, mode = "v", desc = "Search and replace (selection)" },
+      {
+        "<leader>fR",
+        function() require("grug-far").with_visual_selection() end,
+        mode = "v",
+        desc = "Search and replace (selection)",
+      },
     },
     opts = {},
   },
