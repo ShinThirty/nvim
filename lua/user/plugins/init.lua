@@ -23,10 +23,18 @@ local plugins = {
   -- -------------------------------- Looks ------------------------------- --
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     dependencies = {
       "nvim-treesitter/nvim-treesitter-context",
-      "nvim-treesitter/nvim-treesitter-textobjects",
-      "windwp/nvim-ts-autotag",
+      {
+        "nvim-treesitter/nvim-treesitter-textobjects",
+        branch = "main",
+      },
+      {
+        "windwp/nvim-ts-autotag",
+        opts = {},
+      },
     },
     config = function() require "user.plugins.config.treesitter" end,
     build = ":TSUpdate",
@@ -79,12 +87,6 @@ local plugins = {
     lazy = false,
     priority = 1000,
     config = function() require "user.plugins.config.snacks" end,
-  },
-  {
-    "mbbill/undotree",
-    config = function() require("user.plugins.config.others").undotree() end,
-    cmd = "UndotreeToggle",
-    keys = "<leader>[",
   },
   {
     "sindrets/diffview.nvim",
@@ -434,3 +436,8 @@ local opts = {
 }
 
 require("lazy").setup(plugins, opts)
+
+-- Built-in optional plugins (Neovim 0.12+)
+vim.cmd.packadd "nvim.undotree"
+vim.cmd.packadd "nohlsearch"
+vim.cmd.packadd "cfilter"

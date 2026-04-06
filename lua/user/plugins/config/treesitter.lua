@@ -1,130 +1,91 @@
-require("nvim-treesitter.configs").setup {
-  -- A list of parser names, or "all"
-  ensure_installed = require("user.globals").parsers,
-  sync_install = true,
-  auto_install = true,
-  ignore_install = {},
-  highlight = {
-    -- `false` will disable the whole extension
-    enable = true,
+local parsers = require("user.globals").parsers
 
-    -- Use a function for more flexibility, e.g. to disable slow treesitter highlight for large files
-    disable = function(_, buf)
-      local max_filesize = 100 * 1024 -- 100 KB
-      local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(buf))
-      if ok and stats and stats.size > max_filesize then return true end
-    end,
+-- Install parsers (async, no-op if already installed)
+require("nvim-treesitter").install(parsers)
 
-    -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-    -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-    -- Using this option may slow down your editor, and you may see some duplicate highlights.
-    -- Instead of true it can also be a list of languages
-    additional_vim_regex_highlighting = false,
-  },
-  incremental_selection = {
-    enable = true,
-  },
-  indent = {
-    enable = true,
-  },
-  autotag = {
-    enable = true,
-  },
-  textobjects = {
-    select = {
-      enable = true,
+-- Enable treesitter highlighting and indentation
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
+  callback = function(args)
+    -- Skip large files
+    local max_filesize = 100 * 1024 -- 100 KB
+    local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(args.buf))
+    if ok and stats and stats.size > max_filesize then return end
+    if pcall(vim.treesitter.start, args.buf) then
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
+})
 
-      -- Automatically jump forward to textobj, similar to targets.vim
-      lookahead = true,
+-- Treesitter context
+require("treesitter-context").setup()
 
-      keymaps = {
-        -- Functions (most common)
-        ["af"] = { query = "@function.outer", desc = "around function" },
-        ["if"] = { query = "@function.inner", desc = "inner function" },
-
-        -- Classes
-        ["ac"] = { query = "@class.outer", desc = "around class" },
-        ["ic"] = { query = "@class.inner", desc = "inner class" },
-
-        -- Blocks
-        ["ab"] = { query = "@block.outer", desc = "around block" },
-        ["ib"] = { query = "@block.inner", desc = "inner block" },
-
-        -- Loops
-        ["al"] = { query = "@loop.outer", desc = "around loop" },
-        ["il"] = { query = "@loop.inner", desc = "inner loop" },
-
-        -- Conditionals (use 'o' for cOndition)
-        ["ao"] = { query = "@conditional.outer", desc = "around conditional" },
-        ["io"] = { query = "@conditional.inner", desc = "inner conditional" },
-
-        -- Parameters/Arguments (use capital A)
-        ["aA"] = { query = "@parameter.outer", desc = "around argument" },
-        ["iA"] = { query = "@parameter.inner", desc = "inner argument" },
-
-        -- Calls (use capital K for Kall)
-        ["aK"] = { query = "@call.outer", desc = "around call" },
-        ["iK"] = { query = "@call.inner", desc = "inner call" },
-
-        -- Comments (use capital O)
-        ["aO"] = { query = "@comment.outer", desc = "around comment" },
-
-        -- Attributes (use 't' for aTtribute)
-        ["at"] = { query = "@attribute.outer", desc = "around attribute" },
-        ["it"] = { query = "@attribute.inner", desc = "inner attribute" },
-      },
-      selection_modes = {
-        ["@block.outer"] = "<c-v>", -- blockwise
-        ["@block.inner"] = "<c-v>", -- blockwise
-        ["@function.outer"] = "V", -- linewise
-        ["@function.inner"] = "V", -- linewise
-        ["@class.outer"] = "<c-v>", -- blockwise
-        ["@class.inner"] = "<c-v>", -- blockwise
-      },
+-- Textobjects
+require("nvim-treesitter-textobjects").setup {
+  select = {
+    lookahead = true,
+    selection_modes = {
+      ["@block.outer"] = "<c-v>",
+      ["@block.inner"] = "<c-v>",
+      ["@function.outer"] = "V",
+      ["@function.inner"] = "V",
+      ["@class.outer"] = "<c-v>",
+      ["@class.inner"] = "<c-v>",
     },
-    swap = {
-      enable = true,
-      swap_next = {
-        ["<leader>ma"] = "@parameter.outer",
-        ["<leader>mf"] = "@function.outer",
-        ["<leader>mc"] = "@class.outer",
-      },
-      swap_previous = {
-        ["<leader>MA"] = "@parameter.outer",
-        ["<leader>MF"] = "@function.outer",
-        ["<leader>MC"] = "@class.outer",
-      },
-    },
-    move = {
-      enable = true,
-      set_jumps = true, -- whether to set jumps in the jumplist
-      goto_next_start = {
-        ["]m"] = "@function.outer",
-        ["]]"] = "@class.outer",
-      },
-      goto_next_end = {
-        ["]M"] = "@function.outer",
-        ["]["] = "@class.outer",
-      },
-      goto_previous_start = {
-        ["[m"] = "@function.outer",
-        ["[["] = "@class.outer",
-      },
-      goto_previous_end = {
-        ["[M"] = "@function.outer",
-        ["[]"] = "@class.outer",
-      },
-    },
-    lsp_interop = {
-      enable = true,
-      border = "rounded",
-      peek_definition_code = {
-        ["<leader>pfun"] = "@function.outer",
-        ["<leader>pcls"] = "@class.outer",
-      },
-    },
+  },
+  move = {
+    set_jumps = true,
   },
 }
 
-require("nvim-treesitter.install").prefer_git = false
-require("treesitter-context").setup()
+-- Textobject selection keymaps
+local ts_select = require("nvim-treesitter-textobjects.select").select_textobject
+local select_keymaps = {
+  ["af"] = { "@function.outer", "around function" },
+  ["if"] = { "@function.inner", "inner function" },
+  ["ac"] = { "@class.outer", "around class" },
+  ["ic"] = { "@class.inner", "inner class" },
+  ["ab"] = { "@block.outer", "around block" },
+  ["ib"] = { "@block.inner", "inner block" },
+  ["al"] = { "@loop.outer", "around loop" },
+  ["il"] = { "@loop.inner", "inner loop" },
+  ["ao"] = { "@conditional.outer", "around conditional" },
+  ["io"] = { "@conditional.inner", "inner conditional" },
+  ["aA"] = { "@parameter.outer", "around argument" },
+  ["iA"] = { "@parameter.inner", "inner argument" },
+  ["aK"] = { "@call.outer", "around call" },
+  ["iK"] = { "@call.inner", "inner call" },
+  ["aO"] = { "@comment.outer", "around comment" },
+  ["at"] = { "@attribute.outer", "around attribute" },
+  ["it"] = { "@attribute.inner", "inner attribute" },
+}
+
+for key, val in pairs(select_keymaps) do
+  vim.keymap.set({ "x", "o" }, key, function() ts_select(val[1]) end, { desc = val[2] })
+end
+
+-- Move keymaps
+local move = require "nvim-treesitter-textobjects.move"
+local move_keymaps = {
+  ["]m"] = { move.goto_next_start, "@function.outer", "Next function start" },
+  ["]M"] = { move.goto_next_end, "@function.outer", "Next function end" },
+  ["]]"] = { move.goto_next_start, "@class.outer", "Next class start" },
+  ["]["] = { move.goto_next_end, "@class.outer", "Next class end" },
+  ["[m"] = { move.goto_previous_start, "@function.outer", "Prev function start" },
+  ["[M"] = { move.goto_previous_end, "@function.outer", "Prev function end" },
+  ["[["] = { move.goto_previous_start, "@class.outer", "Prev class start" },
+  ["[]"] = { move.goto_previous_end, "@class.outer", "Prev class end" },
+}
+
+for key, val in pairs(move_keymaps) do
+  vim.keymap.set({ "n", "x", "o" }, key, function() val[1](val[2]) end, { desc = val[3] })
+end
+
+-- Swap keymaps
+local swap = require "nvim-treesitter-textobjects.swap"
+vim.keymap.set("n", "<leader>ma", function() swap.swap_next "@parameter.outer" end, { desc = "Swap next argument" })
+vim.keymap.set("n", "<leader>mf", function() swap.swap_next "@function.outer" end, { desc = "Swap next function" })
+vim.keymap.set("n", "<leader>mc", function() swap.swap_next "@class.outer" end, { desc = "Swap next class" })
+vim.keymap.set("n", "<leader>MA", function() swap.swap_previous "@parameter.outer" end, { desc = "Swap prev argument" })
+vim.keymap.set("n", "<leader>MF", function() swap.swap_previous "@function.outer" end, { desc = "Swap prev function" })
+vim.keymap.set("n", "<leader>MC", function() swap.swap_previous "@class.outer" end, { desc = "Swap prev class" })

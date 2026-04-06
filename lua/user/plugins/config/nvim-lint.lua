@@ -32,7 +32,7 @@ for _, ft in ipairs { "lua", "python", "javascript", "typescript", "go", "rust",
 end
 
 -- Use custom markdownlint config
-lint.linters.markdownlint.args = { "--config", vim.fn.stdpath("config") .. "/.markdownlintrc", "--" }
+lint.linters.markdownlint.args = { "--config", vim.fn.stdpath "config" .. "/.markdownlintrc", "--" }
 
 -- Auto-lint on these events
 local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })

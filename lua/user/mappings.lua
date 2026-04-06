@@ -38,6 +38,9 @@ map("n", "<leader>ta", function()
   if alt then vim.cmd("normal! ciw" .. alt) end
 end, s_opts)
 
+-- Toggle undotree (built-in, Neovim 0.12+)
+map("n", "<leader>[", vim.cmd.Undotree, s_opts)
+
 -- Ctrl-/ commenting (uses built-in gc/gcc from Neovim 0.10+)
 map("n", "<C-/>", "gcc", { remap = true, silent = true })
 map("i", "<C-/>", "<C-o>gcc", { remap = true, silent = true })

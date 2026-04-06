@@ -84,10 +84,8 @@ autocmd("TermClose", {
 group = augroup("lsp_nonfile_detach", { clear = true })
 autocmd("LspAttach", {
   callback = function(args)
-    if vim.api.nvim_buf_get_name(args.buf):match("^%a+://") then
-      vim.schedule(function()
-        vim.lsp.buf_detach_client(args.buf, args.data.client_id)
-      end)
+    if vim.api.nvim_buf_get_name(args.buf):match "^%a+://" then
+      vim.schedule(function() vim.lsp.buf_detach_client(args.buf, args.data.client_id) end)
     end
   end,
   desc = "Detach LSP from non-file URI buffers (gitsigns://, etc.).",

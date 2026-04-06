@@ -72,7 +72,6 @@ wk.add {
   { "<leader>ta", desc = "Toggle alternate" },
   { "<leader>tD", desc = "Diagnostics" },
   { "<leader>tn", desc = "Relative line numbers" },
-  { "<leader>th", desc = "Search highlighting" },
   { "<leader>ti", desc = "Inlay hints" },
 
   -- Move/Swap operations
@@ -83,11 +82,6 @@ wk.add {
   { "<leader>MA", desc = "Swap previous argument" },
   { "<leader>MF", desc = "Swap previous function" },
   { "<leader>MC", desc = "Swap previous class" },
-
-  -- Peek definitions (treesitter)
-  { "<leader>p", group = " Peek" },
-  { "<leader>pfun", desc = "Peek function" },
-  { "<leader>pcls", desc = "Peek class" },
 
   -- Join/Split operations (treesj)
   { "<leader>j", desc = "Toggle join/split" },

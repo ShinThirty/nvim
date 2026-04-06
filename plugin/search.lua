@@ -2,9 +2,6 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.gdefault = true
 
--- Toggle search highlighting
-vim.keymap.set("n", "<leader>th", "<cmd>set hlsearch!<CR>", { silent = true })
-
 -- Shortcuts for substitute
 vim.keymap.set("n", "<C-s>", ":%s/")
 vim.keymap.set("v", "<C-s>", ":s/")

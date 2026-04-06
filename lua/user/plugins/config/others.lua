@@ -44,6 +44,4 @@ M.refactoring = function()
   )
 end
 
-M.undotree = function() vim.keymap.set("n", "<leader>[", vim.cmd["UndotreeToggle"], { silent = true }) end
-
 return M

@@ -56,3 +56,4 @@ vim.opt.undofile = true
 -- Syntax-highlighted foldtext (Neovim 0.10+)
 vim.opt.foldtext = ""
 vim.opt.fillchars:append { fold = " " }
+
