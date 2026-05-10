@@ -43,7 +43,7 @@ local plugins = {
     keys = { "<leader>j", "<leader>jj", "<leader>js" },
   },
   {
-    "echasnovski/mini.icons",
+    "nvim-mini/mini.icons",
     version = "*",
     lazy = false,
     config = function()
@@ -229,7 +229,7 @@ local plugins = {
     config = function() require "user.plugins.config.blink" end,
   },
   {
-    "echasnovski/mini.pairs",
+    "nvim-mini/mini.pairs",
     version = "*",
     event = "InsertEnter",
     config = function() require("mini.pairs").setup() end,
@@ -267,7 +267,7 @@ local plugins = {
     },
   },
   {
-    "echasnovski/mini.surround",
+    "nvim-mini/mini.surround",
     version = "*",
     keys = { "gz" },
     config = function()
@@ -293,7 +293,7 @@ local plugins = {
     end,
   },
   {
-    "echasnovski/mini.ai",
+    "nvim-mini/mini.ai",
     version = "*",
     event = "VeryLazy",
     config = function() require "user.plugins.config.mini_ai" end,
@@ -307,7 +307,7 @@ local plugins = {
   {
     "nvim-lualine/lualine.nvim",
     config = function() require "user.plugins.config.lualine" end,
-    dependencies = { "echasnovski/mini.icons" },
+    dependencies = { "nvim-mini/mini.icons" },
   },
   "SmiteshP/nvim-navic",
 
@@ -315,7 +315,7 @@ local plugins = {
   "tpope/vim-abolish",
   "tpope/vim-eunuch",
   {
-    "echasnovski/mini.bracketed",
+    "nvim-mini/mini.bracketed",
     version = "*",
     event = "VeryLazy",
     opts = {
@@ -355,7 +355,7 @@ local plugins = {
     opts = {},
   },
   {
-    "echasnovski/mini.align",
+    "nvim-mini/mini.align",
     version = "*",
     keys = { "ga", "gA" },
     config = function() require("mini.align").setup() end,
@@ -373,7 +373,7 @@ local plugins = {
     config = true,
   },
   {
-    "echasnovski/mini.trailspace",
+    "nvim-mini/mini.trailspace",
     version = "*",
     config = function() require "user.plugins.config.mini-trailspace" end,
     cmd = { "StripWhitespace", "StripLastLines" },
