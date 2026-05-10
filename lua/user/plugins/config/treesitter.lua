@@ -1,8 +1,7 @@
-local parsers = require("user.globals").parsers
-
 -- Parser install via tree-sitter-manager (replaces archived nvim-treesitter)
 require("tree-sitter-manager").setup {
-  ensure_installed = parsers,
+  ensure_installed = { "lua", "vim", "vimdoc" }, -- core: nvim config + :help
+  auto_install = true, -- install other parsers on first FileType (async)
   highlight = false, -- attached via the autocmd below so we can size-guard
 }
 

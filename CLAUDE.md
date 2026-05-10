@@ -7,7 +7,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 ## Structure
 
 - `init.lua` - Entry point, sets `IS_WINDOWS` global, loads: autocmds -> options -> utils -> mappings -> plugins
-- `lua/user/globals.lua` - Shared constants (paths, treesitter parsers, LSP servers, formatters, linters — platform-conditional)
+- `lua/user/globals.lua` - Shared constants (paths, LSP servers, formatters, linters — platform-conditional)
 - `lua/user/options.lua` - Vim options (includes persistent undo setup)
 - `lua/user/autocmds.lua` - Autocommands (project root detection, title, yank highlight, etc.)
 - `lua/user/utils.lua` - Utility functions (cleanup, open_url, set_title — cross-platform)
@@ -26,7 +26,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 - **Snacks.nvim**: Primary UI framework — picker, dashboard, notifier, terminal, indent, toggles, and more
 - **Which-key**: All keymaps documented in `plugins/config/which-key.lua` — update it when adding/changing keymaps
 - **LSP servers**: Declared in `globals.lua` (platform-conditional), installed by mason.nvim, configured in `plugins/config/lspconfig/`
-- **Treesitter parsers**: Declared in `globals.lua`
+- **Treesitter parsers**: Auto-installed on first FileType via tree-sitter-manager (`auto_install = true`); `lua`/`vim`/`vimdoc` ensured at startup
 - **Keymaps**: Lua keymaps in plugin config files, `mappings.lua`, and `plugin/*.lua`
 - **Text objects**: mini.ai (entire buffer, indent, argument)
 - **Session management**: persistence.nvim (`<leader>S` namespace)
