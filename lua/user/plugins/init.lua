@@ -22,8 +22,7 @@ local plugins = {
 
   -- -------------------------------- Looks ------------------------------- --
   {
-    "nvim-treesitter/nvim-treesitter",
-    branch = "main",
+    "romus204/tree-sitter-manager.nvim",
     lazy = false,
     dependencies = {
       "nvim-treesitter/nvim-treesitter-context",
@@ -37,11 +36,9 @@ local plugins = {
       },
     },
     config = function() require "user.plugins.config.treesitter" end,
-    build = ":TSUpdate",
   },
   {
     "Wansmer/treesj",
-    dependencies = { "nvim-treesitter/nvim-treesitter" },
     config = function() require "user.plugins.config.treesj" end,
     keys = { "<leader>j", "<leader>jj", "<leader>js" },
   },
@@ -151,7 +148,6 @@ local plugins = {
     "ThePrimeagen/refactoring.nvim",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "nvim-treesitter/nvim-treesitter",
     },
     init = function() require("user.plugins.config.others").refactoring() end,
   },
@@ -160,7 +156,6 @@ local plugins = {
     dependencies = {
       "ray-x/guihua.lua",
       "neovim/nvim-lspconfig",
-      "nvim-treesitter/nvim-treesitter",
     },
     config = function() require "user.plugins.config.go" end,
     ft = { "go", "gomod" },
@@ -212,7 +207,6 @@ local plugins = {
     config = true,
     dependencies = {
       "mfussenegger/nvim-dap",
-      "nvim-treesitter/nvim-treesitter",
     },
     cond = not IS_WINDOWS,
   },
@@ -252,7 +246,6 @@ local plugins = {
   },
   {
     "danymat/neogen",
-    dependencies = "nvim-treesitter/nvim-treesitter",
     config = function() require("user.plugins.config.others").neogen() end,
     cmd = "Neogen",
   },
@@ -411,7 +404,6 @@ local plugins = {
   },
   {
     "MeanderingProgrammer/render-markdown.nvim",
-    dependencies = { "nvim-treesitter/nvim-treesitter" },
     ft = "markdown",
     opts = {},
   },

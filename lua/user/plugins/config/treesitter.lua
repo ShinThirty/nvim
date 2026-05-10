@@ -1,19 +1,19 @@
 local parsers = require("user.globals").parsers
 
--- Install parsers (async, no-op if already installed)
-require("nvim-treesitter").install(parsers)
+-- Parser install via tree-sitter-manager (replaces archived nvim-treesitter)
+require("tree-sitter-manager").setup {
+  ensure_installed = parsers,
+  highlight = false, -- attached via the autocmd below so we can size-guard
+}
 
--- Enable treesitter highlighting and indentation
+-- Built-in treesitter highlighting (nvim 0.12+) with size guard
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
   callback = function(args)
-    -- Skip large files
     local max_filesize = 100 * 1024 -- 100 KB
     local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(args.buf))
     if ok and stats and stats.size > max_filesize then return end
-    if pcall(vim.treesitter.start, args.buf) then
-      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-    end
+    pcall(vim.treesitter.start, args.buf)
   end,
 })
 
