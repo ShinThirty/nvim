@@ -5,6 +5,9 @@ require("tree-sitter-manager").setup {
   highlight = false, -- attached via the autocmd below so we can size-guard
 }
 
+-- Keep installed parsers up to date when the plugin bumps grammar revisions
+require("user.plugins.config.tsm-autoupdate").setup()
+
 -- Built-in treesitter highlighting (nvim 0.12+) with size guard
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
