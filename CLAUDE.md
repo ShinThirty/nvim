@@ -41,7 +41,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 
 ## Platform-specific gating
 
-- **Windows-only**: `powershell_es` LSP server, Explorer keymap
+- **Windows-only**: `powershell_es` LSP server, Explorer keymap, `CC=gcc` in `init.lua` (tree-sitter parser builds use MinGW gcc, not MSVC's `cl.exe`)
 - **Unix-only**: go.nvim, haskell-tools, typescript-tools, nvim-dap, `bashls` LSP server
 - **Cross-platform**: Everything else (treesitter, snacks, cmp, gitsigns, conform, etc.)
 
