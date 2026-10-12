@@ -123,6 +123,8 @@ local plugins = {
       local tools = {}
       vim.list_extend(tools, globals.formatters)
       vim.list_extend(tools, globals.linters)
+      -- mason-lspconfig only installs the servers, so they're listed here to be updated
+      vim.list_extend(tools, globals.servers)
       return { ensure_installed = tools }
     end,
   },

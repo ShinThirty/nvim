@@ -25,7 +25,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 - **Cross-platform**: `IS_WINDOWS` global set in `init.lua`, used to gate platform-specific behavior
 - **Snacks.nvim**: Primary UI framework — picker, dashboard, notifier, terminal, indent, toggles, and more
 - **Which-key**: All keymaps documented in `plugins/config/which-key.lua` — update it when adding/changing keymaps
-- **LSP servers**: Declared in `globals.lua` (platform-conditional), installed by mason.nvim, configured in `plugins/config/lspconfig/`
+- **LSP servers**: Declared in `globals.lua` (platform-conditional), installed by mason.nvim, configured in `plugins/config/lspconfig/`. Also on mason-tool-installer's list, since mason-lspconfig never updates them
 - **Treesitter parsers**: Auto-installed on first FileType via tree-sitter-manager (`auto_install = true`); `lua`/`vim`/`vimdoc` ensured at startup
 - **Keymaps**: Lua keymaps in plugin config files, `mappings.lua`, and `plugin/*.lua`
 - **Text objects**: mini.ai (entire buffer, indent, argument)
