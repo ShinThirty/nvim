@@ -106,7 +106,8 @@ local plugins = {
         "mason-org/mason-lspconfig.nvim",
         opts = {
           ensure_installed = require("user.globals").servers,
-          automatic_enable = true,
+          -- typescript-tools is the TypeScript server
+          automatic_enable = { exclude = { "ts_ls" } },
         },
       },
       {

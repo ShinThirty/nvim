@@ -35,6 +35,8 @@ if IS_WINDOWS then
 else
   vim.list_extend(M.servers, {
     "bashls",
+    -- Not enabled: typescript-tools runs the tsserver it installs
+    "ts_ls",
   })
 end
 
