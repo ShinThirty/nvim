@@ -166,7 +166,7 @@ local plugins = {
   },
   {
     "mrcjkb/haskell-tools.nvim",
-    version = "^7",
+    version = "^11",
     config = function() require "user.plugins.config.haskell-tools" end,
     ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
     cond = not IS_WINDOWS,
