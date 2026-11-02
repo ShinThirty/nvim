@@ -106,7 +106,7 @@ local plugins = {
         "mason-org/mason-lspconfig.nvim",
         opts = {
           ensure_installed = require("user.globals").servers,
-          -- typescript-tools is the TypeScript server
+          -- vtsls is the TypeScript server; ts_ls stays off where an old install is left
           automatic_enable = { exclude = { "ts_ls" } },
         },
       },
@@ -175,12 +175,6 @@ local plugins = {
     "mrcjkb/haskell-snippets.nvim",
     config = function() require("user.plugins.config.others").haskell_snippets() end,
     ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
-    cond = not IS_WINDOWS,
-  },
-  {
-    "pmizio/typescript-tools.nvim",
-    dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
-    opts = {},
     cond = not IS_WINDOWS,
   },
 
