@@ -13,7 +13,23 @@ lint.linters_by_ft = {
 -- gopls already reports vet's and staticcheck's findings as you type. It lints
 -- the package on disk, so it runs on read and write (below), not with the rest
 local golangcilint = vim.fn.executable "golangci-lint" == 1
-if golangcilint then table.insert(lint.linters.golangcilint.args, 2, "--disable=staticcheck,govet") end
+if golangcilint then
+  local linter
+  -- Loaded on the first Go file, as nvim-lint's definition runs two commands when
+  -- it loads. That's also when it picks the package's folder or the file alone, by
+  -- nvim's cwd; this picks per file, the file alone only outside a module
+  lint.linters.golangcilint = function()
+    if not linter then
+      linter = require "lint.linters.golangcilint"
+      table.insert(linter.args, 2, "--disable=staticcheck,govet")
+      linter.args[#linter.args] = function()
+        local file = vim.api.nvim_buf_get_name(0)
+        return vim.fs.root(file, "go.mod") and vim.fs.dirname(file) or file
+      end
+    end
+    return linter
+  end
+end
 
 -- Custom linter for trailing whitespace (replaces trail_space)
 lint.linters.trail_space = {
@@ -50,6 +66,13 @@ if golangcilint then
   vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
     group = lint_augroup,
     pattern = "*.go",
-    callback = function() lint.try_lint "golangcilint" end,
+    -- From the module's root, as golangci-lint finds the module by its cwd. Files on
+    -- disk only, not oil-ssh's
+    callback = function(ev)
+      local file = vim.api.nvim_buf_get_name(ev.buf)
+      if vim.fn.filereadable(file) == 1 then
+        lint.try_lint("golangcilint", { cwd = vim.fs.root(file, "go.mod") or vim.fs.dirname(file) })
+      end
+    end,
   })
 end
