@@ -31,14 +31,19 @@ if golangcilint then
   end
 end
 
--- Custom linter for trailing whitespace (replaces trail_space)
+-- Custom linter for trailing whitespace (replaces trail_space). Its message has to
+-- be a capture, as nvim-lint checks for one before adding the defaults
+local function trailing_line(line)
+  local lnum = line:match "^(%d+):"
+  return lnum and { lnum, "Trailing whitespace" } or {}
+end
 lint.linters.trail_space = {
   cmd = "grep",
   stdin = false,
   args = { "-n", "-E", [[\s+$]] },
   stream = "stdout",
   ignore_exitcode = true,
-  parser = require("lint.parser").from_pattern([[^(%d+):.*]], { "lnum" }, nil, {
+  parser = require("lint.parser").from_pattern(trailing_line, { "lnum", "message" }, nil, {
     source = "trail_space",
     severity = vim.diagnostic.severity.WARN,
   }),
