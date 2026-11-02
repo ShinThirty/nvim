@@ -134,6 +134,8 @@ wk.add {
   { "<leader>Q", desc = "Quit all" },
   { "<leader>?", desc = "Jump to last search position" },
   { "<leader><leader>z", desc = "Zen mode" },
+  { "<leader><leader>dt", desc = "Debug Go test" },
+  { "<leader><leader>dT", desc = "Debug last Go test" },
   { "<leader>/w", desc = "Grep word" },
 
   -- ══════════════════════════════════════════════════════════

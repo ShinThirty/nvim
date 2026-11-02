@@ -153,16 +153,6 @@ local plugins = {
     init = function() require("user.plugins.config.others").refactoring() end,
   },
   {
-    "ray-x/go.nvim",
-    dependencies = {
-      "ray-x/guihua.lua",
-      "neovim/nvim-lspconfig",
-    },
-    config = function() require "user.plugins.config.go" end,
-    ft = { "go", "gomod" },
-    cond = not IS_WINDOWS,
-  },
-  {
     "mrcjkb/haskell-tools.nvim",
     version = "^11",
     config = function() require "user.plugins.config.haskell-tools" end,
@@ -203,6 +193,15 @@ local plugins = {
     dependencies = {
       "mfussenegger/nvim-dap",
     },
+    cond = not IS_WINDOWS,
+  },
+  {
+    "leoluz/nvim-dap-go",
+    config = true,
+    dependencies = {
+      "mfussenegger/nvim-dap",
+    },
+    ft = "go",
     cond = not IS_WINDOWS,
   },
 

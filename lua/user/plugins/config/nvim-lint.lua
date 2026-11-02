@@ -9,6 +9,13 @@ lint.linters_by_ft = {
   bash = { "zsh" },
 }
 
+-- golangci-lint is the parent repo's (its Brewfile go lines), so not on Windows.
+-- gopls already reports vet's and staticcheck's findings as you type
+if vim.fn.executable "golangci-lint" == 1 then
+  lint.linters_by_ft.go = { "golangcilint" }
+  table.insert(lint.linters.golangcilint.args, 2, "--disable=staticcheck,govet")
+end
+
 -- Custom linter for trailing whitespace (replaces trail_space)
 lint.linters.trail_space = {
   cmd = "grep",

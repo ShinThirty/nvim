@@ -15,6 +15,9 @@ conform.setup {
     markdown = { "prettierd" },
     yaml = { "prettierd" },
 
+    -- Go (the parent repo's Brewfile go lines, not mason)
+    go = { "goimports", "gofumpt" },
+
     -- Lua
     lua = { "stylua" },
 

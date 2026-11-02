@@ -14,3 +14,6 @@ vim.keymap.set(
 vim.keymap.set("n", "<leader><leader>dr", [[<cmd>lua require"dap".repl.toggle()<CR>]])
 vim.keymap.set("n", "<leader><leader>dl", [[<cmd>lua require"dap".run_last()<CR>]])
 vim.keymap.set("n", "<leader><leader>dK", [[<cmd>lua require"dap.ui.widgets".hover()<CR>]])
+-- Go (nvim-dap-go): the test under the cursor, or the last one again
+vim.keymap.set("n", "<leader><leader>dt", [[<cmd>lua require"dap-go".debug_test()<CR>]])
+vim.keymap.set("n", "<leader><leader>dT", [[<cmd>lua require"dap-go".debug_last_test()<CR>]])

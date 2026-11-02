@@ -21,4 +21,7 @@ for name, config in pairs(servers.specific_configs) do
   vim.lsp.config(name, config)
 end
 
--- mason-lspconfig handles vim.lsp.enable() via automatic_enable
+-- mason-lspconfig handles vim.lsp.enable() via automatic_enable, for the servers
+-- mason installs. gopls is the parent repo's: its Brewfile go lines, which
+-- go install rebuilds with each new Go
+if vim.fn.executable "gopls" == 1 then vim.lsp.enable "gopls" end

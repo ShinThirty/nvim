@@ -30,6 +30,32 @@ M.specific_configs = {
     ),
     settings = { format = false },
   },
+  -- gopls's defaults, but for gofumpt (as conform formats on save), the run test
+  -- lens, the newer govulncheck lens, and vulnerable imports reported unasked.
+  -- staticcheck is left unset, for the checks gopls picks as fast and precise
+  gopls = {
+    on_attach = function(client, bufnr)
+      utils.on_attach(client, bufnr)
+      vim.lsp.codelens.enable(true, { bufnr = bufnr })
+    end,
+    settings = {
+      gopls = {
+        codelenses = { test = true, run_govulncheck = false, vulncheck = true },
+        gofumpt = true,
+        -- Shown when inlay hints are on (<leader>ti)
+        hints = {
+          assignVariableTypes = true,
+          compositeLiteralFields = true,
+          compositeLiteralTypes = true,
+          constantValues = true,
+          functionTypeParameters = true,
+          parameterNames = true,
+          rangeVariableTypes = true,
+        },
+        vulncheck = "Imports",
+      },
+    },
+  },
   html = {
     init_options = {
       provideFormatter = false,
