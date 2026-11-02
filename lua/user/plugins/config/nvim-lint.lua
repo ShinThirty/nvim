@@ -10,11 +10,10 @@ lint.linters_by_ft = {
 }
 
 -- golangci-lint is the parent repo's (its Brewfile go lines), so not on Windows.
--- gopls already reports vet's and staticcheck's findings as you type
-if vim.fn.executable "golangci-lint" == 1 then
-  lint.linters_by_ft.go = { "golangcilint" }
-  table.insert(lint.linters.golangcilint.args, 2, "--disable=staticcheck,govet")
-end
+-- gopls already reports vet's and staticcheck's findings as you type. It lints
+-- the package on disk, so it runs on read and write (below), not with the rest
+local golangcilint = vim.fn.executable "golangci-lint" == 1
+if golangcilint then table.insert(lint.linters.golangcilint.args, 2, "--disable=staticcheck,govet") end
 
 -- Custom linter for trailing whitespace (replaces trail_space)
 lint.linters.trail_space = {
@@ -47,3 +46,10 @@ vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
   group = lint_augroup,
   callback = function() lint.try_lint() end,
 })
+if golangcilint then
+  vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
+    group = lint_augroup,
+    pattern = "*.go",
+    callback = function() lint.try_lint "golangcilint" end,
+  })
+end

@@ -39,7 +39,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 - **Formatting**: conform.nvim (on save), formatters declared in `globals.lua`, installed by mason-tool-installer
 - **Linting**: nvim-lint, linters declared in `globals.lua`, installed by mason-tool-installer
 - **Lua LSP**: lazydev.nvim
-- **Go**: gopls, conform's goimports and gofumpt, nvim-lint's golangci-lint, and nvim-dap-go (`<leader><leader>dt`). The tools are the parent repo's Brewfile `go` lines rather than mason's, since `go install` rebuilds them with each new Go; each is used only where it's installed
+- **Go**: gopls, conform's goimports and gofumpt, nvim-lint's golangci-lint (on read and save, as it lints the files on disk), and nvim-dap-go (`<leader><leader>dt`). The tools are the parent repo's Brewfile `go` lines rather than mason's, since `go install` rebuilds them with each new Go; each is used only where it's installed
 
 ## Platform-specific gating
 
