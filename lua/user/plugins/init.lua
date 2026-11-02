@@ -179,6 +179,8 @@ local plugins = {
       "<leader><leader>dr",
       "<leader><leader>dl",
       "<leader><leader>dK",
+      "<leader><leader>dt",
+      "<leader><leader>dT",
       "<F6>",
       "<F7>",
       "<F8>",
