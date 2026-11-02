@@ -86,10 +86,8 @@ local plugins = {
     config = function() require "user.plugins.config.snacks" end,
   },
   {
-    "sindrets/diffview.nvim",
-    dependencies = "nvim-lua/plenary.nvim",
-    cmd = { "DiffviewFileHistory", "DiffviewOpen", "DiffviewClose" },
-    keys = "<leader>GD",
+    "esmuellert/codediff.nvim",
+    cmd = "CodeDiff",
   },
   "HiPhish/rainbow-delimiters.nvim",
 

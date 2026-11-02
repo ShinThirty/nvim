@@ -93,13 +93,12 @@ wk.add {
   { "<leader>toq", desc = "Todo quickfix" },
   { "<leader>tol", desc = "Todo location list" },
 
-  -- Git (uppercase G, diffview + snacks)
+  -- Git (uppercase G, codediff + snacks)
   { "<leader>G", group = " Git" },
-  { "<leader>GD", group = "+diffview" },
-  { "<leader>GDo", desc = "Diffview open" },
-  { "<leader>GDf", desc = "Diffview file history (file)" },
-  { "<leader>GDh", desc = "Diffview file history (branch)" },
-  { "<leader>GDq", desc = "Diffview close" },
+  { "<leader>GD", group = "+codediff" },
+  { "<leader>GDo", desc = "CodeDiff open" },
+  { "<leader>GDf", desc = "CodeDiff history (file)" },
+  { "<leader>GDh", desc = "CodeDiff history (branch)" },
   { "<leader>GS", desc = "Git files (snacks)" },
   { "<leader>Gl", group = "+log" },
   { "<leader>Glo", desc = "Git log" },

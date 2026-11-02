@@ -32,6 +32,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 - **Session management**: persistence.nvim (`<leader>S` namespace)
 - **Diagnostics/LSP/Outline/Quickfix**: trouble.nvim (replaces aerial, glance, bqf)
 - **Search and replace**: grug-far.nvim (`<leader>fR`)
+- **Diff review and git history**: codediff.nvim (`<leader>GD`); it downloads its native diff library on first use and after updates
 - **Markdown rendering**: render-markdown.nvim
 - **Icons**: mini.icons (with nvim-web-devicons compatibility shim)
 - **Folding**: nvim-ufo (treesitter/indent providers, modern fold rendering)
