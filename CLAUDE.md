@@ -29,7 +29,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 - **Treesitter parsers**: Auto-installed on first FileType via tree-sitter-manager (`auto_install = true`); `lua`/`vim`/`vimdoc` ensured at startup
 - **Keymaps**: Lua keymaps in plugin config files, `mappings.lua`, and `plugin/*.lua`
 - **Text objects**: mini.ai (entire buffer, indent, argument)
-- **Session management**: persistence.nvim (`<leader>S` namespace)
+- **Session management**: persistence.nvim (`<leader>S` namespace). The cwd follows each file's project root, so `autocmds.lua` saves the session under the first project entered (or the restored one's) instead
 - **Diagnostics/LSP/Outline/Quickfix**: trouble.nvim (replaces aerial, glance, bqf)
 - **Search and replace**: grug-far.nvim (`<leader>fR`)
 - **Diff review and git history**: codediff.nvim (`<leader>GD`); it downloads its native diff library on first use and after updates

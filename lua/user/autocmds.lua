@@ -1,6 +1,10 @@
 local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 
+-- The project this nvim's session (persistence.nvim) belongs to: the first one entered,
+-- or the restored session's. The cwd follows each file, but the session saves under this
+local session_root
+
 local group = augroup("on_bufenter", { clear = true })
 autocmd("BufEnter", {
   callback = function() vim.opt_local.formatoptions:remove { "r", "o" } end,
@@ -9,11 +13,17 @@ autocmd("BufEnter", {
   pattern = "*",
 })
 autocmd("BufEnter", {
-  callback = function()
-    local root = vim.fs.dirname(vim.fs.find({ ".git", "Makefile" }, { upward = true })[1])
-    if root then vim.cmd.cd(root) end
+  -- From the file, the nearest of either; special buffers (help, oil, terminals) search
+  -- from the cwd. Not while a session loads, so it ends in the session's own cwd
+  callback = function(ev)
+    if vim.g.SessionLoad then return end
+    local root = vim.fs.root(ev.buf, { { ".git", "Makefile" } })
+    if root then
+      vim.cmd.cd(root)
+      session_root = session_root or root
+    end
   end,
-  desc = "Changes the working directory to the project root when one open a file or directory.",
+  desc = "Changes the working directory to the project root of the file one enters.",
   group = group,
   pattern = "*",
 })
@@ -22,6 +32,22 @@ autocmd("BufEnter", {
   desc = "Set application window title.",
   group = group,
   pattern = "*",
+})
+
+group = augroup("session_root", { clear = true })
+autocmd("User", {
+  callback = function() session_root = vim.fn.getcwd() end,
+  desc = "A restored session's project is the one it saves under.",
+  group = group,
+  pattern = "PersistenceLoadPost",
+})
+autocmd("User", {
+  callback = function()
+    if session_root then vim.cmd.cd(session_root) end
+  end,
+  desc = "Save the session under its project, not that of the file last entered.",
+  group = group,
+  pattern = "PersistenceSavePre",
 })
 
 group = augroup("highlight_onyank", { clear = true })

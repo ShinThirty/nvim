@@ -257,7 +257,17 @@ local plugins = {
       options = { "buffers", "curdir", "tabpages", "winsize" },
     },
     keys = {
-      { "<leader>Ss", function() require("persistence").save() end, desc = "Save session" },
+      {
+        "<leader>Ss",
+        function()
+          -- Under the session's project, as on quit (autocmds.lua), then back
+          local cwd = vim.fn.getcwd()
+          require("persistence").fire "SavePre"
+          require("persistence").save()
+          vim.cmd.cd(cwd)
+        end,
+        desc = "Save session",
+      },
       { "<leader>Sl", function() require("persistence").load() end, desc = "Load session" },
       { "<leader>SL", function() require("persistence").load { last = true } end, desc = "Load last session" },
     },
