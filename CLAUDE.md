@@ -50,7 +50,6 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 ## Submodule notes
 
 - This is a git submodule — commits must happen inside this directory
-- Parent repo may lack git credentials — use `git format-patch` to generate patches
 - Do not specify `-c user.name` or `-c user.email` when committing — the machine's git config already has the correct credentials
 
 ## Adding a new plugin
