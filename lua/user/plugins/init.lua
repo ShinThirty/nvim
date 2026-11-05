@@ -88,6 +88,15 @@ local plugins = {
   {
     "esmuellert/codediff.nvim",
     cmd = "CodeDiff",
+    opts = {
+      -- gruvbox's green and red over its hard background, dark enough to keep gray comments readable
+      highlights = {
+        line_insert = "#303322",
+        line_delete = "#382523",
+        char_insert = "#3c3f22",
+        char_delete = "#572b26",
+      },
+    },
   },
   "HiPhish/rainbow-delimiters.nvim",
 
