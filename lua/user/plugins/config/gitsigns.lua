@@ -11,7 +11,6 @@ require("gitsigns").setup {
   linehl = false, -- Toggle with `:Gitsigns toggle_linehl`
   word_diff = false, -- Toggle with `:Gitsigns toggle_word_diff`
   watch_gitdir = {
-    interval = 1000,
     follow_files = true,
   },
   attach_to_untracked = true,
@@ -47,21 +46,20 @@ require("gitsigns").setup {
     -- Navigation
     map("n", "]c", function()
       if vim.wo.diff then return "]c" end
-      vim.schedule(function() gs.next_hunk() end)
+      vim.schedule(function() gs.nav_hunk "next" end)
       return "<Ignore>"
     end, { expr = true })
 
     map("n", "[c", function()
       if vim.wo.diff then return "[c" end
-      vim.schedule(function() gs.prev_hunk() end)
+      vim.schedule(function() gs.nav_hunk "prev" end)
       return "<Ignore>"
     end, { expr = true })
 
-    -- Actions
+    -- Actions (stage_hunk on a staged hunk unstages it)
     map({ "n", "v" }, "<leader>gs", ":Gitsigns stage_hunk<CR>")
     map({ "n", "v" }, "<leader>gr", ":Gitsigns reset_hunk<CR>")
     map("n", "<leader>gS", gs.stage_buffer)
-    map("n", "<leader>gu", gs.undo_stage_hunk)
     map("n", "<leader>gR", gs.reset_buffer)
     map("n", "<leader>gp", gs.preview_hunk)
     map("n", "<leader>gb", function() gs.blame_line { full = true } end)
@@ -69,25 +67,9 @@ require("gitsigns").setup {
     map("n", "<leader>tb", gs.toggle_current_line_blame)
     map("n", "<leader>gd", gs.diffthis)
     map("n", "<leader>gD", function() gs.diffthis "~" end)
-    map("n", "<leader>td", gs.toggle_deleted)
+    map("n", "<leader>td", gs.preview_hunk_inline)
 
     -- Text object
     map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>")
   end,
 }
-
-vim.api.nvim_set_hl(0, "GitSignsAdd", { link = "GitSignsAdd" })
-vim.api.nvim_set_hl(0, "GitSignsAddLn", { link = "GitSignsAddLn" })
-vim.api.nvim_set_hl(0, "GitSignsAddNr", { link = "GitSignsAddNr" })
-vim.api.nvim_set_hl(0, "GitSignsChange", { link = "GitSignsChange" })
-vim.api.nvim_set_hl(0, "GitSignsChangeLn", { link = "GitSignsChangeLn" })
-vim.api.nvim_set_hl(0, "GitSignsChangeNr", { link = "GitSignsChangeNr" })
-vim.api.nvim_set_hl(0, "GitSignsChangedelete", { link = "GitSignsChange" })
-vim.api.nvim_set_hl(0, "GitSignsChangedeleteLn", { link = "GitSignsChangeLn" })
-vim.api.nvim_set_hl(0, "GitSignsChangedeleteNr", { link = "GitSignsChangeNr" })
-vim.api.nvim_set_hl(0, "GitSignsDelete", { link = "GitSignsDelete" })
-vim.api.nvim_set_hl(0, "GitSignsDeleteLn", { link = "GitSignsDeleteLn" })
-vim.api.nvim_set_hl(0, "GitSignsDeleteNr", { link = "GitSignsDeleteNr" })
-vim.api.nvim_set_hl(0, "GitSignsTopdelete", { link = "GitSignsDelete" })
-vim.api.nvim_set_hl(0, "GitSignsTopdeleteLn", { link = "GitSignsDeleteLn" })
-vim.api.nvim_set_hl(0, "GitSignsTopdeleteNr", { link = "GitSignsDeleteNr" })

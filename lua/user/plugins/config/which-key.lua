@@ -39,11 +39,10 @@ wk.add {
   { "<leader>GB", desc = "Blame buffer" },
   { "<leader>gd", desc = "Diff" },
   { "<leader>gD", desc = "Diff parent" },
-  { "<leader>gs", desc = "Stage hunk" },
+  { "<leader>gs", desc = "Stage/unstage hunk" },
   { "<leader>gr", desc = "Reset hunk" },
   { "<leader>gS", desc = "Stage buffer" },
   { "<leader>gR", desc = "Reset buffer" },
-  { "<leader>gu", desc = "Undo stage hunk" },
   { "<leader>gp", desc = "Preview hunk" },
 
   -- LSP operations
@@ -66,7 +65,7 @@ wk.add {
   { "<leader>tw", desc = "Line wrap" },
   { "<leader>tz", desc = "Folding" },
   { "<leader>tb", desc = "Git blame" },
-  { "<leader>td", desc = "Git deleted lines" },
+  { "<leader>td", desc = "Git hunk's deleted lines" },
   { "<leader>tq", desc = "Quickfix" },
   { "<leader>tl", desc = "Location list" },
   { "<leader>ta", desc = "Toggle alternate" },
