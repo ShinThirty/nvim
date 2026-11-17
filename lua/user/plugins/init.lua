@@ -108,9 +108,10 @@ local plugins = {
         "mason-org/mason-lspconfig.nvim",
         opts = {
           ensure_installed = require("user.globals").servers,
-          -- Off where mason still has them: vtsls is the TypeScript server, and
-          -- vimls reports vim9script (all of vim/) as errors
-          automatic_enable = { exclude = { "ts_ls", "vimls" } },
+          -- Off where mason still has them: vtsls is the TypeScript server,
+          -- emmet_language_server the Emmet one, and vimls reports vim9script
+          -- (all of vim/) as errors
+          automatic_enable = { exclude = { "emmet_ls", "ts_ls", "vimls" } },
         },
       },
       {
@@ -209,14 +210,6 @@ local plugins = {
   },
 
   -- ------------------------------ Features ------------------------------ --
-  {
-    "dstein64/vim-startuptime",
-    config = function()
-      vim.g.startuptime_tries = 5
-      vim.g.startuptime_event_width = 50
-    end,
-    cmd = "StartupTime",
-  },
   {
     "danymat/neogen",
     config = function() require("user.plugins.config.others").neogen() end,

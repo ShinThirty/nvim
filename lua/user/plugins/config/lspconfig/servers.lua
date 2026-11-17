@@ -13,7 +13,7 @@ M.default_config = {
 
 -- Per-server overrides
 M.specific_configs = {
-  emmet_ls = {
+  emmet_language_server = {
     filetypes = { "html" },
   },
   eslint = {

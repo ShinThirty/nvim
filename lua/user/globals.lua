@@ -4,7 +4,7 @@ M.lazy_path = vim.fn.stdpath "data" .. "/lazy"
 M.servers = {
   "clangd",
   "cssls",
-  "emmet_ls",
+  "emmet_language_server",
   "eslint",
   "html",
   "jsonls",
