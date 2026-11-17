@@ -1,6 +1,5 @@
 local M = {}
 
-local lspconfig_util = require "lspconfig.util"
 local utils = require "user.plugins.config.lspconfig.utils"
 
 -- Common config for all servers
@@ -18,16 +17,6 @@ M.specific_configs = {
     filetypes = { "html" },
   },
   eslint = {
-    root_dir = lspconfig_util.root_pattern(
-      ".eslintrc",
-      ".eslintrc.js",
-      ".eslintrc.cjs",
-      ".eslintrc.yaml",
-      ".eslintrc.yml",
-      ".eslintrc.json",
-      "package.json",
-      ".git"
-    ),
     settings = { format = false },
   },
   -- gopls's defaults, but for gofumpt (as conform formats on save), the run test
