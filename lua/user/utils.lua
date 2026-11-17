@@ -69,9 +69,4 @@ function M.exists_and_not_nil(t)
   return false
 end
 
--- Set vim keymap with description
-function M.keymap_set(mode, lhs, rhs, opts, description)
-  vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("error", opts, { desc = description }))
-end
-
 return M

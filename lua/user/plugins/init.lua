@@ -155,19 +155,6 @@ local plugins = {
     event = { "BufReadPre", "BufNewFile" },
     config = function() require "user.plugins.config.nvim-lint" end,
   },
-  {
-    "mrcjkb/haskell-tools.nvim",
-    version = "^11",
-    config = function() require "user.plugins.config.haskell-tools" end,
-    ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
-    cond = not IS_WINDOWS,
-  },
-  {
-    "mrcjkb/haskell-snippets.nvim",
-    config = function() require("user.plugins.config.others").haskell_snippets() end,
-    ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
-    cond = not IS_WINDOWS,
-  },
 
   -- --------------------------------- DAP -------------------------------- --
   {
@@ -212,18 +199,10 @@ local plugins = {
 
   -- ----------------------------- Completion ----------------------------- --
   {
-    "L3MON4D3/LuaSnip",
-    config = function() require("user.plugins.config.others").luasnip() end,
-    event = "VeryLazy",
-    build = not IS_WINDOWS and "make install_jsregexp" or nil,
-  },
-  {
-    "rafamadriz/friendly-snippets",
-    event = "VeryLazy",
-  },
-  {
     "saghen/blink.cmp",
     version = "*",
+    -- Its snippet source reads friendly-snippets, expanded by vim.snippet
+    dependencies = { "rafamadriz/friendly-snippets" },
     event = { "InsertEnter", "CmdlineEnter" },
     config = function() require "user.plugins.config.blink" end,
   },

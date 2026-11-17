@@ -54,7 +54,6 @@ require("blink.cmp").setup {
   sources = {
     default = { "lsp", "snippets", "buffer", "path" },
   },
-  snippets = { preset = "luasnip" },
   completion = {
     list = { selection = { preselect = false, auto_insert = true } },
     ghost_text = { enabled = true },
