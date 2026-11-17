@@ -82,11 +82,6 @@ autocmd("TermOpen", {
   group = group,
   pattern = "*",
 })
-autocmd("TermOpen", {
-  command = [[setlocal nonumber]],
-  group = group,
-  pattern = "*",
-})
 autocmd("TermClose", {
   callback = function(args)
     if vim.v.event.status == 0 and vim.api.nvim_buf_is_valid(args.buf) then
@@ -113,11 +108,6 @@ autocmd({ "BufRead", "BufNewFile" }, {
   command = [[set filetype=yaml]],
   group = group,
   pattern = "*.fdoc",
-})
-autocmd({ "BufRead", "BufNewFile" }, {
-  command = [[set filetype=markdown]],
-  group = group,
-  pattern = "*.md",
 })
 autocmd({ "BufRead", "BufNewFile" }, {
   command = [[set spell]],

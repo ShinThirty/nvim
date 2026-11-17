@@ -1,5 +1,4 @@
--- Autocompletion: remove included files scan, add spellfile words
-vim.opt.complete:remove("i")
+-- Autocompletion: add spellfile words
 vim.opt.complete:append("kspell")
 
 -- Like smartcase, but for completion

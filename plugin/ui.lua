@@ -3,8 +3,6 @@ vim.opt.termguicolors = true
 vim.opt.number = true
 vim.opt.relativenumber = true
 
-vim.opt.hidden = true
-
 -- Scroll padding
 vim.opt.scrolloff = 2
 vim.opt.sidescroll = 0
@@ -31,13 +29,10 @@ vim.api.nvim_create_autocmd("InsertLeave", {
 })
 
 vim.opt.modelines = 0
-vim.opt.startofline = false
-vim.opt.display = "lastline"
 vim.opt.updatetime = 100
 vim.opt.shortmess:append("Ic")
 vim.opt.conceallevel = 2
 
-vim.opt.errorbells = false
 vim.opt.visualbell = true
 
 vim.opt.redrawtime = 600

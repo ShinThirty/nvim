@@ -2,20 +2,11 @@
 local disabled_built_ins = {
   "netrw",
   "netrwPlugin",
-  "netrwSettings",
-  "netrwFileHandlers",
   "gzip",
   "zip",
   "zipPlugin",
   "tar",
   "tarPlugin",
-  "getscript",
-  "getscriptPlugin",
-  "vimball",
-  "vimballPlugin",
-  "2html_plugin",
-  "logipat",
-  "rrhelper",
   "matchit",
 }
 
@@ -42,15 +33,7 @@ vim.g.mapleader = " "
 vim.keymap.set("t", "<Esc>", [[<C-\><C-N>]])
 vim.keymap.set("t", [[<C-R>]], [['<C-\><C-N>"'.nr2char(getchar()).'pi']], { expr = true })
 
--- Don't store swapfiles in the current directory
-vim.opt.directory:remove { "." }
-
--- Undo dir (persistent undo's)
-local globals = require "user.globals"
-local sep = IS_WINDOWS and "\\" or "/"
-local undo_dir = globals.home_path .. sep .. ".cache" .. sep .. "nvim" .. sep .. "undo"
-if not vim.fn.isdirectory(undo_dir) then vim.fn.mkdir(undo_dir, "p") end
-vim.opt.undodir = undo_dir
+-- Persistent undo, in stdpath("state")/undo
 vim.opt.undofile = true
 
 -- Syntax-highlighted foldtext (Neovim 0.10+)

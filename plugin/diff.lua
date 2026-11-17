@@ -1,4 +1,5 @@
-vim.opt.diffopt = "internal,filler,vertical,context:5,foldcolumn:1,indent-heuristic,algorithm:patience"
+-- Added to the defaults (linematch, inline:char, closeoff and indent-heuristic among them)
+vim.opt.diffopt:append { "vertical", "context:5", "foldcolumn:1", "algorithm:patience" }
 
 if vim.opt.diff:get() then
   vim.g.is_started_as_vim_diff = 1

@@ -1,7 +1,5 @@
 local M = {}
 
-M.home_path = vim.fn.expand "$HOME"
-M.config_path = vim.fn.stdpath "config"
 M.lazy_path = vim.fn.stdpath "data" .. "/lazy"
 M.servers = {
   "clangd",
