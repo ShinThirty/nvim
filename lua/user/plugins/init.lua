@@ -155,13 +155,6 @@ local plugins = {
     config = function() require "user.plugins.config.nvim-lint" end,
   },
   {
-    "ThePrimeagen/refactoring.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    init = function() require("user.plugins.config.others").refactoring() end,
-  },
-  {
     "mrcjkb/haskell-tools.nvim",
     version = "^11",
     config = function() require "user.plugins.config.haskell-tools" end,
