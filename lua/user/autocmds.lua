@@ -50,16 +50,6 @@ autocmd("User", {
   pattern = "PersistenceSavePre",
 })
 
-group = augroup("highlight_onyank", { clear = true })
-autocmd("TextYankPost", {
-  callback = function()
-    vim.highlight.on_yank { higroup = "IncSearch", timeout = 500, on_visual = true, on_macro = true }
-  end,
-  desc = "Highlight selection on yank.",
-  group = group,
-  pattern = "*",
-})
-
 group = augroup("update_file", { clear = true })
 autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
   callback = function()

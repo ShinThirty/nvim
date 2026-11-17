@@ -9,8 +9,8 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 - `init.lua` - Entry point, sets `IS_WINDOWS` global, loads: autocmds -> options -> utils -> mappings -> plugins
 - `lua/user/globals.lua` - Shared constants (paths, LSP servers, formatters, linters — platform-conditional)
 - `lua/user/options.lua` - Vim options (includes persistent undo setup)
-- `lua/user/autocmds.lua` - Autocommands (project root detection, title, yank highlight, etc.)
-- `lua/user/utils.lua` - Utility functions (cleanup, open_url, set_title — cross-platform)
+- `lua/user/autocmds.lua` - Autocommands (project root detection, title, reload on change, etc.)
+- `lua/user/utils.lua` - Utility functions (open, set_title — cross-platform)
 - `lua/user/mappings.lua` - Cross-platform and Windows-specific keymaps (open URL/repo, Explorer)
 - `lua/user/plugins/init.lua` - Plugin declarations (lazy.nvim)
 - `lua/user/plugins/config/` - Per-plugin configuration files

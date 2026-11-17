@@ -31,33 +31,6 @@ if golangcilint then
   end
 end
 
--- Custom linter for trailing whitespace (replaces trail_space). Its message has to
--- be a capture, as nvim-lint checks for one before adding the defaults
-local function trailing_line(line)
-  local lnum = line:match "^(%d+):"
-  return lnum and { lnum, "Trailing whitespace" } or {}
-end
-lint.linters.trail_space = {
-  cmd = "grep",
-  stdin = false,
-  args = { "-n", "-E", [[\s+$]] },
-  stream = "stdout",
-  ignore_exitcode = true,
-  parser = require("lint.parser").from_pattern(trailing_line, { "lnum", "message" }, nil, {
-    source = "trail_space",
-    severity = vim.diagnostic.severity.WARN,
-  }),
-}
-
--- Add trail_space to all text-based files
-for _, ft in ipairs { "lua", "python", "javascript", "typescript", "go", "rust", "c", "cpp" } do
-  if lint.linters_by_ft[ft] then
-    table.insert(lint.linters_by_ft[ft], "trail_space")
-  else
-    lint.linters_by_ft[ft] = { "trail_space" }
-  end
-end
-
 -- Use custom markdownlint config
 lint.linters.markdownlint.args = { "--config", vim.fn.stdpath "config" .. "/.markdownlintrc", "--" }
 

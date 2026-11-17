@@ -15,14 +15,6 @@ else
   vim.opt.grepformat = "%f:%l:%m"
 end
 
--- Search TODOs project-wide or in current buffer
-vim.api.nvim_create_user_command("Todos", function()
-  vim.cmd [[silent grep --word-regexp -e 'TODO' -e 'FIXME' -e 'BUG' | redraw!]]
-end, {})
-vim.api.nvim_create_user_command("BTodos", function()
-  vim.cmd [[silent grep --word-regexp -e 'TODO' -e 'FIXME' -e 'BUG' % | redraw!]]
-end, {})
-
 -- Get back to the location before the search started
 vim.keymap.set("n", "<leader>?", "`G")
 

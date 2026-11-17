@@ -75,11 +75,6 @@ local plugins = {
     },
   },
   {
-    "kevinhwang91/nvim-hlslens",
-    keys = { "n", "N", "*", "#", "g*", "g#" },
-    config = function() require "user.plugins.config.hlslens" end,
-  },
-  {
     "folke/snacks.nvim",
     lazy = false,
     priority = 1000,
