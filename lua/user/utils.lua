@@ -22,14 +22,11 @@ function M.perform_cleanup()
   vim.fn.winrestview(view)
 end
 
---- Launch external program
---- @param prog string program to run
---- @vararg string args for program
-function M.launch_ext_prog(prog, ...) vim.fn.system(prog .. " " .. table.concat({ ... }, " ")) end
-
-function M.open_url(url, prefix)
-  local open_cmd = IS_WINDOWS and "start" or "open"
-  M.launch_ext_prog(open_cmd, (prefix or "") .. url)
+--- Open a URL or path with the system's handler (xdg-open, open, or start)
+--- @param target string
+function M.open(target)
+  local _, err = vim.ui.open(target)
+  if err then vim.notify(err, vim.log.levels.ERROR) end
 end
 
 --- Set window title

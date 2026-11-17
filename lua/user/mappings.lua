@@ -8,12 +8,12 @@ map("n", "<leader>ou", function()
   local col, _ = vim.api.nvim_get_current_line():find "https?"
   if not col then return end
   vim.api.nvim_win_set_cursor(0, { pos[1], col - 1 })
-  utils.open_url(vim.fn.expand "<cfile>")
+  utils.open(vim.fn.expand "<cfile>")
   vim.api.nvim_win_set_cursor(0, pos)
 end, s_opts)
 
 -- Open plugin repository at cursor in browser
-map("n", "<leader>or", function() utils.open_url(vim.fn.expand "<cfile>", "https://github.com/") end, s_opts)
+map("n", "<leader>or", function() utils.open("https://github.com/" .. vim.fn.expand "<cfile>") end, s_opts)
 
 -- Toggle alternate values (true/false, yes/no, etc.)
 local alternates = {
@@ -48,11 +48,6 @@ map("v", "<C-/>", "gc", { remap = true, silent = true })
 
 -- Windows-specific keymaps
 if IS_WINDOWS then
-  -- Open Explorer at cwd
-  map(
-    "n",
-    "<leader><leader>e",
-    function() utils.launch_ext_prog("explorer", vim.fn.shellescape(vim.fn.expand "%:p:h")) end,
-    s_opts
-  )
+  -- Open Explorer at the file's folder
+  map("n", "<leader><leader>e", function() utils.open(vim.fn.expand "%:p:h") end, s_opts)
 end
