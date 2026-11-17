@@ -113,8 +113,9 @@ local plugins = {
         "mason-org/mason-lspconfig.nvim",
         opts = {
           ensure_installed = require("user.globals").servers,
-          -- vtsls is the TypeScript server; ts_ls stays off where an old install is left
-          automatic_enable = { exclude = { "ts_ls" } },
+          -- Off where mason still has them: vtsls is the TypeScript server, and
+          -- vimls reports vim9script (all of vim/) as errors
+          automatic_enable = { exclude = { "ts_ls", "vimls" } },
         },
       },
       {

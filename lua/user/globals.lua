@@ -14,7 +14,6 @@ M.servers = {
   "ruff",
   "terraformls",
   "ty",
-  "vimls",
 }
 
 M.formatters = {
