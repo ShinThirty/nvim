@@ -45,6 +45,7 @@ Personal neovim configuration. Cross-platform (macOS, Arch Linux, Windows). This
 
 - **Windows-only**: `powershell_es` LSP server, Explorer keymap, `CC=gcc` in `init.lua` (tree-sitter parser builds use MinGW gcc, not MSVC's `cl.exe`)
 - **Unix-only**: nvim-dap and nvim-dap-go, and the `bashls` and `vtsls` LSP servers
+- **No clipboard tool** (no `$DISPLAY` or `$WAYLAND_DISPLAY`, off macOS and Windows, as over ssh): `plugin/yank.lua` sends yanks to the terminal as OSC 52
 - **Cross-platform**: Everything else (treesitter, snacks, cmp, gitsigns, conform, etc.)
 
 ## Submodule notes
