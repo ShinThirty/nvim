@@ -9,9 +9,10 @@ lint.linters_by_ft = {
   bash = { "zsh" },
 }
 
--- golangci-lint is the parent repo's (its Brewfile go lines), so not on Windows.
--- gopls already reports vet's and staticcheck's findings as you type. It lints
--- the package on disk, so it runs on read and write (below), not with the rest
+-- golangci-lint is the parent repo's (its Brewfile go lines), used where it's
+-- installed. gopls already reports vet's and staticcheck's findings as you type.
+-- It lints the package on disk, so it runs on read and write (below), not with
+-- the rest
 local golangcilint = vim.fn.executable "golangci-lint" == 1
 if golangcilint then
   local linter

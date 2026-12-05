@@ -173,7 +173,6 @@ local plugins = {
       "<F9>",
       "<F10>",
     },
-    cond = not IS_WINDOWS,
   },
   {
     "theHamsta/nvim-dap-virtual-text",
@@ -181,7 +180,6 @@ local plugins = {
     dependencies = {
       "mfussenegger/nvim-dap",
     },
-    cond = not IS_WINDOWS,
   },
   {
     "leoluz/nvim-dap-go",
@@ -190,7 +188,6 @@ local plugins = {
       "mfussenegger/nvim-dap",
     },
     ft = "go",
-    cond = not IS_WINDOWS,
   },
 
   -- ----------------------------- Completion ----------------------------- --
