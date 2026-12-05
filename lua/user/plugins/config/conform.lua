@@ -25,6 +25,9 @@ conform.setup {
     sh = { "shellharden", "shfmt" },
     bash = { "shellharden", "shfmt" },
     zsh = { "shellharden", "shfmt" },
+
+    -- Thrift
+    thrift = { "thriftls" },
   },
 
   -- Format on save
@@ -43,6 +46,16 @@ conform.setup {
   formatters = {
     shfmt = {
       prepend_args = { "-i", "2", "-ci" }, -- 2 space indent, indent switch cases
+    },
+    -- The language server's format mode, indenting as the buffer does: its LSP
+    -- formatting always indents by 4 spaces
+    thriftls = {
+      command = "thriftls",
+      args = function(_, ctx)
+        local indent = vim.bo[ctx.buf].expandtab and ctx.shiftwidth .. "spaces" or "tab"
+        return { "-format", "-w", "-indent", indent, "-f", "$FILENAME" }
+      end,
+      stdin = false,
     },
   },
 }

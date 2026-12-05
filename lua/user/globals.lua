@@ -11,6 +11,7 @@ M.servers = {
   "lua_ls",
   "ruff",
   "terraformls",
+  "thriftls",
   "ty",
 }
 
