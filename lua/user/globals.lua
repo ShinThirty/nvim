@@ -13,6 +13,7 @@ M.servers = {
   "terraformls",
   "thriftls",
   "ty",
+  "vtsls",
 }
 
 M.formatters = {
@@ -33,7 +34,6 @@ if IS_WINDOWS then
 else
   vim.list_extend(M.servers, {
     "bashls",
-    "vtsls",
   })
 end
 
